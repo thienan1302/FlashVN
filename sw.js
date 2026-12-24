@@ -1,6 +1,6 @@
 /* FlashVN Offline-First Service Worker (v3 — requires HTTPS or localhost) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v3';
+const FV_CACHE = 'flashvn-shell-v4';
 const FV_CORE_ASSETS = [
   './flashcard-app.html',
   './manifest.webmanifest',

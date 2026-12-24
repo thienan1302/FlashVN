@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174c3c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="FlashVN" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
@@ -1031,6 +1031,23 @@
 
 
 <style id="fvSettingsGuideStyle">
+  /* iOS PWA safe-area & scroll fixes (prevents header trapped under status bar / Dynamic Island) */
+  html, body {
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+  header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  #fvBottomNav {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 6px) !important;
+  }
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
   .fv-sg-card {
     border-radius: 20px;
     border: 1px solid #e2e8f0;
@@ -2385,7 +2402,7 @@
           <details class="fv-acc">
             <summary>Lịch sử cập nhật thực tế</summary>
             <div class="fv-acc-body space-y-1">
-              <div>• <b>v3.3:</b> Trung tâm Cài đặt &amp; Hướng dẫn sử dụng (9 tình huống trợ giúp), nút header luôn hiển thị, PWA <code>flashvn-shell-v3</code> (network-first HTML, xóa cache theo tiền tố <code>flashvn-</code>, icon PNG thật).</div>
+              <div>• <b>v3.3:</b> Trung tâm Cài đặt &amp; Hướng dẫn sử dụng (9 tình huống trợ giúp), nút header luôn hiển thị, PWA <code>flashvn-shell-v4</code> (network-first HTML, xóa cache theo tiền tố <code>flashvn-</code>, icon PNG thật).</div>
               <div>• <b>v3.2+:</b> Bổ sung đủ từ vựng Tiếng Anh 12 Unit 6–10 (656 thẻ) và cơ chế tự động migration.</div>
               <div>• <b>v3.2:</b> Mở rộng ngân hàng V-ACT 2027 lên 1.990 câu (204 Logic SVG, 300 SLKH, 404 Toán MCQ, 964 TV, 118 EN).</div>
               <div>• <b>v3.1:</b> Thống nhất PWA (<code>manifest.webmanifest</code>, <code>sw.js</code>), sửa lỗi <code>exported:false</code> và rollback IndexedDB.</div>
@@ -6702,6 +6719,13 @@
       // --- Gemini AI Tutor ---
       const GEMINI_KEY_STORAGE = 'flashvn_gemini_key_v1';
       const GEMINI_MODEL_STORAGE = 'flashvn_gemini_model_v1';
+        try {
+          const _oldGm = localStorage.getItem(GEMINI_MODEL_STORAGE);
+          if (!_oldGm || _oldGm === 'gemini-2.5-flash' || _oldGm === 'gemini-2.0-flash') {
+            localStorage.setItem(GEMINI_MODEL_STORAGE, 'gemini-3.5-flash-lite');
+          }
+        } catch (e) {}
+
       const GEMINI_CHAT_STORAGE = 'flashvn_gemini_chat_v1';
       let geminiContext = '';
       let geminiHistory = fvGetJson(GEMINI_CHAT_STORAGE, []);
@@ -6716,8 +6740,8 @@
           const ki = document.getElementById('geminiKeyInput');
           const ms = document.getElementById('geminiModelSelect');
           let k = '';
-          let m = 'gemini-2.5-flash';
-          try { k = localStorage.getItem(GEMINI_KEY_STORAGE) || ''; m = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash'; } catch (e) {}
+          let m = 'gemini-3.5-flash-lite';
+          try { k = localStorage.getItem(GEMINI_KEY_STORAGE) || ''; m = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite'; } catch (e) {}
           if (ki) ki.value = k;
           if (ms) ms.value = m;
           if (!k) {
@@ -6734,7 +6758,7 @@
       }
       function saveGeminiSettings() {
         const k = (document.getElementById('geminiKeyInput').value || '').trim();
-        const m = document.getElementById('geminiModelSelect').value || 'gemini-2.5-flash';
+        const m = document.getElementById('geminiModelSelect').value || 'gemini-3.5-flash-lite';
         try {
           if (k) localStorage.setItem(GEMINI_KEY_STORAGE, k);
           localStorage.setItem(GEMINI_MODEL_STORAGE, m);
@@ -6800,10 +6824,10 @@
         const text = (inp.value || '').trim();
         if (!text) return;
         let apiKey = '';
-        let model = 'gemini-2.5-flash';
+        let model = 'gemini-3.5-flash-lite';
         try {
           apiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
-          model = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
+          model = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite';
         } catch (e) {}
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
           geminiHistory.push({ role: 'model', text: 'Bạn đang ngoại tuyến (Offline). Flashcard, tài liệu và bài tập vẫn dùng bình thường; riêng Gia sư Gemini cần kết nối Internet.' });
@@ -11492,7 +11516,7 @@
         <input id="geminiKeyInput" type="password" placeholder="Dán API Key từ aistudio.google.com..." class="fv-input w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-indigo-500" />
         <div class="flex flex-wrap items-center justify-between gap-2">
           <select id="geminiModelSelect" class="fv-input rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold outline-none">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh · khuyên dùng)</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Nhanh · khuyên dùng)</option>
             <option value="gemini-2.0-flash">gemini-2.0-flash</option>
             <option value="gemini-2.5-pro">gemini-2.5-pro (Suy luận sâu)</option>
           </select>
@@ -11880,7 +11904,7 @@
           ['5. Không phát được nhạc', '<b>Kiểm tra an toàn:</b> Định dạng được hỗ trợ là <code>.mp3/.m4a/.wav</code>. Chạm nút Play trực tiếp (trình duyệt di động chặn tự động phát), kiểm tra âm lượng thiết bị và dung lượng trống cho <code>IndexedDB</code>.'],
           ['6. Gemini không phản hồi', '<b>Kiểm tra an toàn:</b> Kiểm tra kết nối Internet, mở ngăn kéo <b>Cấu hình Gemini Tutor</b> để kiểm tra API Key còn hiệu lực và chưa vượt hạn mức. Dữ liệu học tập vẫn dùng bình thường khi Gemini không phản hồi.'],
           ['7. Khôi phục dữ liệu thất bại', '<b>Kiểm tra an toàn:</b> Chỉ dùng tệp <code>flashvn-backup-v3-*.json</code> do chính FlashVN xuất. Nếu file lỗi hoặc mục nhạc có <code>exported: false</code>, ứng dụng tự giữ nguyên dữ liệu cũ và không xóa nhạc.'],
-          ['8. Không sử dụng được khi mất mạng', '<b>Kiểm tra an toàn:</b> Service Worker (<code>sw.js</code>) chỉ hoạt động trên <b>HTTPS hoặc localhost</b>. Khi có mạng, mở ứng dụng 1 lần để trình duyệt lưu đệm bộ vỏ (<code>flashvn-shell-v3</code>) rồi mới dùng ngoại tuyến ở các lần sau.'],
+          ['8. Không sử dụng được khi mất mạng', '<b>Kiểm tra an toàn:</b> Service Worker (<code>sw.js</code>) chỉ hoạt động trên <b>HTTPS hoặc localhost</b>. Khi có mạng, mở ứng dụng 1 lần để trình duyệt lưu đệm bộ vỏ (<code>flashvn-shell-v4</code>) rồi mới dùng ngoại tuyến ở các lần sau.'],
           ['9. Vẫn hiển thị phiên bản cũ sau khi cập nhật', '<b>Kiểm tra an toàn:</b> Khi có mạng, vào <b>Cài đặt → Thông tin ứng dụng → ↻ Kiểm tra bản cập nhật PWA</b>, đóng toàn bộ tab FlashVN cũ rồi mở lại (hoặc tải lại cứng). Bản <code>sw.js</code> v3 dùng cơ chế ưu tiên mạng cho HTML nên sẽ tự cập nhật khi có Internet mà không mất dữ liệu học.']
         ]
       };
