@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#174c3c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FlashVN" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta http-equiv="refresh" content="0; url=./flashcard-app.html" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>FlashVN – Đang mở ứng dụng...</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      background: linear-gradient(160deg, #174c3c 0%, #0b2c22 100%);
+      color: #faf6ee;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 340px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      display: block;
+      margin: 0 auto 14px;
+      border: 2px solid rgba(212, 175, 106, 0.65);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+    p { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: #f3e7cc; opacity: 0.9; }
+    a.btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #d4af6a;
+      color: #0b2c22;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        location.replace('./flashcard-app.html' + (location.search || '') + (location.hash || ''));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="card">
+    <img src="./apple-touch-icon.png" alt="FlashVN" />
+    <h1>FlashVN</h1>
+    <p>Đang mở ứng dụng ôn thi THPTQG, V-ACT 2027 &amp; IELTS… Nếu không tự chuyển trang, hãy chạm nút bên dưới.</p>
+    <a class="btn" href="./flashcard-app.html">Mở FlashVN ngay</a>
+  </div>
+</body>
+</html>

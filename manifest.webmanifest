@@ -1,8 +1,8 @@
 {
   "name": "FlashVN – Ôn thi THPTQG & V-ACT 2027",
   "short_name": "FlashVN",
-  "description": "Nền tảng học tập SRS, môn học lớp 12, IELTS 2.297 từ và luyện thi V-ACT 2027 cho học sinh lớp 12.",
-  "start_url": "./flashcard-app.html",
+  "description": "FlashVN v3.5.0 Premium Beta — Ôn thi THPTQG, V-ACT 2027, IELTS & Phân tích điểm yếu.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b2c22",

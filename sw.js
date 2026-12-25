@@ -1,7 +1,9 @@
-/* FlashVN Offline-First Service Worker (v3 — requires HTTPS or localhost) */
+/* FlashVN Offline-First Service Worker (v5 — GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v4';
+const FV_CACHE = 'flashvn-shell-v10';
 const FV_CORE_ASSETS = [
+  './',
+  './index.html',
   './flashcard-app.html',
   './manifest.webmanifest',
   './icon-192.png',
@@ -12,7 +14,11 @@ const FV_CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(FV_CACHE)
-      .then((cache) => cache.addAll(FV_CORE_ASSETS))
+      .then((cache) => Promise.all(
+        FV_CORE_ASSETS.map((asset) =>
+          cache.add(asset).catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -50,10 +56,10 @@ function fvIsNetworkFirst(req, url) {
   if (url.origin !== self.location.origin) return false;
   const p = url.pathname.toLowerCase();
   return (
+    p.endsWith('/') ||
+    p.endsWith('/index.html') ||
     p.endsWith('/flashcard-app.html') ||
-    p.endsWith('/manifest.webmanifest') ||
-    p === '/flashcard-app.html' ||
-    p === '/manifest.webmanifest'
+    p.endsWith('/manifest.webmanifest')
   );
 }
 
@@ -76,7 +82,7 @@ self.addEventListener('fetch', (event) => {
       }).catch(() =>
         caches.match(req).then((cached) => {
           if (cached) return cached;
-          if (req.mode === 'navigate') return caches.match('./flashcard-app.html');
+          if (req.mode === 'navigate') return caches.match('./flashcard-app.html') || caches.match('./index.html');
           return new Response('Offline', { status: 503, statusText: 'Offline' });
         })
       )

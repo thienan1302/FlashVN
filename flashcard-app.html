@@ -1142,8 +1142,152 @@
   }
 </style>
 
+
+<style id="fvPremiumStyle">
+  .fv-prem-hero {
+    background: linear-gradient(145deg, #174c3c 0%, #0b2c22 100%);
+    border: 1px solid rgba(212, 175, 106, 0.55);
+    color: #faf6ee;
+    border-radius: 22px;
+    padding: 18px;
+  }
+  .fv-prem-gold { color: #d4af6a; }
+  .fv-prem-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(212, 175, 106, 0.2);
+    border: 1px solid rgba(212, 175, 106, 0.55);
+    color: #f3e7cc;
+  }
+  .fv-prem-card {
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    padding: 14px;
+  }
+  body.dark-mode .fv-prem-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .fv-prem-btn-gold {
+    background: linear-gradient(135deg, #d4af6a 0%, #c19a53 100%);
+    color: #0b2c22;
+    font-weight: 800;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .fv-prem-btn-gold:active { opacity: 0.9; }
+  .fv-prem-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+  }
+  .fv-prem-chip.active {
+    background: #174c3c;
+    border-color: #d4af6a;
+    color: #f3e7cc;
+  }
+  body.dark-mode .fv-prem-chip {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  body.dark-mode .fv-prem-chip.active {
+    background: #174c3c;
+    border-color: #d4af6a;
+    color: #f3e7cc;
+  }
+  .fv-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  body.dark-mode .fv-bar-track { background: #334155; }
+  .fv-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+</style>
+
 </head>
 <body class="min-h-screen transition-colors duration-200">
+
+<div id="fvBootErrorBox" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#faf6ee;color:#0f172a;padding:24px;padding-top:max(24px,env(safe-area-inset-top));display:none;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:420px;width:100%;background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;box-shadow:0 12px 35px rgba(15,23,42,0.12);">
+    <div style="font-size:11px;font-weight:800;color:#b91c1c;text-transform:uppercase;letter-spacing:0.06em;">Khởi động FlashVN gặp sự cố</div>
+    <h2 style="margin:6px 0 8px;font-size:18px;font-weight:800;">Ứng dụng chưa thể hiển thị bình thường</h2>
+    <p id="fvBootErrorMsg" style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#475569;">Đã xảy ra lỗi khi nạp giao diện hoặc tài nguyên. Dữ liệu học tập đã lưu trên thiết bị của bạn KHÔNG bị xóa.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" onclick="location.reload()" style="flex:1;min-width:120px;padding:11px 14px;border:none;border-radius:12px;background:#174c3c;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">↻ Thử tải lại</button>
+      <button type="button" id="fvBootShowHomeBtn" style="flex:1;min-width:120px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer;">Mở Trang chủ</button>
+    </div>
+  </div>
+</div>
+<script id="fvBootGuardScript">
+  (function () {
+    window.__fvBootErrors = [];
+    function showBootErr(msg) {
+      var box = document.getElementById('fvBootErrorBox');
+      var m = document.getElementById('fvBootErrorMsg');
+      if (m && msg) m.textContent = msg + ' (Dữ liệu học tập của bạn vẫn an toàn trên thiết bị.)';
+      if (box) { box.classList.remove('hidden'); box.style.display = 'flex'; }
+    }
+    window.__fvShowBootError = showBootErr;
+    window.addEventListener('error', function (ev) {
+      var msg = ev && ev.message ? String(ev.message) : '';
+      if (!msg || /Script error\./i.test(msg)) return;
+      window.__fvBootErrors.push(msg);
+      // Only pop fullscreen error if NO view is visible after initial boot
+      setTimeout(function () {
+        var secs = document.querySelectorAll('section[id^="view"]');
+        var anyVisible = false;
+        for (var i = 0; i < secs.length; i++) {
+          if (!secs[i].classList.contains('hidden')) { anyVisible = true; break; }
+        }
+        if (!anyVisible) showBootErr('Lỗi khởi tạo: ' + msg.slice(0, 160));
+      }, 900);
+    });
+    window.addEventListener('load', function () {
+      var btn = document.getElementById('fvBootShowHomeBtn');
+      if (btn) btn.addEventListener('click', function () {
+        var box = document.getElementById('fvBootErrorBox');
+        if (box) { box.style.display = 'none'; box.classList.add('hidden'); }
+        var vh = document.getElementById('viewHome');
+        if (vh) vh.classList.remove('hidden');
+      });
+      // Watchdog: never leave user on a blank white screen if all views stayed hidden
+      setTimeout(function () {
+        var secs = document.querySelectorAll('section[id^="view"]');
+        var anyVisible = false;
+        for (var i = 0; i < secs.length; i++) {
+          if (!secs[i].classList.contains('hidden')) { anyVisible = true; break; }
+        }
+        if (!anyVisible) {
+          if (typeof window.setView === 'function') {
+            try { window.setView('home'); } catch (e) {}
+          }
+          var vh = document.getElementById('viewHome');
+          if (vh && vh.classList.contains('hidden')) vh.classList.remove('hidden');
+        }
+      }, 1500);
+    });
+  })();
+</script>
+
   <div id="fvOfflineBanner" class="fv-offline-banner" role="status">Đang ở chế độ Offline — dữ liệu học tập cục bộ vẫn hoạt động bình thường. Nếu mở lần đầu chưa có mạng, một số icon/công thức CDN có thể hiển thị dạng văn bản thường.</div>
   <div id="xmasLights" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div>
   <div id="xmasSnowLayer" aria-hidden="true"><span class="xmas-flake" style="left:4%;font-size:13px;animation-duration:11s;animation-delay:0s;">❄</span><span class="xmas-flake" style="left:10%;font-size:9px;animation-duration:14s;animation-delay:2s;">•</span><span class="xmas-flake" style="left:17%;font-size:12px;animation-duration:12s;animation-delay:4s;">❄</span><span class="xmas-flake" style="left:24%;font-size:10px;animation-duration:17s;animation-delay:1s;">✦</span><span class="xmas-flake" style="left:31%;font-size:14px;animation-duration:13s;animation-delay:3s;">❄</span><span class="xmas-flake" style="left:38%;font-size:8px;animation-duration:16s;animation-delay:5s;">•</span><span class="xmas-flake" style="left:45%;font-size:13px;animation-duration:11s;animation-delay:2.5s;">❄</span><span class="xmas-flake" style="left:53%;font-size:9px;animation-duration:15s;animation-delay:6s;">•</span><span class="xmas-flake" style="left:60%;font-size:12px;animation-duration:12s;animation-delay:0.8s;">❄</span><span class="xmas-flake" style="left:68%;font-size:11px;animation-duration:18s;animation-delay:4.2s;">✦</span><span class="xmas-flake" style="left:75%;font-size:14px;animation-duration:13s;animation-delay:1.8s;">❄</span><span class="xmas-flake" style="left:82%;font-size:9px;animation-duration:15s;animation-delay:3.6s;">•</span><span class="xmas-flake" style="left:89%;font-size:13px;animation-duration:12s;animation-delay:5.1s;">❄</span><span class="xmas-flake" style="left:95%;font-size:10px;animation-duration:16s;animation-delay:2.2s;">✦</span></div>
@@ -1574,7 +1718,40 @@
       <div id="fvQuickUtilityBar" class="flex flex-wrap items-center justify-end gap-2">
         <button type="button" data-fv-act="setView" data-fv-a0="guide" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📖 Hướng dẫn sử dụng</button>
         <button type="button" data-fv-act="setView" data-fv-a0="settings" class="inline-flex items-center gap-1.5 rounded-full border border-[#174c3c]/30 bg-[#174c3c] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0f382c]">⚙ Cài đặt &amp; Dữ liệu</button>
+        <button type="button" data-fv-act="setView" data-fv-a0="premium" class="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/70 bg-[#faf6ee] px-3.5 py-2 text-xs font-extrabold text-[#174c3c] shadow-sm hover:bg-[#f3e7cc] dark:bg-[#174c3c]/60 dark:text-[#f3e7cc]">👑 Premium</button>
+        <button type="button" data-fv-act="setView" data-fv-a0="analytics" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📊 Phân tích</button>
+        <button type="button" data-fv-act="setView" data-fv-a0="customquiz" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">🎯 Kiểm tra tùy chỉnh</button>
       </div>
+
+      <!-- ===== TIẾP TỤC HỌC & TRẠNG THÁI TỰ ĐỘNG LƯU ===== -->
+      <section id="fvResumeStudyCard" class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:bg-slate-800 dark:border-slate-700 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="fvSaveStatusBadge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-900/40 dark:border-emerald-700 dark:text-emerald-200">✓ Đã lưu trên thiết bị</span>
+            <span id="fvResumeLastBk" class="text-[10px] text-slate-500 dark:text-slate-400 truncate"></span>
+          </div>
+          <button type="button" id="fvResumeBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm hover:bg-indigo-700 shrink-0">▶ Tiếp tục học</button>
+        </div>
+        <div id="fvResumeDetails" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-2 dark:bg-slate-900/50 dark:border-slate-700">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Buổi gần nhất</div>
+            <div id="fvResLastSession" class="font-bold truncate mt-0.5">Chưa có</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-2 dark:bg-slate-900/50 dark:border-slate-700">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Cần ôn lại</div>
+            <div id="fvResDueCount" class="font-bold mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-2 dark:bg-slate-900/50 dark:border-slate-700">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Tiến độ đã lưu</div>
+            <div id="fvResProgress" class="font-bold truncate mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-2 dark:bg-slate-900/50 dark:border-slate-700">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Bài thi gần nhất</div>
+            <div id="fvResLastExam" class="font-bold truncate mt-0.5">Chưa có</div>
+          </div>
+        </div>
+      </section>
+
 
 
       
@@ -2323,6 +2500,63 @@
     </section>
 
     <!-- ===== VIEW: TRUNG TÂM CÀI ĐẶT FLASHVN ===== -->
+    
+    <!-- ===== VIEW: FLASHVN PREMIUM ===== -->
+    <section id="viewPremium" class="hidden space-y-4 pb-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="fv-prem-gold">👑</span><span>FlashVN Premium</span>
+        </h2>
+        <button type="button" data-fv-act="setView" data-fv-a0="home" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">← Tổng quan</button>
+      </div>
+      <div id="fvPremiumBody" class="space-y-4"></div>
+    </section>
+
+    <!-- ===== VIEW: PHÂN TÍCH HỌC TẬP & ĐIỂM YẾU (PREMIUM) ===== -->
+    <section id="viewAnalytics" class="hidden space-y-4 pb-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="fv-prem-badge" style="color:#8b6914;background:rgba(212,175,106,0.18);">👑 PREMIUM</span>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">📊 Phân tích học tập &amp; Điểm yếu</h2>
+        </div>
+        <button type="button" data-fv-act="setView" data-fv-a0="home" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">← Tổng quan</button>
+      </div>
+      <div id="fvAnalyticsBody" class="space-y-4"></div>
+    </section>
+
+    <!-- ===== VIEW: KIỂM TRA TÙY CHỈNH NÂNG CAO (PREMIUM) ===== -->
+    <section id="viewCustomQuiz" class="hidden space-y-4 pb-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="fv-prem-badge" style="color:#8b6914;background:rgba(212,175,106,0.18);">👑 PREMIUM</span>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">🎯 Kiểm tra tùy chỉnh nâng cao</h2>
+        </div>
+        <button type="button" data-fv-act="setView" data-fv-a0="home" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">← Tổng quan</button>
+      </div>
+      <div id="fvCustomQuizBody" class="space-y-4"></div>
+    </section>
+
+    <!-- ===== PAYWALL / PREMIUM EXPLANATION MODAL ===== -->
+    <div id="fvPaywallModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+      <div class="w-full max-w-sm rounded-3xl border border-[#d4af6a]/60 bg-white p-5 shadow-2xl dark:bg-slate-900 dark:text-white space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">👑</span>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">Tính năng FlashVN Premium</div>
+            <h3 id="fvPaywallTitle" class="text-base font-extrabold">Nâng cấp để mở khóa</h3>
+          </div>
+        </div>
+        <p id="fvPaywallDesc" class="text-xs leading-relaxed text-slate-600 dark:text-slate-300"></p>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-900 dark:bg-amber-900/25 dark:border-amber-700 dark:text-amber-200">
+          Gói <b>Premium Lifetime</b> hiện đang ở chế độ <b>thử nghiệm cục bộ (v3.5.0 Beta)</b> — chưa mở bán và không yêu cầu thanh toán.
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="fvPaywallCloseBtn" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">Quay lại</button>
+          <button type="button" id="fvPaywallViewBtn" class="flex-1 fv-prem-btn-gold">Xem quyền lợi</button>
+        </div>
+      </div>
+    </div>
+
     <section id="viewSettings" class="hidden space-y-4 pb-24">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -2372,6 +2606,20 @@
             <button type="button" data-fv-act="fvTriggerRestore" class="rounded-xl border border-amber-400 bg-amber-50 px-4 py-2.5 text-xs font-extrabold text-amber-900 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-200">⬆ Nhập &amp; Khôi phục (.json)</button>
             <input id="fvSettingsRestoreInput" type="file" accept=".json,application/json" class="hidden" />
           </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white/70 p-3 space-y-2 dark:bg-slate-900/40 dark:border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">🕒 Bản sao lưu tự động trên thiết bị (tối đa 5 phiên bản)</div>
+              <button type="button" id="fvCreateAutoBkBtn" class="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-200">+ Sao lưu ngay</button>
+            </div>
+            <div id="fvAutoBackupList" class="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">Chưa có bản sao lưu tự động nào.</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed pt-1 border-t border-slate-100 dark:border-slate-700">
+              <b>Phân biệt hai loại sao lưu:</b><br>
+              • <b>Trên thiết bị (tự động, offline):</b> Tự tạo khi hoàn thành buổi học/bài thi, quay về Trang chủ và định kỳ khi đang học. Hữu ích để khôi phục nếu app gặp lỗi, nhưng <i>có thể mất nếu xóa dữ liệu website hoặc mất iPhone</i>.<br>
+              • <b>Ngoài thiết bị (an toàn lâu dài):</b> FlashVN không tự tải tiến độ cá nhân lên đám mây hay GitHub công khai. Hãy bấm <b>⬇ Xuất sao lưu (.json)</b> rồi lưu vào <b>iCloud Drive / Tệp / Google Drive</b> cá nhân mỗi tuần.
+            </div>
+          </div>
+
           <p class="text-[11px] text-slate-500 dark:text-slate-400">
             <b>Lưu ý bảo vệ dữ liệu:</b> Khi khôi phục, ứng dụng luôn hỏi xác nhận trước khi ghi đè, tự tạo snapshot rollback cả <code>localStorage</code> lẫn <code>IndexedDB</code> nhạc (chỉ khôi phục nhạc khi file có <code>exported: true</code>), và không bao giờ xuất hoặc ghi đè Gemini API Key. Hãy lưu tệp <code>.json</code> ở thư mục riêng (ví dụ iCloud Drive hoặc Google Drive cá nhân) định kỳ mỗi tuần.
           </p>
@@ -2394,7 +2642,7 @@
           <h3 class="text-sm font-extrabold flex items-center gap-2"><span>ℹ</span><span>Thông tin ứng dụng</span></h3>
           <div class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
             <div><b>Tên ứng dụng:</b> FlashVN – Ôn thi THPTQG &amp; V-ACT 2027</div>
-            <div><b>Phiên bản:</b> v3.3 Personal Edition (2026–2027)</div>
+            <div><b>Phiên bản:</b> v3.6.1 — Accounts & Key Management (2026–2027)</div>
             <div><b>Trạng thái PWA:</b> <span id="fvPwaStatusText">Đang kiểm tra...</span></div>
           <div class="pt-1"><button type="button" data-fv-act="fvCheckSwUpdate" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-100 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100">↻ Kiểm tra bản cập nhật PWA</button></div>
             <div><b>Các module hiện có:</b> Tiếng Anh 12 (10 Unit · 656 thẻ), IELTS Vocabulary (2.297 từ), Vật lý 12 &amp; 360° Vật lý, Toán 12 (224 MCQ + 56 đúng/sai + 96 trả lời ngắn), Tiếng Việt (904 câu), V-ACT 2027 (1.990 câu pool), Sổ tay câu sai &amp; SRS, Kế hoạch học, Arcade/XP, FlashVN Music, Gemini Tutor.</div>
@@ -2402,7 +2650,9 @@
           <details class="fv-acc">
             <summary>Lịch sử cập nhật thực tế</summary>
             <div class="fv-acc-body space-y-1">
-              <div>• <b>v3.3:</b> Trung tâm Cài đặt &amp; Hướng dẫn sử dụng (9 tình huống trợ giúp), nút header luôn hiển thị, PWA <code>flashvn-shell-v4</code> (network-first HTML, xóa cache theo tiền tố <code>flashvn-</code>, icon PNG thật).</div>
+              <div>• <b>v3.5.0 (Premium Beta):</b> Hệ thống phân quyền Free/Premium Lifetime (thử nghiệm cục bộ), giới hạn tạo bộ thẻ Free (tối đa 10 bộ, không khóa bộ cũ), <b>Phân tích học tập &amp; Điểm yếu</b> (dữ liệu thực, có nút Ôn tập thẻ yếu), <b>Kiểm tra tùy chỉnh nâng cao</b> (chọn nhiều bộ, chiều thẻ, thứ tự, lọc câu sai), <code>sw.js</code> v6.</div>
+              <div>• <b>v3.4:</b> Thêm <code>index.html</code> cho GitHub Pages <code>/FlashVN/</code>, chống màn hình trắng (Boot Guard + Watchdog), Tự động lưu &amp; thanh trạng thái lưu, Sao lưu tự động 5 phiên bản trên thiết bị, thẻ <b>Tiếp tục học</b>, sửa safe-area iPhone &amp; model Gemini <code>gemini-3.5-flash-lite</code>, <code>sw.js</code> v5.</div>
+              <div>• <b>v3.3:</b> Trung tâm Cài đặt &amp; Hướng dẫn sử dụng (9 tình huống trợ giúp), nút header luôn hiển thị, PWA <code>flashvn-shell-v10</code> (network-first HTML, xóa cache theo tiền tố <code>flashvn-</code>, icon PNG thật).</div>
               <div>• <b>v3.2+:</b> Bổ sung đủ từ vựng Tiếng Anh 12 Unit 6–10 (656 thẻ) và cơ chế tự động migration.</div>
               <div>• <b>v3.2:</b> Mở rộng ngân hàng V-ACT 2027 lên 1.990 câu (204 Logic SVG, 300 SLKH, 404 Toán MCQ, 964 TV, 118 EN).</div>
               <div>• <b>v3.1:</b> Thống nhất PWA (<code>manifest.webmanifest</code>, <code>sw.js</code>), sửa lỗi <code>exported:false</code> và rollback IndexedDB.</div>
@@ -2627,6 +2877,7 @@
         return JSON.parse(JSON.stringify(DEFAULT_DECKS));
       }
 
+      window.fvGetDecksSafe = function () { return Array.isArray(decks) ? decks : []; };
       function saveDecks() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(decks)); } catch (e) {}
       }
@@ -2702,6 +2953,12 @@
         const ver = document.getElementById('viewExamReview'); if (ver) ver.classList.toggle('hidden', viewName !== 'examreview');
         const vset = document.getElementById('viewSettings'); if (vset) vset.classList.toggle('hidden', viewName !== 'settings');
         const vgd = document.getElementById('viewGuide'); if (vgd) vgd.classList.toggle('hidden', viewName !== 'guide');
+        const vpr = document.getElementById('viewPremium'); if (vpr) vpr.classList.toggle('hidden', viewName !== 'premium');
+        const van = document.getElementById('viewAnalytics'); if (van) van.classList.toggle('hidden', viewName !== 'analytics');
+        const vcq = document.getElementById('viewCustomQuiz'); if (vcq) vcq.classList.toggle('hidden', viewName !== 'customquiz');
+        if (viewName === 'premium' && window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+        if (viewName === 'analytics' && window.FlashVNPremium) window.FlashVNPremium.openOrRenderAnalytics();
+        if (viewName === 'customquiz' && window.FlashVNPremium) window.FlashVNPremium.openOrRenderCustomQuiz();
         if (viewName === 'settings' && typeof window.fvSyncSettingsUI === 'function') window.fvSyncSettingsUI();
         if (viewName === 'guide' && typeof window.fvRenderGuide === 'function') window.fvRenderGuide();
         if (['decks','enquiz','physics','p360','vi','math','ielts'].includes(viewName)) {
@@ -2924,12 +3181,25 @@
         const card = studyQueue[studyIndex];
         if (!card) return;
         card.mastery = score;
+        let _evDeckId = '', _evDeckTitle = '';
         decks.forEach(function (d) {
           (d.cards || []).forEach(function (c) {
-            if (c.id === card.id) c.mastery = score;
+            if (c.id === card.id) { c.mastery = score; if (!_evDeckId) { _evDeckId = d.id || ''; _evDeckTitle = d.title || d.name || ''; } }
           });
         });
         saveDecks();
+        if (window.fvRecordReviewEvent) {
+          window.fvRecordReviewEvent({
+            cardId: card.id,
+            deckId: _evDeckId,
+            deckTitle: _evDeckTitle,
+            front: card.front || card.word || card.term || '',
+            back: card.back || card.meaning || card.def || '',
+            correct: score >= 3,
+            score: score,
+            source: 'study'
+          });
+        }
         showToast(score >= 3 ? 'Đã đánh dấu Đã thuộc' : 'Đã lưu vào Cần ôn');
         if (studyIndex < studyQueue.length - 1) {
           studyIndex++;
@@ -3924,6 +4194,14 @@
         document.getElementById('deckModal').classList.add('flex');
       });
       document.getElementById('saveDeckBtn').addEventListener('click', function () {
+        if (window.FlashVNPremium && typeof window.FlashVNPremium.canCreateDeck === 'function') {
+          if (!window.FlashVNPremium.canCreateDeck(Array.isArray(decks) ? decks.length : 0)) {
+            const modal = document.getElementById('deckModal');
+            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+            window.FlashVNPremium.openPaywall('unlimitedDecks');
+            return;
+          }
+        }
         const title = document.getElementById('deckTitleInput').value.trim();
         if (!title) { showToast('Vui lòng nhập tên bộ thẻ.'); return; }
         decks.push({
@@ -11737,7 +12015,7 @@
       };
       if (isSecureOrigin && 'serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
             window.__fvPwaStatus.swRegistered = true;
             window.__fvPwaStatus.scope = reg.scope;
           }).catch(function (err) {
@@ -11904,7 +12182,7 @@
           ['5. Không phát được nhạc', '<b>Kiểm tra an toàn:</b> Định dạng được hỗ trợ là <code>.mp3/.m4a/.wav</code>. Chạm nút Play trực tiếp (trình duyệt di động chặn tự động phát), kiểm tra âm lượng thiết bị và dung lượng trống cho <code>IndexedDB</code>.'],
           ['6. Gemini không phản hồi', '<b>Kiểm tra an toàn:</b> Kiểm tra kết nối Internet, mở ngăn kéo <b>Cấu hình Gemini Tutor</b> để kiểm tra API Key còn hiệu lực và chưa vượt hạn mức. Dữ liệu học tập vẫn dùng bình thường khi Gemini không phản hồi.'],
           ['7. Khôi phục dữ liệu thất bại', '<b>Kiểm tra an toàn:</b> Chỉ dùng tệp <code>flashvn-backup-v3-*.json</code> do chính FlashVN xuất. Nếu file lỗi hoặc mục nhạc có <code>exported: false</code>, ứng dụng tự giữ nguyên dữ liệu cũ và không xóa nhạc.'],
-          ['8. Không sử dụng được khi mất mạng', '<b>Kiểm tra an toàn:</b> Service Worker (<code>sw.js</code>) chỉ hoạt động trên <b>HTTPS hoặc localhost</b>. Khi có mạng, mở ứng dụng 1 lần để trình duyệt lưu đệm bộ vỏ (<code>flashvn-shell-v4</code>) rồi mới dùng ngoại tuyến ở các lần sau.'],
+          ['8. Không sử dụng được khi mất mạng', '<b>Kiểm tra an toàn:</b> Service Worker (<code>sw.js</code>) chỉ hoạt động trên <b>HTTPS hoặc localhost</b>. Khi có mạng, mở ứng dụng 1 lần để trình duyệt lưu đệm bộ vỏ (<code>flashvn-shell-v10</code>) rồi mới dùng ngoại tuyến ở các lần sau.'],
           ['9. Vẫn hiển thị phiên bản cũ sau khi cập nhật', '<b>Kiểm tra an toàn:</b> Khi có mạng, vào <b>Cài đặt → Thông tin ứng dụng → ↻ Kiểm tra bản cập nhật PWA</b>, đóng toàn bộ tab FlashVN cũ rồi mở lại (hoặc tải lại cứng). Bản <code>sw.js</code> v3 dùng cơ chế ưu tiên mạng cho HTML nên sẽ tự cập nhật khi có Internet mà không mất dữ liệu học.']
         ]
       };
@@ -11974,6 +12252,1213 @@
         setTimeout(function () { try { fvSyncSettingsUI(); fvRenderGuide('overview'); } catch (e) {} }, 80);
       }
     })();
+  </script>
+
+
+  <script id="fvAutoSaveBackupScript">
+    (function () {
+      const FV_LAST_SESSION_KEY = 'flashvn_last_session_v1';
+      const FV_AUTO_BK_KEY = 'flashvn_auto_backups_v1';
+      const FV_MAX_AUTO_BKS = 5;
+      const FV_APP_VER = 'v3.4';
+      const FV_SCHEMA_VER = 3;
+
+      const VIEW_LABELS = {
+        home: 'Trang chủ',
+        decks: 'Tiếng Anh 12 (10 Unit)',
+        study: 'Flashcard Tiếng Anh',
+        manage: 'Quản lý bộ thẻ',
+        ielts: 'IELTS Vocabulary',
+        physics: 'Vật lý 12',
+        p360: '360° Vật lý',
+        vi: 'Tiếng Việt',
+        math: 'Toán 12',
+        exam: 'Đề thi thử THPT',
+        examreview: 'Xem lại bài thi',
+        vact: 'V-ACT 2027 Center',
+        review: 'Sổ tay câu sai',
+        enquiz: 'Quiz Tiếng Anh',
+        endict: 'Từ điển Anh–Việt',
+        quickreview: 'Ôn nhanh',
+        planner: 'Kế hoạch học tập',
+        formulas: 'Sổ tay công thức',
+        roadmap: 'Lộ trình học',
+        arcade: 'Arcade & XP',
+        music: 'FlashVN Music',
+        settings: 'Cài đặt',
+        guide: 'Hướng dẫn sử dụng'
+      };
+      const STUDY_VIEWS = new Set(['decks','study','ielts','physics','p360','vi','math','exam','vact','review','enquiz','quickreview','formulas','arcade']);
+      let lastAutoBkAt = 0;
+      let lastSavedAt = 0;
+      let sessionDirty = false;
+
+      function fmtTime(ts) {
+        if (!ts) return 'Chưa có';
+        try {
+          const d = new Date(ts);
+          return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' +
+                 d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+        } catch (e) { return '—'; }
+      }
+
+      function setSaveBadge(state, detail) {
+        const el = document.getElementById('fvSaveStatusBadge');
+        if (!el) return;
+        if (state === 'saving') {
+          el.textContent = '⏳ Đang lưu...';
+        } else if (state === 'error') {
+          el.textContent = '⚠ Lưu thất bại' + (detail ? ' (' + detail + ')' : '');
+        } else {
+          el.textContent = '✓ Đã lưu trên thiết bị' + (lastSavedAt ? ' · ' + new Date(lastSavedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '');
+        }
+      }
+
+      function saveLastSession(viewName, extra) {
+        if (!viewName || viewName === 'home' || viewName === 'settings' || viewName === 'guide') return;
+        setSaveBadge('saving');
+        try {
+          const prev = fvGetLastSession() || {};
+          const sess = {
+            view: viewName,
+            label: VIEW_LABELS[viewName] || viewName,
+            deckId: (extra && extra.deckId) || prev.deckId || null,
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(FV_LAST_SESSION_KEY, JSON.stringify(sess));
+          lastSavedAt = sess.updatedAt;
+          sessionDirty = true;
+          setSaveBadge('ok');
+        } catch (e) {
+          setSaveBadge('error', 'bộ nhớ đầy');
+        }
+      }
+      function fvGetLastSession() {
+        try {
+          const r = localStorage.getItem(FV_LAST_SESSION_KEY);
+          return r ? JSON.parse(r) : null;
+        } catch (e) { return null; }
+      }
+
+      function fvCollectLsSnapshot() {
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || !k.startsWith('flashvn_')) continue;
+          if (k === 'flashvn_gemini_key_v1' || k === FV_AUTO_BK_KEY) continue;
+          data[k] = localStorage.getItem(k);
+        }
+        return data;
+      }
+
+      function fvLoadAutoBackups() {
+        try {
+          const r = localStorage.getItem(FV_AUTO_BK_KEY);
+          const arr = r ? JSON.parse(r) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function fvCreateAutoBackup(reason, force) {
+        const now = Date.now();
+        if (!force && (now - lastAutoBkAt < 45000)) return null; // avoid spam
+        try {
+          const data = fvCollectLsSnapshot();
+          const keyCount = Object.keys(data).length;
+          if (keyCount === 0) return null;
+          const snap = {
+            id: 'abk_' + now,
+            reason: reason || 'Tự động',
+            createdAt: now,
+            appVersion: FV_APP_VER,
+            schemaVersion: FV_SCHEMA_VER,
+            keyCount: keyCount,
+            data: data
+          };
+          let list = fvLoadAutoBackups();
+          list.unshift(snap);
+          if (list.length > FV_MAX_AUTO_BKS) list = list.slice(0, FV_MAX_AUTO_BKS);
+          // Safely store; if QuotaExceededError, trim oldest snapshots one by one
+          while (list.length >= 1) {
+            try {
+              localStorage.setItem(FV_AUTO_BK_KEY, JSON.stringify(list));
+              lastAutoBkAt = now;
+              lastSavedAt = now;
+              sessionDirty = false;
+              setSaveBadge('ok');
+              fvRenderAutoBackups();
+              fvRenderResumeCard();
+              return snap;
+            } catch (quotaErr) {
+              if (list.length === 1) break;
+              list.pop();
+            }
+          }
+          setSaveBadge('error', 'bộ nhớ đầy');
+          return null;
+        } catch (e) {
+          setSaveBadge('error');
+          return null;
+        }
+      }
+
+      function fvRestoreAutoBackup(id) {
+        const list = fvLoadAutoBackups();
+        const snap = list.find(function (b) { return b.id === id; });
+        if (!snap || !snap.data || typeof snap.data !== 'object') {
+          alert('Bản sao lưu không hợp lệ. Dữ liệu hiện tại được giữ nguyên.');
+          return;
+        }
+        const ok = confirm(
+          'Khôi phục bản sao lưu lúc ' + fmtTime(snap.createdAt) +
+          ' (' + snap.reason + ', ' + snap.keyCount + ' mục)?\n\n' +
+          'Ứng dụng sẽ tự tạo 1 bản dự phòng dữ liệu hiện tại trước khi khôi phục. ' +
+          'Nhạc IndexedDB và Gemini API Key không bị thay đổi.'
+        );
+        if (!ok) return;
+        // Create safety backup BEFORE overwriting
+        fvCreateAutoBackup('Trước khi khôi phục', true);
+        try {
+          Object.keys(snap.data).forEach(function (k) {
+            if (k.startsWith('flashvn_') && k !== 'flashvn_gemini_key_v1' && k !== FV_AUTO_BK_KEY && typeof snap.data[k] === 'string') {
+              localStorage.setItem(k, snap.data[k]);
+            }
+          });
+          alert('Khôi phục thành công! Ứng dụng sẽ tải lại để cập nhật giao diện.');
+          location.reload();
+        } catch (e) {
+          alert('Không thể khôi phục do lỗi bộ nhớ trình duyệt. Bạn hãy xuất sao lưu JSON trước khi thử lại.');
+        }
+      }
+
+      function fvRenderAutoBackups() {
+        const el = document.getElementById('fvAutoBackupList');
+        if (!el) return;
+        const list = fvLoadAutoBackups();
+        if (!list.length) {
+          el.innerHTML = '<div class="text-slate-400">Chưa có bản sao lưu tự động. Hãy bấm <b>+ Sao lưu ngay</b> hoặc hoàn thành một buổi học.</div>';
+          return;
+        }
+        el.innerHTML = list.map(function (b) {
+          return '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 dark:bg-slate-800 dark:border-slate-700">' +
+            '<div class="min-w-0">' +
+              '<div class="font-bold text-slate-800 dark:text-slate-100 truncate">' + fmtTime(b.createdAt) + ' · ' + (b.reason || 'Tự động') + '</div>' +
+              '<div class="text-[10px] text-slate-500">' + (b.appVersion || FV_APP_VER) + ' · ' + (b.keyCount || 0) + ' mục localStorage</div>' +
+            '</div>' +
+            '<button type="button" data-fv-restore-abk="' + b.id + '" class="shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-900 hover:bg-amber-100">Khôi phục</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function fvRenderResumeCard() {
+        const sess = fvGetLastSession();
+        let liveExam = null, liveVact = null;
+        try { liveExam = JSON.parse(localStorage.getItem('flashvn_exam_live_v1') || 'null'); } catch (e) {}
+        try { liveVact = JSON.parse(localStorage.getItem('flashvn_vact_exam_v1') || 'null'); } catch (e) {}
+
+        const lastEl = document.getElementById('fvResLastSession');
+        const resumeBtn = document.getElementById('fvResumeBtn');
+        let targetView = (sess && sess.view) ? sess.view : 'ielts';
+        if (liveVact && liveVact.active && !liveVact.submitted) {
+          targetView = 'vact';
+          if (lastEl) lastEl.textContent = 'Đề V-ACT đang làm dở';
+        } else if (liveExam && liveExam.active && !liveExam.submitted) {
+          targetView = 'exam';
+          if (lastEl) lastEl.textContent = 'Đề thi thử đang làm dở';
+        } else if (lastEl) {
+          lastEl.textContent = sess ? (sess.label || sess.view) : 'Chưa có (bắt đầu IELTS)';
+        }
+        if (resumeBtn) {
+          resumeBtn.setAttribute('data-fv-resume-view', targetView);
+          resumeBtn.textContent = (targetView === 'exam' || targetView === 'vact') ? '▶ Tiếp tục làm bài' : '▶ Tiếp tục học';
+        }
+
+        // Due / review count from real SRS keys
+        let dueCount = 0;
+        try {
+          const now = Date.now();
+          const srs = JSON.parse(localStorage.getItem('flashvn_srs_v1') || '{}');
+          Object.keys(srs).forEach(function (k) {
+            const it = srs[k];
+            if (it && typeof it === 'object' && it.due && it.due <= now) dueCount++;
+          });
+        } catch (e) {}
+        try {
+          const now = Date.now();
+          const isrs = JSON.parse(localStorage.getItem('flashvn_ielts_srs_v1') || '{}');
+          Object.keys(isrs).forEach(function (k) {
+            const it = isrs[k];
+            if (it && typeof it === 'object' && it.due && it.due <= now) dueCount++;
+          });
+        } catch (e) {}
+        const dueEl = document.getElementById('fvResDueCount');
+        if (dueEl) dueEl.textContent = dueCount > 0 ? (dueCount + ' thẻ đến hạn') : 'Không có thẻ trễ';
+
+        // Subject progress summary from real storage keys
+        let progParts = [];
+        try {
+          const md = JSON.parse(localStorage.getItem('flashvn_math_done_v1') || '[]');
+          if (Array.isArray(md) && md.length) progParts.push('Toán: ' + md.length);
+        } catch (e) {}
+        try {
+          const srs = JSON.parse(localStorage.getItem('flashvn_srs_v1') || '{}');
+          const c = Object.keys(srs).length;
+          if (c) progParts.push('Anh: ' + c);
+        } catch (e) {}
+        try {
+          const isrs = JSON.parse(localStorage.getItem('flashvn_ielts_srs_v1') || '{}');
+          const c = Object.keys(isrs).length;
+          if (c) progParts.push('IELTS: ' + c);
+        } catch (e) {}
+        const progEl = document.getElementById('fvResProgress');
+        if (progEl) progEl.textContent = progParts.length ? progParts.join(' · ') : 'Mới bắt đầu';
+
+        // Latest exam score
+        let lastExamStr = 'Chưa có bài thi';
+        try {
+          const vh = JSON.parse(localStorage.getItem('flashvn_vact_hist_v1') || '[]');
+          const eh = JSON.parse(localStorage.getItem('flashvn_exam_history_v1') || '[]');
+          const latestV = Array.isArray(vh) && vh.length ? vh[0] : null;
+          const latestE = Array.isArray(eh) && eh.length ? eh[0] : null;
+          if (latestV && latestV.score != null) {
+            lastExamStr = 'V-ACT: ' + latestV.score + ' điểm';
+          } else if (latestE && latestE.score != null) {
+            lastExamStr = 'THPT: ' + latestE.score;
+          }
+        } catch (e) {}
+        const examEl = document.getElementById('fvResLastExam');
+        if (examEl) examEl.textContent = lastExamStr;
+
+        // Last backup timestamp
+        const bkEl = document.getElementById('fvResumeLastBk');
+        if (bkEl) {
+          const abks = fvLoadAutoBackups();
+          let lastManual = 0;
+          try { lastManual = Number(localStorage.getItem('flashvn_last_backup_at') || '0'); } catch (e) {}
+          const lastAny = Math.max(abks.length ? abks[0].createdAt : 0, lastManual);
+          bkEl.textContent = lastAny ? ('Sao lưu: ' + fmtTime(lastAny)) : 'Chưa sao lưu';
+        }
+      }
+
+      // Wire delegated clicks for Resume / Create Auto-Backup / Restore Auto-Backup
+      document.addEventListener('click', function (ev) {
+        const t = ev.target && ev.target.closest ? ev.target.closest('#fvResumeBtn,#fvCreateAutoBkBtn,[data-fv-restore-abk]') : null;
+        if (!t) return;
+        if (t.id === 'fvResumeBtn') {
+          const v = t.getAttribute('data-fv-resume-view') || 'ielts';
+          if (typeof window.setView === 'function') window.setView(v);
+        } else if (t.id === 'fvCreateAutoBkBtn') {
+          const snap = fvCreateAutoBackup('Sao lưu thủ công trên thiết bị', true);
+          if (snap && typeof showToast === 'function') showToast('Đã lưu bản sao lưu tự động trên thiết bị (' + snap.keyCount + ' mục).');
+        } else if (t.hasAttribute('data-fv-restore-abk')) {
+          fvRestoreAutoBackup(t.getAttribute('data-fv-restore-abk'));
+        }
+      });
+
+      // Wrap window.setView to auto-save session & auto-backup on returning to home / finishing exam
+      if (typeof window.setView === 'function' && !window.__fvAutoSaveWrapped) {
+        window.__fvAutoSaveWrapped = true;
+        const _prevSv = window.setView;
+        let _curV = 'home';
+        window.setView = function (viewName) {
+          const prevV = _curV;
+          _curV = viewName;
+          _prevSv(viewName);
+          if (STUDY_VIEWS.has(viewName)) {
+            saveLastSession(viewName);
+          }
+          if (viewName === 'home' && STUDY_VIEWS.has(prevV) && sessionDirty) {
+            fvCreateAutoBackup('Hoàn thành buổi học (' + (VIEW_LABELS[prevV] || prevV) + ')', false);
+          }
+          if (viewName === 'examreview') {
+            fvCreateAutoBackup('Hoàn thành bài kiểm tra', true);
+          }
+          if (viewName === 'home') fvRenderResumeCard();
+          if (viewName === 'settings') fvRenderAutoBackups();
+        };
+      }
+
+      // Flush save & snapshot on iOS background/pagehide/beforeunload
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && sessionDirty) {
+          fvCreateAutoBackup('Rời ứng dụng / chuyển nền', false);
+        }
+      });
+      window.addEventListener('pagehide', function () {
+        if (sessionDirty) fvCreateAutoBackup('Đóng / ẩn trang', false);
+      });
+
+      // Periodic auto-backup every 5 minutes while actively studying
+      setInterval(function () {
+        if (document.visibilityState === 'visible' && sessionDirty) {
+          fvCreateAutoBackup('Định kỳ khi đang học', false);
+        }
+      }, 5 * 60 * 1000);
+
+      // Initial render
+      window.fvCreateAutoBackup = fvCreateAutoBackup;
+      window.fvRenderAutoBackups = fvRenderAutoBackups;
+      window.fvRenderResumeCard = fvRenderResumeCard;
+      const _initUi = function () {
+        try {
+          const s = fvGetLastSession();
+          if (s && s.updatedAt) lastSavedAt = s.updatedAt;
+          setSaveBadge('ok');
+          fvRenderResumeCard();
+          fvRenderAutoBackups();
+        } catch (e) {}
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', _initUi);
+      } else {
+        setTimeout(_initUi, 120);
+      }
+    })();
+  </script>
+
+
+  <script id="fvPremiumBetaScript">
+    (function () {
+      const FV_PREM_KEY = 'flashvn_premium_beta_v1';
+      const FV_EVENTS_KEY = 'flashvn_review_events_v1';
+      const FV_MAX_EVENTS = 2000;
+
+      // Centralized Entitlement Config (easy to swap for online account auth in v3.5.1)
+      const FV_ENTITLEMENT_CONFIG = {
+        freeMaxDecks: 10,
+        features: {
+          unlimitedDecks:    { free: false, premium: true, label: 'Số lượng bộ thẻ không giới hạn', desc: 'Gói Free cho phép tạo tối đa 10 bộ thẻ mới. Các bộ thẻ đã có của bạn vẫn được giữ nguyên, học và chỉnh sửa bình thường.' },
+          weaknessAnalytics: { free: false, premium: true, label: 'Phân tích điểm yếu chuyên sâu', desc: 'Xem tỷ lệ đúng/sai thực tế theo 7 ngày, 30 ngày, toàn bộ thời gian, nhận diện thẻ yếu và ôn tập ngay.' },
+          customQuiz:        { free: false, premium: true, label: 'Kiểm tra tùy chỉnh nâng cao', desc: 'Chọn nhiều bộ thẻ, lọc thẻ từng sai, đảo thứ tự, chọn chiều mặt trước ↔ mặt sau và kiểm tra lại câu sai.' },
+          advancedThemes:    { free: false, premium: true, label: 'Tùy biến giao diện nâng cao', desc: 'Tính năng đang được lên kế hoạch cho phiên bản sau.' }
+        }
+      };
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      // ---- Entitlement Store (Local Beta Provider) ----
+      function loadStatus() {
+        try {
+          const r = localStorage.getItem(FV_PREM_KEY);
+          const p = r ? JSON.parse(r) : null;
+          if (p && (p.mode === 'free' || p.mode === 'premium')) return p;
+        } catch (e) {}
+        return { mode: 'free', grantedAt: null, source: 'local_beta_tester', version: 1 };
+      }
+      function saveStatus(st) {
+        try { localStorage.setItem(FV_PREM_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+      function isVerifiedLifetime() { return typeof window.fvIsVerifiedLifetime === 'function' && window.fvIsVerifiedLifetime(); }
+      function isPremium() { return isVerifiedLifetime(); }
+      function canUse(featureKey) {
+        const f = FV_ENTITLEMENT_CONFIG.features[featureKey];
+        if (!f) return true;
+        return isPremium() ? !!f.premium : !!f.free;
+      }
+      function getDeckLimit() { return isPremium() ? Infinity : FV_ENTITLEMENT_CONFIG.freeMaxDecks; }
+      function canCreateDeck(currentCount) {
+        return isPremium() || (Number(currentCount) || 0) < FV_ENTITLEMENT_CONFIG.freeMaxDecks;
+      }
+      function setBetaMode(mode) {
+        const next = mode === 'premium' ? 'premium' : 'free';
+        const cur = loadStatus();
+        const st = {
+          mode: next,
+          grantedAt: next === 'premium' ? (cur.grantedAt || Date.now()) : cur.grantedAt,
+          source: 'local_beta_tester',
+          version: 1
+        };
+        saveStatus(st);
+        renderPremiumPage();
+        if (typeof showToast === 'function') {
+          showToast(next === 'premium' ? 'Đã bật chế độ thử nghiệm: Premium Lifetime' : 'Đã chuyển về chế độ thử nghiệm: Free');
+        }
+      }
+
+      // ---- Paywall Modal ----
+      function openPaywall(featureKey) {
+        const f = FV_ENTITLEMENT_CONFIG.features[featureKey] || { label: 'FlashVN Premium', desc: 'Tính năng này dành cho gói FlashVN Premium Lifetime.' };
+        const m = document.getElementById('fvPaywallModal');
+        const t = document.getElementById('fvPaywallTitle');
+        const d = document.getElementById('fvPaywallDesc');
+        if (t) t.textContent = f.label;
+        if (d) d.textContent = f.desc;
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      }
+      function closePaywall() {
+        const m = document.getElementById('fvPaywallModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      }
+
+      // ---- Real Review Events Store (Zero Fake Data!) ----
+      function loadEvents() {
+        try {
+          const r = localStorage.getItem(FV_EVENTS_KEY);
+          const arr = r ? JSON.parse(r) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function saveEvents(arr) {
+        try { localStorage.setItem(FV_EVENTS_KEY, JSON.stringify(arr)); } catch (e) {}
+      }
+      function recordReviewEvent(ev) {
+        if (!ev || !ev.cardId) return false;
+        const now = Date.now();
+        const arr = loadEvents();
+        // Deduplicate rapid double-taps (< 800ms same card & source)
+        const dup = arr.length > 0 && arr[0].cardId === ev.cardId && arr[0].source === (ev.source || 'study') && (now - arr[0].ts) < 800;
+        if (dup) return false;
+        arr.unshift({
+          id: 'rv_' + now + '_' + Math.random().toString(36).slice(2, 6),
+          ts: now,
+          cardId: String(ev.cardId),
+          deckId: String(ev.deckId || ''),
+          deckTitle: String(ev.deckTitle || 'Chưa rõ bộ thẻ'),
+          front: String(ev.front || ''),
+          back: String(ev.back || ''),
+          correct: !!ev.correct,
+          score: Number(ev.score) || (ev.correct ? 3 : 1),
+          source: String(ev.source || 'study')
+        });
+        if (arr.length > FV_MAX_EVENTS) arr.length = FV_MAX_EVENTS;
+        saveEvents(arr);
+        return true;
+      }
+      window.fvRecordReviewEvent = recordReviewEvent;
+
+      // ---- Weakness Analysis Algorithm ----
+      // Card is weak ONLY if attempts >= 2 AND (wrongCount >= 2 OR accuracy < 0.65).
+      // Never marks unstudied cards as weak.
+      function computeAnalytics(range) {
+        const all = loadEvents();
+        const now = Date.now();
+        const cutoff = range === '7d' ? (now - 7*86400000) : (range === '30d' ? (now - 30*86400000) : 0);
+        const events = cutoff ? all.filter(function (e) { return e.ts >= cutoff; }) : all;
+        const total = events.length;
+        let right = 0, wrong = 0;
+        const byDeck = {};
+        const byCard = {};
+
+        events.forEach(function (e) {
+          if (e.correct) right++; else wrong++;
+          const dk = e.deckId || e.deckTitle || 'other';
+          if (!byDeck[dk]) byDeck[dk] = { deckId: dk, title: e.deckTitle || 'Bộ thẻ', total: 0, right: 0, wrong: 0 };
+          byDeck[dk].total++;
+          if (e.correct) byDeck[dk].right++; else byDeck[dk].wrong++;
+
+          const ck = e.cardId;
+          if (!byCard[ck]) byCard[ck] = { cardId: ck, deckId: dk, deckTitle: e.deckTitle || '', front: e.front, back: e.back, attempts: 0, right: 0, wrong: 0, lastTs: 0 };
+          byCard[ck].attempts++;
+          if (e.correct) byCard[ck].right++; else byCard[ck].wrong++;
+          if (e.ts > byCard[ck].lastTs) { byCard[ck].lastTs = e.ts; if (e.front) byCard[ck].front = e.front; if (e.back) byCard[ck].back = e.back; }
+        });
+
+        const weakCards = Object.values(byCard).map(function (c) {
+          const acc = c.attempts > 0 ? c.right / c.attempts : 1;
+          const daysAgo = (now - c.lastTs) / 86400000;
+          const recency = daysAgo <= 7 ? 1.5 : (daysAgo <= 30 ? 0.5 : 0);
+          const isWeak = c.attempts >= 2 && (c.wrong >= 2 || acc < 0.65);
+          const weakScore = Number((c.wrong * 3 + (1 - acc) * 5 + recency).toFixed(2));
+          return Object.assign({}, c, { acc: acc, isWeak: isWeak, weakScore: weakScore });
+        }).filter(function (c) { return c.isWeak; }).sort(function (a, b) { return b.weakScore - a.weakScore; });
+
+        const frequentWrong = Object.values(byCard).filter(function (c) { return c.wrong > 0; })
+          .sort(function (a, b) { return b.wrong - a.wrong || (a.right/a.attempts) - (b.right/b.attempts); })
+          .slice(0, 12);
+
+        return {
+          range: range,
+          total: total,
+          right: right,
+          wrong: wrong,
+          accuracy: total ? Math.round((right / total) * 100) : 0,
+          byDeck: Object.values(byDeck).sort(function (a, b) { return b.total - a.total; }),
+          weakCards: weakCards,
+          frequentWrong: frequentWrong
+        };
+      }
+
+      // ---- Render: FlashVN Premium Page ----
+      function renderPremiumPage() {
+        const el = document.getElementById('fvPremiumBody');
+        if (!el) return;
+        const st = loadStatus();
+        const prem = st.mode === 'premium';
+        const decks = (window.fvGetDecksSafe ? window.fvGetDecksSafe() : []);
+        const deckCount = decks.length;
+        const grantDate = st.grantedAt ? new Date(st.grantedAt).toLocaleDateString('vi-VN') : '—';
+
+        const rows = [
+          ['Tạo, sửa, xóa flashcard', 'Có', 'Có'],
+          ['Học & ôn tập cơ bản', 'Có', 'Có'],
+          ['Số lượng bộ thẻ', 'Tối đa 10', 'Không giới hạn'],
+          ['Số thẻ mỗi bộ', 'Không giới hạn', 'Không giới hạn'],
+          ['Sao lưu, khôi phục & xuất JSON', 'Có', 'Có'],
+          ['Thống kê cơ bản', 'Có', 'Có'],
+          ['Phân tích điểm yếu chuyên sâu', 'Không', 'Có'],
+          ['Kiểm tra tùy chỉnh nâng cao', 'Không', 'Có'],
+          ['Tùy biến giao diện nâng cao', 'Không', 'Có (sắp ra mắt)']
+        ];
+
+        const hero = prem
+          ? '<div class="fv-prem-hero space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
+                '<span class="text-[11px] opacity-80">Chế độ thử nghiệm cục bộ (v3.5.0 Beta)</span>' +
+              '</div>' +
+              '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
+              '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
+                '<div>• <b>Ngày cấp quyền:</b> ' + esc(grantDate) + ' (trọn đời · không có ngày hết hạn)</div>' +
+                '<div>• <b>Số bộ thẻ hiện có:</b> ' + deckCount + ' (không giới hạn)</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2 pt-2">' +
+                '<button type="button" data-fv-act="setView" data-fv-a0="analytics" class="fv-prem-btn-gold">📊 Phân tích điểm yếu</button>' +
+                '<button type="button" data-fv-act="setView" data-fv-a0="customquiz" class="rounded-xl border border-[#d4af6a]/60 bg-white/10 px-3.5 py-2 text-xs font-bold text-[#faf6ee]">🎯 Kiểm tra tùy chỉnh</button>' +
+              '</div>' +
+            '</div>'
+          : '<div class="fv-prem-hero space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                '<span class="fv-prem-badge">⏳ ĐANG THỬ NGHIỆM · CHƯA MỞ BÁN</span>' +
+                '<span class="text-[11px] opacity-80">Gói hiện tại: Free</span>' +
+              '</div>' +
+              '<h3 class="text-xl font-extrabold">FlashVN Premium Lifetime</h3>' +
+              '<p class="text-xs text-[#f3e7cc] leading-relaxed">Mô hình trả phí một lần, dùng trọn đời — mở khóa phân tích điểm yếu thực tế, kiểm tra tùy chỉnh nâng cao và tạo bộ thẻ không giới hạn.</p>' +
+              '<div class="text-xs text-[#f3e7cc]"><b>Bộ thẻ hiện có:</b> ' + deckCount + ' / ' + FV_ENTITLEMENT_CONFIG.freeMaxDecks + ' (Free chỉ giới hạn tạo mới, không khóa bộ cũ).</div>' +
+            '</div>';
+
+        const comp = '<div class="fv-prem-card space-y-2">' +
+          '<h4 class="text-sm font-extrabold">So sánh Free và Premium</h4>' +
+          '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse">' +
+            '<thead><tr class="border-b border-slate-200 dark:border-slate-700 text-left">' +
+              '<th class="py-2 pr-2">Tính năng</th><th class="py-2 px-2">Free</th><th class="py-2 pl-2 text-amber-700 dark:text-amber-300">Premium</th>' +
+            '</tr></thead><tbody>' +
+            rows.map(function (r) {
+              return '<tr class="border-b border-slate-100 dark:border-slate-800">' +
+                '<td class="py-2 pr-2 font-medium">' + r[0] + '</td>' +
+                '<td class="py-2 px-2 text-slate-500 dark:text-slate-400">' + r[1] + '</td>' +
+                '<td class="py-2 pl-2 font-bold text-emerald-700 dark:text-emerald-300">' + r[2] + '</td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody></table></div></div>';
+
+        const cfg = window.FV_COMMERCIAL_CONFIG || { priceLabel: '', contacts: {} };
+        const priceHtml = cfg.priceLabel
+          ? ('<div class="text-xs font-extrabold text-[#f3e7cc]">Giá mua một lần: ' + esc(cfg.priceLabel) + ' (trọn đời)</div>')
+          : ('<div class="text-xs text-[#f3e7cc]">Giá bán: Liên hệ chủ ứng dụng (chưa thiết lập trong cấu hình).</div>');
+
+        const _auth = (window.fvGetAuthSession ? window.fvGetAuthSession() : null);
+        const acctSection = '<div class="fv-prem-card space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<h4 class="text-sm font-extrabold">👤 Tài khoản FlashVN</h4>' +
+            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (_auth ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-600') + '">' + (_auth ? 'Đã đăng nhập' : 'Không bắt buộc cho Free') + '</span>' +
+          '</div>' +
+          (_auth
+            ? '<div class="text-xs text-slate-600 dark:text-slate-300">Email: <b>' + esc(_auth.email) + '</b> · Gói hiện tại: <b class="' + (prem ? 'text-amber-700 dark:text-amber-300' : 'text-slate-700 dark:text-slate-200') + '">' + (prem ? 'Premium Lifetime' : 'Free') + '</b></div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                '<button type="button" id="fvAuthSyncBtn" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">↻ Kiểm tra quyền Premium</button>' +
+                '<button type="button" id="fvAuthLogoutBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Đăng xuất</button>' +
+              '</div>'
+            : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
+                '<input id="fvAuthPass" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" autocomplete="current-password" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2">' +
+                '<button type="button" id="fvAuthLoginBtn" class="rounded-xl bg-[#174c3c] px-3 py-2 text-xs font-extrabold text-white">Đăng nhập</button>' +
+                '<button type="button" id="fvAuthSignupBtn" class="rounded-xl border border-[#174c3c] bg-white px-3 py-2 text-xs font-extrabold text-[#174c3c] dark:bg-slate-800 dark:text-[#f3e7cc]">Đăng ký mới</button>' +
+              '</div>' +
+              '<div class="pt-1 text-center"><button type="button" id="fvForgotToggleBtn" class="text-[11px] font-bold text-[#174c3c] dark:text-[#f3e7cc] underline">Quên tài khoản hoặc mật khẩu?</button></div>' +
+              '<div id="fvForgotBox" class="hidden rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-2 text-[11px] text-slate-700 dark:bg-amber-900/20 dark:border-amber-700 dark:text-slate-200">' +
+                '<div class="font-extrabold text-amber-900 dark:text-amber-200">Hỗ trợ khôi phục tài khoản thủ công (không cần Gmail)</div>' +
+                '<div>Để bảo mật tài khoản, FlashVN không cho phép tự đặt lại mật khẩu chỉ bằng email và không hiển thị mật khẩu cũ. Hãy liên hệ Admin qua một trong ba kênh bên dưới và cung cấp thông tin xác minh quyền sở hữu (email đã đăng ký, ngày mua/ghi chú giao dịch hoặc mã kích hoạt cũ nếu còn).</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">' +
+                  '<button type="button" data-fv-contact="facebook" class="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-2 text-[11px] font-bold text-blue-800">Facebook</button>' +
+                  '<button type="button" data-fv-contact="zalo" class="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-2 text-[11px] font-bold text-sky-800">Zalo</button>' +
+                  '<button type="button" data-fv-contact="instagram" class="rounded-lg border border-pink-200 bg-pink-50 px-2.5 py-2 text-[11px] font-bold text-pink-800">Instagram</button>' +
+                '</div>' +
+                '<div class="text-[10px] text-slate-500 dark:text-slate-400">Việc đặt lại mật khẩu qua Admin không làm mất dữ liệu học tập trên thiết bị hay quyền Premium Lifetime đã kích hoạt.</div>' +
+              '</div>') +
+          '<div id="fvAuthMsg" class="text-[11px] text-slate-500 dark:text-slate-400"></div>' +
+        '</div>';
+
+        const buySection = prem ? '' : (
+          '<div class="fv-prem-card space-y-2.5">' +
+            '<h4 class="text-sm font-extrabold">Khu vực 1 · Mua Premium Lifetime</h4>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Không có thanh toán tự động trong ứng dụng. Hãy liên hệ chủ ứng dụng qua một trong ba kênh bên dưới để được cấp mã kích hoạt riêng.</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+              '<button type="button" data-fv-contact="facebook" class="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-extrabold text-blue-800 dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-200">Liên hệ qua Facebook</button>' +
+              '<button type="button" data-fv-contact="zalo" class="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2.5 text-xs font-extrabold text-sky-800 dark:bg-sky-900/30 dark:border-sky-700 dark:text-sky-200">Liên hệ qua Zalo</button>' +
+              '<button type="button" data-fv-contact="instagram" class="rounded-xl border border-pink-200 bg-pink-50 px-3 py-2.5 text-xs font-extrabold text-pink-800 dark:bg-pink-900/30 dark:border-pink-700 dark:text-pink-200">Liên hệ qua Instagram</button>' +
+            '</div>' +
+            '<div id="fvContactMsg" class="text-[11px] text-amber-700 dark:text-amber-300 hidden"></div>' +
+          '</div>' +
+          '<div class="fv-prem-card space-y-2.5 border-[#d4af6a]/70">' +
+            '<h4 class="text-sm font-extrabold">Khu vực 2 · Tôi đã có mã kích hoạt</h4>' +
+            '<div class="flex flex-col sm:flex-row gap-2">' +
+              '<input id="fvActKeyInput" type="text" placeholder="Ví dụ: FVN-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold tracking-wider uppercase dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
+              '<button type="button" id="fvActRedeemBtn" class="fv-prem-btn-gold px-4 py-2.5">Xác nhận kích hoạt</button>' +
+            '</div>' +
+            '<div id="fvActStatusMsg" class="text-[11px] text-slate-500 dark:text-slate-400">Cần kết nối Internet để xác nhận mã trực tuyến. Mã hợp lệ sẽ kích hoạt Premium Lifetime ngay lập tức mà không mất dữ liệu học.</div>' +
+          '</div>'
+        );
+
+        const betaNote = (loadStatus().mode === 'premium' && !isVerifiedLifetime())
+          ? '<div class="fv-prem-card border-amber-300 bg-amber-50/70 text-xs text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">Lưu ý: Trạng thái thử nghiệm Beta cũ không phải bản quyền đã mua. Dữ liệu học tập của bạn vẫn được giữ nguyên.</div>'
+          : '';
+
+        const finalHero = prem
+          ? hero.replace('Đã mở khóa toàn bộ quyền lợi', 'FlashVN Premium Lifetime — Đã kích hoạt')
+          : hero.replace('Gói hiện tại: Free', 'Gói hiện tại: Free').replace('</div></div>', '</div></div>') + priceHtml.replace('class="text-xs', 'class="hidden');
+
+        el.innerHTML = finalHero + betaNote + acctSection + buySection + comp;
+      }
+
+      // ---- Render: Weakness Analytics (Premium) ----
+      let analyticsRange = '7d';
+      let weakSession = null;
+
+      function openOrRenderAnalytics() {
+        const el = document.getElementById('fvAnalyticsBody');
+        if (!el) return;
+        if (!canUse('weaknessAnalytics')) {
+          el.innerHTML = '<div class="fv-prem-card text-center space-y-3 py-6">' +
+            '<div class="text-3xl">👑</div>' +
+            '<h3 class="text-base font-extrabold">Tính năng FlashVN Premium</h3>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Mở chế độ Premium Lifetime để xem thống kê 7/30 ngày, phân tích thẻ yếu theo dữ liệu ôn tập thật và ôn lại ngay.</p>' +
+            '<button type="button" data-fv-act="setView" data-fv-a0="premium" class="fv-prem-btn-gold">Xem quyền lợi Premium</button>' +
+          '</div>';
+          return;
+        }
+        if (weakSession) { renderWeakSession(); return; }
+        const a = computeAnalytics(analyticsRange);
+        const filterHtml = '<div class="flex flex-wrap gap-2">' +
+          [['7d','7 ngày'],['30d','30 ngày'],['all','Toàn bộ']].map(function (it) {
+            return '<button type="button" data-fv-an-range="' + it[0] + '" class="fv-prem-chip ' + (analyticsRange === it[0] ? 'active' : '') + '">' + it[1] + '</button>';
+          }).join('') +
+        '</div>';
+
+        if (a.total === 0) {
+          el.innerHTML = filterHtml +
+            '<div class="fv-prem-card text-center space-y-2 py-8">' +
+              '<div class="text-2xl">📭</div>' +
+              '<div class="text-sm font-extrabold">Chưa có dữ liệu ôn tập trong khoảng thời gian này</div>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400">FlashVN v3.5.0 không tạo số liệu giả. Hãy học flashcard hoặc làm <b>Kiểm tra tùy chỉnh</b> để hệ thống bắt đầu ghi nhận lịch sử thực tế.</p>' +
+              '<div class="flex justify-center gap-2 pt-2">' +
+                '<button type="button" data-fv-act="setView" data-fv-a0="decks" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white">Học flashcard</button>' +
+                '<button type="button" data-fv-act="setView" data-fv-a0="customquiz" class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold">Kiểm tra tùy chỉnh</button>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        const kpi = '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+          '<div class="fv-prem-card text-center"><div class="text-[10px] uppercase font-bold text-slate-400">Tổng lượt ôn</div><div class="text-2xl font-extrabold mt-0.5">' + a.total + '</div></div>' +
+          '<div class="fv-prem-card text-center"><div class="text-[10px] uppercase font-bold text-emerald-600">Đúng</div><div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">' + a.right + '</div></div>' +
+          '<div class="fv-prem-card text-center"><div class="text-[10px] uppercase font-bold text-rose-600">Sai</div><div class="text-2xl font-extrabold text-rose-700 dark:text-rose-300 mt-0.5">' + a.wrong + '</div></div>' +
+          '<div class="fv-prem-card text-center"><div class="text-[10px] uppercase font-bold text-amber-600">Tỷ lệ đúng</div><div class="text-2xl font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">' + a.accuracy + '%</div></div>' +
+        '</div>';
+
+        const deckStats = '<div class="fv-prem-card space-y-2.5"><h4 class="text-sm font-extrabold">Thống kê theo bộ thẻ</h4>' +
+          a.byDeck.map(function (d) {
+            const pct = d.total ? Math.round((d.right / d.total) * 100) : 0;
+            const col = pct >= 80 ? '#059669' : (pct >= 60 ? '#d97706' : '#dc2626');
+            return '<div class="space-y-1">' +
+              '<div class="flex justify-between text-xs"><span class="font-bold truncate pr-2">' + esc(d.title) + '</span><span class="shrink-0 text-slate-500">' + d.right + '/' + d.total + ' (' + pct + '%)</span></div>' +
+              '<div class="fv-bar-track"><div class="fv-bar-fill" style="width:' + pct + '%;background:' + col + ';"></div></div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+
+        const weakHtml = '<div class="fv-prem-card space-y-2.5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<h4 class="text-sm font-extrabold">⚠ Thẻ yếu cần ưu tiên (' + a.weakCards.length + ')</h4>' +
+            '<button type="button" id="fvStartWeakBtn" class="fv-prem-btn-gold" ' + (a.weakCards.length ? '' : 'disabled style="opacity:0.5"') + '>Ôn tập thẻ yếu</button>' +
+          '</div>' +
+          (a.weakCards.length
+            ? '<div class="space-y-1.5">' + a.weakCards.slice(0, 15).map(function (c) {
+                return '<div class="flex items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/60 px-3 py-2 text-xs dark:bg-rose-900/20 dark:border-rose-800">' +
+                  '<div class="min-w-0"><div class="font-bold truncate">' + esc(c.front) + '</div><div class="text-[11px] text-slate-500 truncate">' + esc(c.back) + ' · ' + esc(c.deckTitle) + '</div></div>' +
+                  '<span class="shrink-0 font-extrabold text-rose-700 dark:text-rose-300">' + c.wrong + ' sai / ' + c.attempts + ' lượt</span>' +
+                '</div>';
+              }).join('') + '</div>'
+            : '<div class="text-xs text-slate-500 dark:text-slate-400">Hiện chưa có thẻ nào đạt ngưỡng thẻ yếu (cần ≥ 2 lượt ôn và ≥ 2 lần sai hoặc tỷ lệ đúng &lt; 65%).</div>') +
+        '</div>';
+
+        el.innerHTML = filterHtml + kpi + deckStats + weakHtml;
+      }
+
+      function renderWeakSession() {
+        const el = document.getElementById('fvAnalyticsBody');
+        if (!el || !weakSession) return;
+        const idx = weakSession.idx;
+        if (idx >= weakSession.cards.length) {
+          el.innerHTML = '<div class="fv-prem-card text-center space-y-3 py-6">' +
+            '<div class="text-3xl">🎉</div>' +
+            '<h3 class="text-base font-extrabold">Hoàn thành phiên ôn thẻ yếu!</h3>' +
+            '<p class="text-xs text-slate-500">Đã ôn ' + weakSession.cards.length + ' thẻ yếu (đúng ' + weakSession.right + ' / sai ' + weakSession.wrong + ').</p>' +
+            '<button type="button" id="fvExitWeakBtn" class="fv-prem-btn-gold">Quay lại Phân tích</button>' +
+          '</div>';
+          return;
+        }
+        const c = weakSession.cards[idx];
+        el.innerHTML = '<div class="fv-prem-card space-y-4">' +
+          '<div class="flex justify-between items-center text-xs"><span class="font-bold">Ôn thẻ yếu ' + (idx+1) + '/' + weakSession.cards.length + '</span><button type="button" id="fvExitWeakBtn" class="text-slate-500 underline">Thoát</button></div>' +
+          '<div class="rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 p-6 text-center space-y-2">' +
+            '<div class="text-xl font-extrabold">' + esc(c.front) + '</div>' +
+            (weakSession.flipped ? '<div class="text-sm text-emerald-700 dark:text-emerald-300 font-semibold pt-2 border-t border-slate-200 dark:border-slate-700">' + esc(c.back) + '</div>' : '<button type="button" id="fvFlipWeakBtn" class="mt-2 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold">Chạm để xem đáp án</button>') +
+          '</div>' +
+          (weakSession.flipped
+            ? '<div class="grid grid-cols-2 gap-2">' +
+                '<button type="button" data-fv-weak-ans="0" class="rounded-xl bg-rose-600 py-3 text-xs font-extrabold text-white">Chưa nhớ (Sai)</button>' +
+                '<button type="button" data-fv-weak-ans="1" class="rounded-xl bg-emerald-600 py-3 text-xs font-extrabold text-white">Đã nhớ (Đúng)</button>' +
+              '</div>'
+            : '') +
+        '</div>';
+      }
+
+      // ---- Render: Custom Quiz (Premium) ----
+      let cqConfig = { deckIds: [], count: 10, source: 'all', order: 'random', dir: 'front_back' };
+      let cqSession = null;
+
+      function getAllCardsFromSelected() {
+        const decks = (window.fvGetDecksSafe ? window.fvGetDecksSafe() : []);
+        const wrongSet = new Set(loadEvents().filter(function (e) { return !e.correct; }).map(function (e) { return e.cardId; }));
+        const seen = new Set();
+        const out = [];
+        decks.forEach(function (d) {
+          if (cqConfig.deckIds.length && !cqConfig.deckIds.includes(d.id)) return;
+          (d.cards || []).forEach(function (c) {
+            if (!c || !c.id || seen.has(c.id)) return;
+            if (cqConfig.source === 'wrong' && !wrongSet.has(c.id)) return;
+            seen.add(c.id);
+            out.push({
+              id: c.id,
+              deckId: d.id,
+              deckTitle: d.title || d.name || 'Bộ thẻ',
+              front: c.front || c.word || c.term || '',
+              back: c.back || c.meaning || c.def || ''
+            });
+          });
+        });
+        return out;
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function openOrRenderCustomQuiz() {
+        const el = document.getElementById('fvCustomQuizBody');
+        if (!el) return;
+        if (!canUse('customQuiz')) {
+          el.innerHTML = '<div class="fv-prem-card text-center space-y-3 py-6">' +
+            '<div class="text-3xl">👑</div>' +
+            '<h3 class="text-base font-extrabold">Tính năng FlashVN Premium</h3>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Mở chế độ Premium Lifetime để tạo bài kiểm tra tùy chỉnh từ nhiều bộ thẻ, lọc thẻ sai, đảo chiều hỏi và làm lại câu sai.</p>' +
+            '<button type="button" data-fv-act="setView" data-fv-a0="premium" class="fv-prem-btn-gold">Xem quyền lợi Premium</button>' +
+          '</div>';
+          return;
+        }
+        if (cqSession) { renderCustomQuizSession(); return; }
+        const decks = (window.fvGetDecksSafe ? window.fvGetDecksSafe() : []);
+        const deckChips = decks.map(function (d) {
+          const on = cqConfig.deckIds.includes(d.id);
+          return '<button type="button" data-fv-cq-deck="' + esc(d.id) + '" class="fv-prem-chip ' + (on ? 'active' : '') + '">' + esc(d.title || d.name || d.id) + ' (' + ((d.cards||[]).length) + ')</button>';
+        }).join('');
+
+        el.innerHTML = '<div class="fv-prem-card space-y-3.5">' +
+          '<div><div class="text-xs font-extrabold mb-1.5">1. Chọn bộ thẻ (để trống = tất cả)</div><div class="flex flex-wrap gap-1.5">' + (deckChips || '<span class="text-xs text-slate-400">Chưa có bộ thẻ nào.</span>') + '</div></div>' +
+          '<div><div class="text-xs font-extrabold mb-1.5">2. Số lượng câu hỏi</div><div class="flex flex-wrap gap-1.5">' +
+            [5,10,20,30,9999].map(function (n) {
+              return '<button type="button" data-fv-cq-count="' + n + '" class="fv-prem-chip ' + (cqConfig.count === n ? 'active' : '') + '">' + (n === 9999 ? 'Tất cả' : n + ' câu') + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<div><div class="text-xs font-extrabold mb-1.5">3. Nguồn thẻ</div><div class="flex flex-wrap gap-1.5">' +
+            '<button type="button" data-fv-cq-src="all" class="fv-prem-chip ' + (cqConfig.source === 'all' ? 'active' : '') + '">Tất cả thẻ</button>' +
+            '<button type="button" data-fv-cq-src="wrong" class="fv-prem-chip ' + (cqConfig.source === 'wrong' ? 'active' : '') + '">Chỉ thẻ từng sai</button>' +
+          '</div></div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<div><div class="text-xs font-extrabold mb-1.5">4. Thứ tự</div><div class="flex gap-1.5">' +
+              '<button type="button" data-fv-cq-order="random" class="fv-prem-chip ' + (cqConfig.order === 'random' ? 'active' : '') + '">Ngẫu nhiên</button>' +
+              '<button type="button" data-fv-cq-order="orig" class="fv-prem-chip ' + (cqConfig.order === 'orig' ? 'active' : '') + '">Thứ tự gốc</button>' +
+            '</div></div>' +
+            '<div><div class="text-xs font-extrabold mb-1.5">5. Chiều hỏi</div><div class="flex flex-wrap gap-1.5">' +
+              '<button type="button" data-fv-cq-dir="front_back" class="fv-prem-chip ' + (cqConfig.dir === 'front_back' ? 'active' : '') + '">Trước → Sau</button>' +
+              '<button type="button" data-fv-cq-dir="back_front" class="fv-prem-chip ' + (cqConfig.dir === 'back_front' ? 'active' : '') + '">Sau → Trước</button>' +
+            '</div></div>' +
+          '</div>' +
+          '<div id="fvCqNotice" class="text-[11px] text-amber-700 dark:text-amber-300 hidden"></div>' +
+          '<button type="button" id="fvStartCqBtn" class="w-full fv-prem-btn-gold py-3 text-sm">▶ Bắt đầu kiểm tra</button>' +
+        '</div>';
+      }
+
+      function startCustomQuiz(overrideCards) {
+        let pool = overrideCards ? overrideCards.slice() : getAllCardsFromSelected();
+        if (!pool.length) {
+          const n = document.getElementById('fvCqNotice');
+          if (n) { n.textContent = 'Không có thẻ nào phù hợp với bộ lọc hiện tại (chưa có thẻ sai hoặc bộ thẻ trống).'; n.classList.remove('hidden'); }
+          else if (typeof showToast === 'function') showToast('Không có thẻ phù hợp để bắt đầu.');
+          return;
+        }
+        if (cqConfig.order === 'random') pool = shuffle(pool);
+        const requested = overrideCards ? pool.length : cqConfig.count;
+        const actual = Math.min(pool.length, requested);
+        const note = (!overrideCards && requested !== 9999 && pool.length < requested)
+          ? ('Chỉ có ' + pool.length + ' thẻ phù hợp (ít hơn ' + requested + ' câu đã chọn) — bài kiểm tra không tự nhân bản câu hỏi.')
+          : '';
+        const chosen = pool.slice(0, actual);
+        // Build MCQ options cleanly without duplicating target
+        const allBackPool = pool.length >= 4 ? pool : getAllCardsFromSelected();
+        const items = chosen.map(function (c) {
+          const prompt = cqConfig.dir === 'front_back' ? c.front : c.back;
+          const ansText = cqConfig.dir === 'front_back' ? c.back : c.front;
+          const dist = shuffle(allBackPool.filter(function (x) {
+            const txt = cqConfig.dir === 'front_back' ? x.back : x.front;
+            return x.id !== c.id && txt && txt !== ansText;
+          })).slice(0, 3).map(function (x) { return cqConfig.dir === 'front_back' ? x.back : x.front; });
+          const opts = shuffle([ansText].concat(dist));
+          return { card: c, prompt: prompt, ansText: ansText, opts: opts, picked: null, correct: false };
+        });
+        cqSession = { items: items, idx: 0, note: note, done: false };
+        renderCustomQuizSession();
+      }
+
+      function renderCustomQuizSession() {
+        const el = document.getElementById('fvCustomQuizBody');
+        if (!el || !cqSession) return;
+        if (cqSession.done) {
+          const total = cqSession.items.length;
+          const right = cqSession.items.filter(function (x) { return x.correct; }).length;
+          const wrongItems = cqSession.items.filter(function (x) { return !x.correct; });
+          const pct = total ? Math.round((right / total) * 100) : 0;
+          el.innerHTML = '<div class="fv-prem-card space-y-3">' +
+            '<div class="text-center space-y-1">' +
+              '<div class="text-3xl">' + (pct >= 80 ? '🏆' : '📝') + '</div>' +
+              '<h3 class="text-lg font-extrabold">Kết quả: ' + right + '/' + total + ' (' + pct + '%)</h3>' +
+            '</div>' +
+            '<div class="flex flex-wrap gap-2 justify-center">' +
+              (wrongItems.length ? '<button type="button" id="fvCqRetryWrongBtn" class="fv-prem-btn-gold">Kiểm tra lại ' + wrongItems.length + ' câu sai</button>' : '') +
+              '<button type="button" id="fvCqExitBtn" class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold">Thiết lập bài mới</button>' +
+            '</div>' +
+            (wrongItems.length
+              ? '<div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700"><div class="text-xs font-extrabold">Xem lại câu sai</div>' +
+                  wrongItems.map(function (it) {
+                    return '<div class="rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 p-2.5 text-xs">' +
+                      '<div class="font-bold">' + esc(it.prompt) + '</div>' +
+                      '<div class="text-emerald-700 dark:text-emerald-300">Đáp án đúng: <b>' + esc(it.ansText) + '</b></div>' +
+                      '<div class="text-rose-700 dark:text-rose-300">Bạn chọn: ' + esc(it.picked || '(chưa chọn)') + '</div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>'
+              : '') +
+          '</div>';
+          return;
+        }
+        const it = cqSession.items[cqSession.idx];
+        el.innerHTML = '<div class="fv-prem-card space-y-3.5">' +
+          (cqSession.note ? '<div class="rounded-lg bg-amber-50 border border-amber-200 p-2 text-[11px] text-amber-900">' + esc(cqSession.note) + '</div>' : '') +
+          '<div class="flex justify-between items-center text-xs"><span class="font-bold">Câu ' + (cqSession.idx+1) + '/' + cqSession.items.length + '</span><button type="button" id="fvCqExitBtn" class="text-slate-500 underline">Thoát</button></div>' +
+          '<div class="rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 p-5 text-center">' +
+            '<div class="text-[10px] uppercase font-bold text-slate-400 mb-1">' + esc(it.card.deckTitle) + '</div>' +
+            '<div class="text-lg font-extrabold">' + esc(it.prompt) + '</div>' +
+          '</div>' +
+          '<div class="space-y-2">' +
+            it.opts.map(function (opt, oi) {
+              return '<button type="button" data-fv-cq-opt="' + oi + '" class="w-full text-left rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-3 text-xs font-semibold hover:border-indigo-400">' + String.fromCharCode(65+oi) + '. ' + esc(opt) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }
+
+      // ---- Delegated Clicks ----
+      document.addEventListener('click', function (ev) {
+        const t = ev.target && ev.target.closest ? ev.target.closest('[data-fv-prem-mode],#fvPaywallCloseBtn,#fvPaywallViewBtn,[data-fv-an-range],#fvStartWeakBtn,#fvExitWeakBtn,#fvFlipWeakBtn,[data-fv-weak-ans],[data-fv-cq-deck],[data-fv-cq-count],[data-fv-cq-src],[data-fv-cq-order],[data-fv-cq-dir],#fvStartCqBtn,[data-fv-cq-opt],#fvCqExitBtn,#fvCqRetryWrongBtn') : null;
+        if (!t) return;
+        if (t.hasAttribute('data-fv-prem-mode')) setBetaMode(t.getAttribute('data-fv-prem-mode'));
+        else if (t.id === 'fvPaywallCloseBtn') closePaywall();
+        else if (t.id === 'fvPaywallViewBtn') { closePaywall(); if (window.setView) window.setView('premium'); }
+        else if (t.hasAttribute('data-fv-an-range')) { analyticsRange = t.getAttribute('data-fv-an-range'); openOrRenderAnalytics(); }
+        else if (t.id === 'fvStartWeakBtn') {
+          const a = computeAnalytics(analyticsRange);
+          if (!a.weakCards.length) return;
+          weakSession = { cards: a.weakCards, idx: 0, flipped: false, right: 0, wrong: 0 };
+          renderWeakSession();
+        }
+        else if (t.id === 'fvExitWeakBtn') { weakSession = null; openOrRenderAnalytics(); }
+        else if (t.id === 'fvFlipWeakBtn') { if (weakSession) { weakSession.flipped = true; renderWeakSession(); } }
+        else if (t.hasAttribute('data-fv-weak-ans')) {
+          if (!weakSession) return;
+          const ok = t.getAttribute('data-fv-weak-ans') === '1';
+          const c = weakSession.cards[weakSession.idx];
+          if (ok) weakSession.right++; else weakSession.wrong++;
+          recordReviewEvent({ cardId: c.cardId, deckId: c.deckId, deckTitle: c.deckTitle, front: c.front, back: c.back, correct: ok, score: ok ? 4 : 1, source: 'weak_review' });
+          weakSession.idx++; weakSession.flipped = false; renderWeakSession();
+        }
+        else if (t.hasAttribute('data-fv-cq-deck')) {
+          const id = t.getAttribute('data-fv-cq-deck');
+          const i = cqConfig.deckIds.indexOf(id);
+          if (i >= 0) cqConfig.deckIds.splice(i, 1); else cqConfig.deckIds.push(id);
+          openOrRenderCustomQuiz();
+        }
+        else if (t.hasAttribute('data-fv-cq-count')) { cqConfig.count = Number(t.getAttribute('data-fv-cq-count')); openOrRenderCustomQuiz(); }
+        else if (t.hasAttribute('data-fv-cq-src')) { cqConfig.source = t.getAttribute('data-fv-cq-src'); openOrRenderCustomQuiz(); }
+        else if (t.hasAttribute('data-fv-cq-order')) { cqConfig.order = t.getAttribute('data-fv-cq-order'); openOrRenderCustomQuiz(); }
+        else if (t.hasAttribute('data-fv-cq-dir')) { cqConfig.dir = t.getAttribute('data-fv-cq-dir'); openOrRenderCustomQuiz(); }
+        else if (t.id === 'fvStartCqBtn') startCustomQuiz(null);
+        else if (t.id === 'fvCqExitBtn') { cqSession = null; openOrRenderCustomQuiz(); }
+        else if (t.id === 'fvCqRetryWrongBtn') {
+          const w = cqSession.items.filter(function (x) { return !x.correct; }).map(function (x) { return x.card; });
+          startCustomQuiz(w);
+        }
+        else if (t.hasAttribute('data-fv-cq-opt')) {
+          if (!cqSession || cqSession.done) return;
+          const oi = Number(t.getAttribute('data-fv-cq-opt'));
+          const it = cqSession.items[cqSession.idx];
+          it.picked = it.opts[oi];
+          it.correct = (it.picked === it.ansText);
+          recordReviewEvent({ cardId: it.card.id, deckId: it.card.deckId, deckTitle: it.card.deckTitle, front: it.card.front, back: it.card.back, correct: it.correct, score: it.correct ? 4 : 1, source: 'custom_quiz' });
+          if (cqSession.idx < cqSession.items.length - 1) cqSession.idx++;
+          else cqSession.done = true;
+          renderCustomQuizSession();
+        }
+      });
+
+      window.FlashVNPremium = {
+        config: FV_ENTITLEMENT_CONFIG,
+        loadStatus: loadStatus,
+        isPremium: isPremium,
+        canUse: canUse,
+        getDeckLimit: getDeckLimit,
+        canCreateDeck: canCreateDeck,
+        setBetaMode: setBetaMode,
+        openPaywall: openPaywall,
+        closePaywall: closePaywall,
+        computeAnalytics: computeAnalytics,
+        renderPremiumPage: renderPremiumPage,
+        openOrRenderAnalytics: openOrRenderAnalytics,
+        openOrRenderCustomQuiz: openOrRenderCustomQuiz
+      };
+    })();
+  </script>
+
+
+  <script id="fvCommercialConfigScript">
+    // CẤU HÌNH TẬP TRUNG CHO CHỦ ỨNG DỤNG (chỉnh sửa tại đây, không cần sửa giao diện)
+    window.FV_COMMERCIAL_CONFIG = {
+      priceLabel: '',     // Ví dụ: '49.000đ' (để trống nếu chưa công bố)
+      contacts: {
+        facebook: '',     // Ví dụ: 'https://facebook.com/ten-cua-ban'
+        zalo: '',         // Ví dụ: 'https://zalo.me/09xxxxxxxx'
+        instagram: ''     // Ví dụ: 'https://instagram.com/ten-cua-ban'
+      },
+      // Dán Project URL và Anon Public Key từ Supabase Dashboard -> Project Settings -> API
+      supabaseUrl: 'https://qwlabgyffkyelwrcclfa.supabase.co',
+      supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3bGFiZ3lmZmt5ZWx3cmNjbGZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNzMzNDUsImV4cCI6MjExMzc0OTM0NX0.xRJcGFJBXnwNG-IZJHPYszzqzNlFIiaIAIU8A27f4JA'
+    };
+    const FV_AUTH_KEY = 'flashvn_auth_session_v1';
+    window.fvGetAuthSession = function () {
+      try {
+        const s = JSON.parse(localStorage.getItem(FV_AUTH_KEY) || 'null');
+        return (s && s.access_token && s.email) ? s : null;
+      } catch (e) { return null; }
+    };
+    function fvSaveAuthSession(s) {
+      try {
+        if (s) localStorage.setItem(FV_AUTH_KEY, JSON.stringify(s));
+        else localStorage.removeItem(FV_AUTH_KEY);
+      } catch (e) {}
+    }
+    window.fvIsVerifiedLifetime = function () {
+      try {
+        const auth = window.fvGetAuthSession ? window.fvGetAuthSession() : null;
+        const r = JSON.parse(localStorage.getItem('flashvn_entitlement_v1') || 'null');
+        if (!r || r.plan !== 'lifetime' || r.status !== 'active' || r.verifiedOnline !== true) return false;
+        // Strict per-account isolation: if logged in, cached entitlement must match current user_id
+        if (auth && auth.user_id && r.userId && r.userId !== auth.user_id) return false;
+        if (!auth) return false;
+        return true;
+      } catch (e) { return false; }
+    };
+
+    function fvSbReady() {
+      const c = window.FV_COMMERCIAL_CONFIG || {};
+      return !!(c.supabaseUrl && c.supabaseAnonKey);
+    }
+
+    async function fvSyncEntitlementFromServer() {
+      const msgEl = document.getElementById('fvAuthMsg');
+      const auth = window.fvGetAuthSession();
+      if (!auth) { if (msgEl) msgEl.textContent = 'Vui lòng đăng nhập để kiểm tra quyền.'; return; }
+      if (!fvSbReady()) { if (msgEl) msgEl.textContent = 'Supabase chưa được cấu hình (supabaseUrl / supabaseAnonKey).'; return; }
+      if (msgEl) msgEl.textContent = '⏳ Đang kiểm tra quyền Premium từ máy chủ...';
+      try {
+        const url = window.FV_COMMERCIAL_CONFIG.supabaseUrl.replace(/\/$/, '');
+        const r = await fetch(url + '/rest/v1/premium_entitlements?select=plan,status,granted_at&user_id=eq.' + encodeURIComponent(auth.user_id || ''), {
+          headers: { 'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey, 'Authorization': 'Bearer ' + auth.access_token }
+        });
+        if (!r.ok) {
+          if (msgEl) msgEl.textContent = 'Không kiểm tra được lúc này (HTTP ' + r.status + '). Quyền đã lưu trên máy vẫn được giữ nguyên.';
+          return;
+        }
+        const rows = await r.json();
+        const active = Array.isArray(rows) && rows.find(function (x) { return x.status === 'active' && x.plan === 'lifetime'; });
+        if (active) {
+          localStorage.setItem('flashvn_entitlement_v1', JSON.stringify({
+            plan: 'lifetime', status: 'active', verifiedOnline: true, grantedAt: active.granted_at || Date.now(), userId: auth.user_id || ''
+          }));
+          if (msgEl) msgEl.textContent = '✓ Tài khoản đã kích hoạt Premium Lifetime!';
+        } else {
+          try { localStorage.removeItem('flashvn_entitlement_v1'); } catch (e) {}
+          if (msgEl) msgEl.textContent = 'Tài khoản hiện đang ở gói Free (chưa có Premium Lifetime).';
+        }
+        if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+      } catch (e) {
+        if (msgEl) msgEl.textContent = 'Mất kết nối. Dữ liệu và quyền đã lưu trên máy vẫn an toàn.';
+      }
+    }
+
+    document.addEventListener('click', async function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-fv-contact],#fvActRedeemBtn,#fvAuthLoginBtn,#fvAuthSignupBtn,#fvAuthLogoutBtn,#fvAuthSyncBtn,#fvForgotToggleBtn') : null;
+      if (!btn) return;
+
+      if (btn.id === 'fvForgotToggleBtn') {
+        const fb = document.getElementById('fvForgotBox');
+        if (fb) fb.classList.toggle('hidden');
+        return;
+      }
+      if (btn.id === 'fvAuthLogoutBtn') {
+        fvSaveAuthSession(null);
+        // Never deletes local learning data!
+        if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+        return;
+      }
+      if (btn.id === 'fvAuthSyncBtn') {
+        fvSyncEntitlementFromServer();
+        return;
+      }
+      if (btn.id === 'fvAuthLoginBtn' || btn.id === 'fvAuthSignupBtn') {
+        const msgEl = document.getElementById('fvAuthMsg');
+        const email = ((document.getElementById('fvAuthEmail') || {}).value || '').trim();
+        const pass = ((document.getElementById('fvAuthPass') || {}).value || '').trim();
+        if (!email || pass.length < 6) {
+          if (msgEl) msgEl.textContent = 'Vui lòng nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';
+          return;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (msgEl) msgEl.textContent = 'Cần kết nối Internet để đăng nhập / đăng ký.';
+          return;
+        }
+        if (!fvSbReady()) {
+          if (msgEl) msgEl.textContent = 'Chưa cấu hình Supabase URL và Anon Key trong FV_COMMERCIAL_CONFIG.';
+          return;
+        }
+        btn.disabled = true;
+        const isSignup = btn.id === 'fvAuthSignupBtn';
+        if (msgEl) msgEl.textContent = isSignup ? '⏳ Đang tạo tài khoản...' : '⏳ Đang đăng nhập...';
+        try {
+          const base = window.FV_COMMERCIAL_CONFIG.supabaseUrl.replace(/\/$/, '');
+          const endpoint = isSignup ? (base + '/auth/v1/signup') : (base + '/auth/v1/token?grant_type=password');
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey },
+            body: JSON.stringify({ email: email, password: pass })
+          });
+          const d = await r.json().catch(function () { return {}; });
+          btn.disabled = false;
+          if (!r.ok) {
+            if (msgEl) msgEl.textContent = '⚠ ' + (d.error_description || d.msg || d.message || ('Thất bại (HTTP ' + r.status + ')'));
+            return;
+          }
+          if (d.access_token) {
+            fvSaveAuthSession({ access_token: d.access_token, email: (d.user && d.user.email) || email, user_id: (d.user && d.user.id) || '' });
+            if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+            fvSyncEntitlementFromServer();
+          } else if (isSignup) {
+            if (msgEl) msgEl.textContent = '✓ Đã gửi email xác nhận. Hãy mở email bấm link xác nhận rồi quay lại Đăng nhập.';
+          }
+        } catch (e) {
+          btn.disabled = false;
+          if (msgEl) msgEl.textContent = 'Không kết nối được máy chủ. Vui lòng thử lại sau.';
+        }
+        return;
+      }
+
+      if (btn.hasAttribute('data-fv-contact')) {
+        const ch = btn.getAttribute('data-fv-contact');
+        const url = (window.FV_COMMERCIAL_CONFIG.contacts && window.FV_COMMERCIAL_CONFIG.contacts[ch]) || '';
+        const msgEl = document.getElementById('fvContactMsg') || document.getElementById('fvAuthMsg');
+        if (!url) {
+          if (msgEl) {
+            msgEl.textContent = 'Chưa thiết lập đường dẫn liên hệ ' + ch.toUpperCase() + '. Chủ ứng dụng cần điền vào FV_COMMERCIAL_CONFIG.';
+            msgEl.classList.remove('hidden');
+          }
+          return;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (btn.id === 'fvActRedeemBtn') {
+        const inp = document.getElementById('fvActKeyInput');
+        const stEl = document.getElementById('fvActStatusMsg');
+        const code = (inp ? inp.value : '').trim().toUpperCase();
+        if (!code) {
+          if (stEl) stEl.textContent = 'Vui lòng nhập mã kích hoạt trước khi bấm xác nhận.';
+          return;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (stEl) stEl.textContent = 'Bạn đang ngoại tuyến. Cần kết nối Internet để xác nhận mã kích hoạt.';
+          return;
+        }
+        if (!fvSbReady()) {
+          if (stEl) stEl.textContent = 'Dịch vụ xác nhận trực tuyến (Supabase) chưa được cấu hình. Không kích hoạt Premium khi chưa xác nhận máy chủ.';
+          return;
+        }
+        const auth = window.fvGetAuthSession();
+        if (!auth) {
+          if (stEl) stEl.textContent = 'Vui lòng đăng ký hoặc đăng nhập ở mục Tài khoản FlashVN phía trên trước khi kích hoạt mã (để gắn quyền vào tài khoản và khôi phục khi đổi máy).';
+          return;
+        }
+        btn.disabled = true;
+        if (stEl) stEl.textContent = '⏳ Đang xác nhận mã với máy chủ...';
+        fetch(window.FV_COMMERCIAL_CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/redeem_activation_key', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey,
+            'Authorization': 'Bearer ' + auth.access_token
+          },
+          body: JSON.stringify({ p_code: code })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+        }).then(function (res) {
+          btn.disabled = false;
+          if (!res.ok) {
+            if (stEl) stEl.textContent = 'Dịch vụ xác nhận tạm thời không khả dụng (HTTP ' + res.status + '). Vui lòng thử lại sau.';
+            return;
+          }
+          if (res.data && res.data.ok === true) {
+            localStorage.setItem('flashvn_entitlement_v1', JSON.stringify({
+              plan: 'lifetime', status: 'active', verifiedOnline: true, grantedAt: res.data.granted_at || Date.now(), userId: auth.user_id || ''
+            }));
+            localStorage.setItem('flashvn_premium_beta_v1', JSON.stringify({
+              mode: 'premium', grantedAt: Date.now(), source: 'online_key', version: 1
+            }));
+            if (stEl) stEl.textContent = '✓ ' + (res.data.message || 'Kích hoạt thành công!');
+            if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+          } else {
+            if (stEl) stEl.textContent = '⚠ ' + ((res.data && res.data.message) || 'Mã kích hoạt không hợp lệ.');
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          if (stEl) stEl.textContent = 'Không kết nối được dịch vụ xác nhận. Vui lòng thử lại sau (dữ liệu của bạn vẫn an toàn).';
+        });
+      }
+    });
   </script>
 
 </body>
