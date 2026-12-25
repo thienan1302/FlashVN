@@ -13367,7 +13367,7 @@
           const endpoint = isSignup ? (base + '/auth/v1/signup') : (base + '/auth/v1/token?grant_type=password');
           const r = await fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey },
+            headers: { 'Content-Type': 'application/json', 'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey, 'Authorization': 'Bearer ' + window.FV_COMMERCIAL_CONFIG.supabaseAnonKey },
             body: JSON.stringify({ email: email, password: pass })
           });
           const d = await r.json().catch(function () { return {}; });
@@ -13385,7 +13385,7 @@
           }
         } catch (e) {
           btn.disabled = false;
-          if (msgEl) msgEl.textContent = 'Không kết nối được máy chủ. Vui lòng thử lại sau.';
+          if (msgEl) msgEl.textContent = 'Không kết nối được máy chủ (' + (e && e.message ? e.message : 'network error') + '). Vui lòng kiểm tra mạng hoặc tải lại bản mới.';
         }
         return;
       }
