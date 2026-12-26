@@ -1840,7 +1840,7 @@
         <button type="button" data-fv-act="setView" data-fv-a0="guide" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📖 Hướng dẫn sử dụng</button>
         <button type="button" data-fv-act="setView" data-fv-a0="settings" class="inline-flex items-center gap-1.5 rounded-full border border-[#174c3c]/30 bg-[#174c3c] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0f382c]">⚙ Cài đặt &amp; Dữ liệu</button>
         <button type="button" data-fv-act="setView" data-fv-a0="studyplanner" class="inline-flex items-center gap-1.5 rounded-full border border-[#174c3c]/30 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-[#174c3c] shadow-sm hover:bg-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-700/60">🗓 Lộ trình học tập</button>
-        <button type="button" data-fv-act="setView" data-fv-a0="writing" class="inline-flex items-center gap-1.5 rounded-full border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-extrabold text-indigo-800 shadow-sm hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-700/60">✍️ Writing Studio</button>
+        <button type="button" data-fv-act="setView" data-fv-a0="writing" class="inline-flex items-center gap-1.5 rounded-full border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-extrabold text-indigo-800 shadow-sm hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-700/60">✍️ Writing Studio 👑</button>
         <button type="button" data-fv-act="setView" data-fv-a0="premium" class="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/70 bg-[#faf6ee] px-3.5 py-2 text-xs font-extrabold text-[#174c3c] shadow-sm hover:bg-[#f3e7cc] dark:bg-[#174c3c]/60 dark:text-[#f3e7cc]">👑 Premium</button>
         <button type="button" data-fv-act="setView" data-fv-a0="analytics" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📊 Phân tích</button>
         <button type="button" data-fv-act="setView" data-fv-a0="customquiz" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">🎯 Kiểm tra tùy chỉnh</button>
@@ -7250,7 +7250,7 @@
         const box = document.getElementById('geminiMessages');
         if (!box) return;
         if (!geminiHistory.length) {
-          box.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-slate-500">Xin chào! Mình là <strong>Gia sư FlashVN</strong>. Bạn có thể hỏi bất kỳ công thức, từ vựng, câu hỏi Tiếng Việt, Vật lý 12, 360° hay Toán 12 nào trong ứng dụng.</div>';
+          box.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-slate-500">Xin chào! Mình là <strong>Gia sư FlashVN</strong>. Bạn có thể hỏi bất kỳ công thức, từ vựng IELTS, câu hỏi Toán/Lý/Tiếng Việt/V-ACT, Lộ trình học tập, hoặc dán bài IELTS Writing vào đây để nhờ mình chữa chi tiết!</div>';
           return;
         }
         box.innerHTML = geminiHistory.map(function (msg, msgIdx) {
@@ -7293,7 +7293,7 @@
         btn.disabled = true;
         btn.textContent = '...';
 
-        const sysPrompt = 'Bạn là Gia sư AI của ứng dụng ôn thi FlashVN (Việt Nam), chuyên giải đáp ngắn gọn, rõ ràng từng bước cho 5 môn: Tiếng Anh (Unit 1–5 THPT), Vật lý 12, 360° Vật lý (nhiệt, khí lí tưởng, từ trường, hạt nhân), Tiếng Việt (V-ACT) và Toán 12 (11 chuyên đề THPTQG). Ưu tiên trả lời dễ hiểu, chỉ rõ mẹo tránh bẫy; nếu câu hỏi ngoài phạm vi học tập thì nhẹ nhàng nhắc quay lại nội dung ôn thi. Khi giải thích, phân biệt rõ kiến thức cốt lõi trong chương trình/tài liệu gốc với phần mở rộng bổ sung và không tự bịa đáp án chính thức.';
+        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v3.9.1). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v3.9.3: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 256 đề thực tế đã xác minh (123 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org và 251 Reported actual test từ BC/IDP), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1-5, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
         try {
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
           const recentTurns = geminiHistory.slice(-10).map(function (m, idx, arr) {
@@ -12983,7 +12983,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.9.0</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.9.3</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -13038,7 +13038,7 @@
                 '<button type="button" id="fvAuthLogoutBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Đăng xuất</button>' +
               '</div>' +
               '<div id="fvAuthMsg" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 break-words">' + esc(window._fvLastSyncMsg || '') + '</div>' +
-              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.9.0</div>'
+              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.9.3</div>'
             : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
@@ -14609,6 +14609,93 @@
   function kPrefs() { return 'flashvn_ws_prefs_v1__' + userScope(); }
   function kCustomBank() { return 'flashvn_ws_custom_bank_v1'; }
   function kLastSession() { return 'flashvn_last_session_v1__' + userScope(); }
+  function kPromptImages() { return 'flashvn_ws_images_v1'; }
+  function isWritingUnlocked() {
+    return typeof window.fvIsVerifiedLifetime === 'function' && window.fvIsVerifiedLifetime();
+  }
+  function getPromptImagesMap() {
+    return safeJson(kPromptImages(), {});
+  }
+  function getPromptImage(it) {
+    if (!it) return null;
+    const localImgs = getPromptImagesMap();
+    if (localImgs && localImgs[it.id]) return localImgs[it.id];
+    const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+    if (custom.edits && custom.edits[it.id] && custom.edits[it.id].imageUrl) return custom.edits[it.id].imageUrl;
+    return it.imageUrl || null;
+  }
+  function hasPromptVisual(it) {
+    if (!it) return false;
+    return Boolean(it.chartSvg || getPromptImage(it));
+  }
+  function openImageZoom(src, caption) {
+    if (!src) return;
+    let ov = document.getElementById('wsImgZoomOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'wsImgZoomOverlay';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;';
+      ov.addEventListener('click', function () { ov.remove(); });
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = '<img src="' + esc(src) + '" style="max-width:100%;max-height:82vh;object-fit:contain;border-radius:10px;background:#fff;" alt="Biểu đồ Task 1" />' +
+      (caption ? '<div style="color:#e2e8f0;font-size:12px;text-align:center;">' + esc(caption) + '</div>' : '') +
+      '<div style="color:#94a3b8;font-size:11px;">Chạm bất kỳ đâu để đóng</div>';
+  }
+  function renderChartBlock(it, isMock) {
+    if (!it || it.taskType !== 'task1') return '';
+    const imgSrc = getPromptImage(it);
+    const srcCredit = it.sourceUrl
+      ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName || 'Nguồn gốc') + ' ↗</a>'
+      : esc(it.sourceName || 'Không rõ nguồn');
+    if (it.chartSvg && !imgSrc) {
+      return '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 p-2 space-y-1.5">' +
+        '<div class="flex flex-wrap items-center justify-between gap-1 text-[10px]">' +
+          (it.chartIsReconstructed ? '<span class="font-bold text-sky-700 dark:text-sky-300">📊 Biểu đồ minh họa tái dựng theo đề (xem trực tiếp offline)</span>' : '<span class="font-bold text-emerald-700 dark:text-emerald-400">📊 Biểu đồ luyện tập tích hợp sẵn (xem offline)</span>') +
+          '<span class="text-slate-400">' + srcCredit + '</span>' +
+        '</div>' +
+        '<div class="w-full overflow-x-auto">' + it.chartSvg + '</div>' +
+        (!isMock ? '<div class="flex flex-wrap gap-1.5 pt-1">' +
+          '<label class="ws-btn text-[11px] py-1 px-2 cursor-pointer">📷 Thay bằng ảnh từ máy<input type="file" accept="image/*" class="hidden" data-ws-upload-img="' + esc(it.id) + '" /></label>' +
+          '<button type="button" class="ws-btn text-[11px] py-1 px-2" data-ws-url-img="' + esc(it.id) + '">🔗 Gắn link ảnh</button>' +
+        '</div>' : '') +
+      '</div>';
+    }
+    if (imgSrc) {
+      return '<div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2 space-y-1.5">' +
+        '<img src="' + esc(imgSrc) + '" alt="Biểu đồ Task 1" data-ws-zoom="' + esc(it.id) + '" class="w-full max-h-[380px] object-contain rounded-lg cursor-zoom-in bg-white" />' +
+        '<div class="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500">' +
+          '<span>Nguồn: ' + srcCredit + ' · Chạm vào ảnh để phóng to</span>' +
+          (!isMock ? '<span class="flex gap-1.5">' +
+            '<label class="underline cursor-pointer font-semibold text-indigo-600">Đổi ảnh<input type="file" accept="image/*" class="hidden" data-ws-upload-img="' + esc(it.id) + '" /></label>' +
+            '<button type="button" class="underline font-semibold text-rose-600" data-ws-del-img="' + esc(it.id) + '">Xóa ảnh</button>' +
+          '</span>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="rounded-xl border border-dashed border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30 p-3 space-y-2">' +
+      '<div class="text-xs font-bold text-amber-800 dark:text-amber-200">🖼️ Đề này chưa có ảnh biểu đồ đính kèm</div>' +
+      '<div class="text-[11px] text-slate-600 dark:text-slate-300">Mở trang nguồn để xem biểu đồ gốc, rồi chọn ảnh từ iPhone hoặc dán link ảnh vào đây để luyện ngay:</div>' +
+      '<div class="flex flex-wrap gap-1.5">' +
+        (it.sourceUrl ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-primary text-[11px] py-1 px-2.5">Mở bài gốc ↗</a>' : '') +
+        (!isMock ? '<label class="ws-btn text-[11px] py-1 px-2.5 cursor-pointer">📷 Chọn ảnh từ iPhone<input type="file" accept="image/*" class="hidden" data-ws-upload-img="' + esc(it.id) + '" /></label>' +
+        '<button type="button" class="ws-btn text-[11px] py-1 px-2.5" data-ws-url-img="' + esc(it.id) + '">🔗 Dán link ảnh</button>' : '') +
+      '</div>' +
+    '</div>';
+  }
+  function renderPremiumGate() {
+    return (
+      '<div class="ws-card space-y-3 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50/90 to-white dark:from-amber-950/40 dark:to-slate-900 p-5 text-center">' +
+        '<div class="text-3xl">👑</div>' +
+        '<h3 class="text-base font-extrabold text-slate-900 dark:text-white">IELTS Writing Studio chỉ dành cho Premium Lifetime</h3>' +
+        '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">Nâng cấp <b>Premium Lifetime</b> để mở khóa toàn bộ phân hệ luyện viết: <b>263 đề Writing</b> (gồm 7 đề Task 1 có biểu đồ SVG offline đủ 7 dạng), đính kèm ảnh biểu đồ từ iPhone, chế độ luyện từng phần, Task 2, thi thử 60 phút, lịch sử &amp; phân tích bài viết.</p>' +
+        '<div class="flex flex-wrap items-center justify-center gap-2 pt-1">' +
+          '<button type="button" data-fv-act="setView" data-fv-a0="premium" class="ws-btn ws-btn-primary px-4 py-2 text-xs">👑 Mở trang Premium / Nhập mã</button>' +
+          '<button type="button" data-fv-act="setView" data-fv-a0="home" class="ws-btn px-4 py-2 text-xs">← Về Tổng quan</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -14815,7 +14902,7 @@
             '<div class="text-sm font-bold text-slate-900 dark:text-white">Chuỗi học: ' + streak + ' ngày · Bài Writing đã lưu: ' + history.length + '</div>' +
           '</div>' +
           '<div class="flex flex-wrap gap-1.5">' +
-            '<button type="button" onclick="setView(\'writing\')" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">✍️ IELTS Writing Studio</button>' +
+            '<button type="button" onclick="setView(\'writing\')" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">✍️ IELTS Writing Studio 👑</button>' +
             (lastSess && lastSess.view ? '<button type="button" onclick="setView(\'' + esc(lastSess.view) + '\')" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200">▶ Tiếp tục học</button>' : '') +
           '</div>' +
         '</div>' +
@@ -14975,6 +15062,7 @@
   }
 
   function openPromptInEditor(id) {
+    if (!isWritingUnlocked()) { render(); return; }
     const it = findItem(id);
     if (!it) return;
     if (it.taskType === 'task1') {
@@ -15072,7 +15160,8 @@
             '<select id="wsFTopic" class="ws-select"><option value="all">Mọi chủ đề</option>' + topics.map(function (t) { return '<option value="' + esc(t) + '" ' + (state.fTopic===t?'selected':'') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
             '<select id="wsFYear" class="ws-select"><option value="all">Mọi năm</option>' + years.map(function (y) { return '<option value="' + esc(y) + '" ' + (state.fYear===y?'selected':'') + '>' + esc(y) + '</option>'; }).join('') + '</select>' +
             '<select id="wsFVer" class="ws-select"><option value="all">Mọi mức xác minh</option><option value="Official" ' + (state.fVer==='Official'?'selected':'') + '>Official</option><option value="Reported actual test" ' + (state.fVer==='Reported actual test'?'selected':'') + '>Reported actual test</option><option value="Recalled question" ' + (state.fVer==='Recalled question'?'selected':'') + '>Recalled question</option><option value="Unverified" ' + (state.fVer==='Unverified'?'selected':'') + '>Unverified</option></select>' +
-            '<select id="wsFStatus" class="ws-select"><option value="all">Mọi trạng thái</option><option value="fav" ' + (state.fStatus==='fav'?'selected':'') + '>★ Yêu thích</option><option value="saved" ' + (state.fStatus==='saved'?'selected':'') + '>🔖 Luyện sau</option><option value="practiced" ' + (state.fStatus==='practiced'?'selected':'') + '>✓ Đã luyện</option><option value="unpracticed" ' + (state.fStatus==='unpracticed'?'selected':'') + '>○ Chưa luyện</option></select>' +
+            '<select id="wsFStatus" class="ws-select"><option value="all">Mọi trạng thái</option><option value="has_chart" ' + (state.fStatus==='has_chart'?'selected':'') + '>📊 Có biểu đồ sẵn</option>' +
+            '<option value="fav" ' + (state.fStatus==='fav'?'selected':'') + '>★ Yêu thích</option><option value="saved" ' + (state.fStatus==='saved'?'selected':'') + '>🔖 Luyện sau</option><option value="practiced" ' + (state.fStatus==='practiced'?'selected':'') + '>✓ Đã luyện</option><option value="unpracticed" ' + (state.fStatus==='unpracticed'?'selected':'') + '>○ Chưa luyện</option></select>' +
           '</div>' +
           '<div class="text-[11px] text-slate-500">Đang hiển thị <b>' + filtered.length + '</b> đề (trang ' + state.page + '/' + totalPages + '). ' + (state.bankStats && state.bankStats.duplicatesRemoved ? ('Đã tự động loại ' + state.bankStats.duplicatesRemoved + ' đề trùng lặp.') : '') + '</div>' +
         '</div>' +
@@ -15118,7 +15207,7 @@
   }
 
   function renderTask1() {
-    let it = state.activeT1Id ? findItem(state.activeT1Id) : allMergedItems().find(function (x) { return x.taskType === 'task1'; });
+    let it = state.activeT1Id ? findItem(state.activeT1Id) : (allMergedItems().find(function (x) { return x.taskType === 'task1' && hasPromptVisual(x); }) || allMergedItems().find(function (x) { return x.taskType === 'task1'; }));
     if (it && !state.activeT1Id) state.activeT1Id = it.id;
     const dKey = it ? ('t1_' + it.id) : 't1_custom';
     const d = getDrafts()[dKey] || {};
@@ -15144,7 +15233,7 @@
           '</div>' +
           (it
             ? '<p class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed">' + esc(it.questionText) + '</p>' +
-              '<div class="text-[11px] text-slate-500">Lưu ý bản quyền: Để tôn trọng bản quyền biểu đồ gốc, vui lòng bấm xem hình/biểu đồ tại nguồn: ' + (it.sourceUrl ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName) + ' ↗</a>' : esc(it.sourceName)) + '</div>'
+              renderChartBlock(it, false)
             : '<p class="text-xs text-slate-500">Chưa có đề Task 1. Hãy chọn từ Thư viện.</p>') +
           '<div class="flex flex-wrap gap-2 pt-1">' +
             '<button type="button" class="ws-btn ' + (!state.t1PartMode ? 'ws-btn-primary' : '') + '" id="wsT1ModeFull">Viết bài hoàn chỉnh</button>' +
@@ -15260,7 +15349,7 @@
         '<div class="ws-card space-y-2">' +
           '<div class="text-[11px] font-bold text-slate-500">' + (state.mockTaskTab === 'task1' ? 'WRITING TASK 1 (≥150 từ)' : 'WRITING TASK 2 (≥250 từ)') + '</div>' +
           '<p class="text-sm font-medium leading-relaxed">' + esc(curItem ? curItem.questionText : 'Không tìm thấy đề.') + '</p>' +
-          (curItem && curItem.sourceUrl && state.mockTaskTab === 'task1' ? '<a href="' + esc(curItem.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] underline text-emerald-700 dark:text-emerald-400">Mở nguồn để xem biểu đồ gốc ↗</a>' : '') +
+          (curItem && state.mockTaskTab === 'task1' ? renderChartBlock(curItem, true) : '') +
         '</div>' +
         '<textarea id="wsMockEditor" rows="13" class="ws-textarea" placeholder="Nhập bài làm của bạn (không có gợi ý trong chế độ thi thử)...">' + esc(curText) + '</textarea>' +
       '</div>'
@@ -15390,7 +15479,16 @@
             '<input id="wsAdmSrcUrl" class="ws-input" placeholder="https://... (nguồn xác minh)" />' +
             '<input id="wsAdmDate" class="ws-input" type="date" />' +
           '</div>' +
+          '<input id="wsAdmImgUrl" class="ws-input" placeholder="Link ảnh biểu đồ Task 1 (tùy chọn, https://...)" />' +
           '<button type="button" id="wsAdmAddBtn" class="ws-btn ws-btn-primary">Kiểm tra trùng & Thêm đề</button>' +
+        '</div>' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="text-xs font-extrabold">🖼️ Gắn link ảnh biểu đồ cho đề Task 1 có sẵn</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+            '<input id="wsAdmBindId" class="ws-input" placeholder="Mã đề (vd: WT1-9AA926D1)" />' +
+            '<input id="wsAdmBindUrl" class="ws-input sm:col-span-2" placeholder="https://... (link ảnh biểu đồ)" />' +
+          '</div>' +
+          '<button type="button" id="wsAdmBindBtn" class="ws-btn">Lưu ảnh vào đề này</button>' +
         '</div>' +
         '<div class="ws-card space-y-2">' +
           '<div class="text-xs font-extrabold">📥 Nhập hàng loạt từ JSON (hoặc xuất kho đề hiện tại)</div>' +
@@ -15408,6 +15506,10 @@
   function render() {
     const root = document.getElementById('fvWritingStudioRoot');
     if (!root) return;
+    if (!isWritingUnlocked()) {
+      root.innerHTML = renderPremiumGate();
+      return;
+    }
     let body = '';
     if (state.tab === 'library') body = renderLibrary();
     else if (state.tab === 'task1') body = renderTask1();
@@ -15472,8 +15574,48 @@
 
   // ---- Delegated Events ----
   document.addEventListener('click', function (ev) {
+    const zoomImg = ev.target && ev.target.closest ? ev.target.closest('#viewWritingStudio img[data-ws-zoom]') : null;
+    if (zoomImg) {
+      const it = findItem(zoomImg.getAttribute('data-ws-zoom'));
+      openImageZoom(zoomImg.getAttribute('src'), it ? (it.sourceName || '') : '');
+      return;
+    }
     const t = ev.target && ev.target.closest ? ev.target.closest('#viewWritingStudio button, [data-ws-tab]') : null;
     if (!t) return;
+    if (t.hasAttribute('data-ws-url-img')) {
+      const pid = t.getAttribute('data-ws-url-img');
+      const cur = getPromptImagesMap()[pid] || '';
+      const u = prompt('Dán link ảnh biểu đồ (https://...):', cur);
+      if (u === null) return;
+      const clean = u.trim();
+      if (clean && !/^https?:\/\//i.test(clean)) { alert('Vui lòng nhập link bắt đầu bằng https://'); return; }
+      const map = getPromptImagesMap();
+      if (clean) map[pid] = clean; else delete map[pid];
+      saveJson(kPromptImages(), map);
+      render();
+      return;
+    }
+    if (t.hasAttribute('data-ws-del-img')) {
+      if (!confirm('Xóa ảnh biểu đồ đã gắn trên máy cho đề này?')) return;
+      const pid = t.getAttribute('data-ws-del-img');
+      const map = getPromptImagesMap();
+      delete map[pid];
+      saveJson(kPromptImages(), map);
+      render();
+      return;
+    }
+    if (t.id === 'wsAdmBindBtn') {
+      const pid = (document.getElementById('wsAdmBindId').value || '').trim();
+      const url = (document.getElementById('wsAdmBindUrl').value || '').trim();
+      if (!pid || !/^https?:\/\//i.test(url)) { alert('Nhập đúng Mã đề và link ảnh https://...'); return; }
+      const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+      custom.edits = custom.edits || {};
+      custom.edits[pid] = Object.assign({}, custom.edits[pid] || {}, { imageUrl: url });
+      saveJson(kCustomBank(), custom);
+      alert('✓ Đã gắn ảnh cho đề ' + pid + '! Nhớ bấm "Xuất JSON" nếu muốn cập nhật lên GitHub Pages cho mọi người.');
+      render();
+      return;
+    }
     if (t.hasAttribute('data-ws-tab')) {
       state.tab = t.getAttribute('data-ws-tab');
       state.viewHistId = '';
@@ -15564,7 +15706,7 @@
     }
     if (t.id === 'wsMockStartRandBtn') {
       const items = allMergedItems();
-      const l1 = items.filter(function (x) { return x.taskType === 'task1'; });
+      const l1All = items.filter(function (x) { return x.taskType === 'task1'; }); const l1Visual = l1All.filter(hasPromptVisual); const l1 = l1Visual.length ? l1Visual : l1All;
       const l2 = items.filter(function (x) { return x.taskType === 'task2'; });
       if (!l1.length || !l2.length) { alert('Chưa đủ đề Task 1/Task 2 để thi thử.'); return; }
       state.mockT1Id = l1[Math.floor(Math.random() * l1.length)].id;
@@ -15597,7 +15739,7 @@
         taskType: task, module: 'Academic',
         questionType: (document.getElementById('wsAdmType').value || '').trim() || (task==='task1'?'Bar chart':'Agree or Disagree'),
         topic: (document.getElementById('wsAdmTopic').value || '').trim() || 'Society',
-        questionText: text, contentType: 'admin_added', imageUrl: null,
+        questionText: text, contentType: 'admin_added', imageUrl: ((document.getElementById('wsAdmImgUrl')||{}).value||'').trim() || null,
         sourceName: (document.getElementById('wsAdmSrcName').value || '').trim() || 'Admin',
         sourceUrl: (document.getElementById('wsAdmSrcUrl').value || '').trim() || null,
         examDate: (document.getElementById('wsAdmDate').value || '').trim() || null,
@@ -15661,6 +15803,34 @@
   document.addEventListener('change', function (ev) {
     const t = ev.target;
     if (!t) return;
+    if (t.hasAttribute('data-ws-upload-img') && t.files && t.files[0]) {
+      const pid = t.getAttribute('data-ws-upload-img');
+      const file = t.files[0];
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = cv.toDataURL('image/jpeg', 0.78);
+          try {
+            const map = getPromptImagesMap();
+            map[pid] = dataUrl;
+            localStorage.setItem(kPromptImages(), JSON.stringify(map));
+            render();
+          } catch (e) {
+            alert('Bộ nhớ trình duyệt đã đầy — hãy xóa bớt ảnh cũ hoặc dùng nút Dán link ảnh.');
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
     if (t.id === 'wsFTask') { state.fTask = t.value; state.page = 1; render(); }
     else if (t.id === 'wsFType') { state.fType = t.value; state.page = 1; render(); }
     else if (t.id === 'wsFTopic') { state.fTopic = t.value; state.page = 1; render(); }
