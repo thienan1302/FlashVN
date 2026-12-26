@@ -267,3 +267,112 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.fv_admin_set_premium(uuid, text, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.fv_admin_set_premium(uuid, text, text) TO authenticated;
+
+
+-- ============================================================================
+-- FLASHVN v4.1.0 MIGRATION — SAFE, IDEMPOTENT ADMIN AUDIT LOG & KEY GENERATION
+-- Không xóa dữ liệu cũ. Chỉ tài khoản app_metadata.role = 'admin' được gọi RPC.
+-- Chỉ lưu SHA-256 hash của activation key; KHÔNG lưu plaintext key trong DB.
+-- ============================================================================
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS public.fv_admin_audit_logs (
+  id bigserial PRIMARY KEY,
+  admin_user_id uuid NOT NULL,
+  action text NOT NULL,
+  target_ref text,
+  details jsonb DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.fv_admin_audit_logs ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "fv_admin_audit_read_admin_only" ON public.fv_admin_audit_logs;
+CREATE POLICY "fv_admin_audit_read_admin_only"
+  ON public.fv_admin_audit_logs
+  FOR SELECT
+  TO authenticated
+  USING ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+CREATE OR REPLACE FUNCTION public.fv_require_admin()
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  v_role text;
+  v_uid uuid;
+BEGIN
+  v_uid := auth.uid();
+  v_role := COALESCE(auth.jwt() -> 'app_metadata' ->> 'role', '');
+  IF v_uid IS NULL OR v_role <> 'admin' THEN
+    RAISE EXCEPTION 'Forbidden: admin role required' USING ERRCODE = '42501';
+  END IF;
+  RETURN v_uid;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.fv_admin_create_keys(
+  p_count integer DEFAULT 50,
+  p_prefix text DEFAULT 'FVN',
+  p_note text DEFAULT 'v4.1.0 batch'
+)
+RETURNS TABLE(plaintext_key text, key_hash text, status text)
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  v_admin uuid;
+  v_i integer;
+  v_raw text;
+  v_hash text;
+BEGIN
+  v_admin := public.fv_require_admin();
+  IF p_count < 1 OR p_count > 500 THEN
+    RAISE EXCEPTION 'p_count must be between 1 and 500';
+  END IF;
+
+  FOR v_i IN 1..p_count LOOP
+    v_raw := upper(p_prefix || '-' || encode(gen_random_bytes(3), 'hex') || '-' || encode(gen_random_bytes(3), 'hex') || '-' || encode(gen_random_bytes(3), 'hex'));
+    v_hash := encode(digest(v_raw, 'sha256'), 'hex');
+    -- Insert into existing activation_keys table if schema matches (key_hash, status, note)
+    BEGIN
+      INSERT INTO public.activation_keys (key_hash, status, note)
+      VALUES (v_hash, 'unused', p_note);
+    EXCEPTION WHEN undefined_table OR undefined_column THEN
+      RAISE EXCEPTION 'activation_keys table requires columns (key_hash, status, note)';
+    END;
+    plaintext_key := v_raw;
+    key_hash := v_hash;
+    status := 'unused';
+    RETURN NEXT;
+  END LOOP;
+
+  INSERT INTO public.fv_admin_audit_logs (admin_user_id, action, target_ref, details)
+  VALUES (v_admin, 'create_keys', p_prefix, jsonb_build_object('count', p_count, 'note', p_note));
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.fv_admin_revoke_key(p_key_hash text)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  v_admin uuid;
+  v_rows integer;
+BEGIN
+  v_admin := public.fv_require_admin();
+  UPDATE public.activation_keys
+     SET status = 'revoked'
+   WHERE key_hash = p_key_hash
+     AND status = 'unused';
+  GET DIAGNOSTICS v_rows = ROW_COUNT;
+  IF v_rows > 0 THEN
+    INSERT INTO public.fv_admin_audit_logs (admin_user_id, action, target_ref, details)
+    VALUES (v_admin, 'revoke_key', left(p_key_hash, 12), '{}'::jsonb);
+    RETURN true;
+  END IF;
+  RETURN false;
+END;
+$$;

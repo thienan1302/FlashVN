@@ -1,6 +1,6 @@
-/* FlashVN Offline-First Service Worker (v5 — GitHub Pages /FlashVN/ compatible) */
+/* FlashVN Offline-First Service Worker (v4.1.0 — GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v28';
+const FV_CACHE = 'flashvn-shell-v34';
 const FV_CORE_ASSETS = [
   './',
   './index.html',
@@ -37,10 +37,10 @@ self.addEventListener('activate', (event) => {
 });
 
 function fvShouldCacheRequest(url) {
-  // Never cache Gemini API, auth endpoints, or sensitive keys/tokens
   const h = url.hostname.toLowerCase();
   if (h.includes('generativelanguage.googleapis.com')) return false;
   if (h.includes('accounts.google.com')) return false;
+  if (h.includes('supabase.co')) return false;
   if (url.searchParams.has('key') || url.searchParams.has('api_key') || url.searchParams.has('token')) return false;
   return (
     url.origin === self.location.origin ||
@@ -60,7 +60,8 @@ function fvIsNetworkFirst(req, url) {
     p.endsWith('/') ||
     p.endsWith('/index.html') ||
     p.endsWith('/flashcard-app.html') ||
-    p.endsWith('/manifest.webmanifest')
+    p.endsWith('/manifest.webmanifest') ||
+    p.endsWith('/writing-bank.json')
   );
 }
 
@@ -71,7 +72,7 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (!fvShouldCacheRequest(url)) return;
 
-  // Network-first for HTML/manifest so updates arrive cleanly while online, with offline fallback
+  // Network-first for HTML, manifest, and writing-bank.json so updates arrive cleanly while online
   if (fvIsNetworkFirst(req, url)) {
     event.respondWith(
       fetch(req).then((resp) => {
@@ -80,13 +81,17 @@ self.addEventListener('fetch', (event) => {
           caches.open(FV_CACHE).then((cache) => cache.put(req, clone)).catch(() => {});
         }
         return resp;
-      }).catch(() =>
-        caches.match(req).then((cached) => {
-          if (cached) return cached;
-          if (req.mode === 'navigate') return caches.match('./flashcard-app.html') || caches.match('./index.html');
-          return new Response('Offline', { status: 503, statusText: 'Offline' });
-        })
-      )
+      }).catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        if (req.mode === 'navigate') {
+          const appCached = await caches.match('./flashcard-app.html');
+          if (appCached) return appCached;
+          const idxCached = await caches.match('./index.html');
+          if (idxCached) return idxCached;
+        }
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
+      })
     );
     return;
   }

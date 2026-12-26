@@ -1,7 +1,7 @@
 {
   "name": "FlashVN – Ôn thi THPTQG & V-ACT 2027",
   "short_name": "FlashVN",
-  "description": "FlashVN v3.5.0 Premium Beta — Ôn thi THPTQG, V-ACT 2027, IELTS & Phân tích điểm yếu.",
+  "description": "FlashVN v4.3.2 — Ôn thi THPTQG, V-ACT 2027, IELTS & Phân tích điểm yếu (Offline-first PWA).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
