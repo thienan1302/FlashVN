@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com;" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#174c3c" />
@@ -3487,7 +3487,7 @@
         }
       }
 
-      // ================= UNIFIED SPEECH / AUTO-PLAY ENGINE v4.3.2 (iOS Safari Hardened) =================
+      // ================= UNIFIED SPEECH / AUTO-PLAY ENGINE v4.3.7 (iOS Safari Hardened) =================
       function fvIsSpeechSupported() {
         return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
       }
@@ -3535,6 +3535,7 @@
         }
         setAutoStatus('');
         updateAutoButtonsUI();
+        if (typeof window.fvMusicRestoreAfterSpeech === 'function') window.fvMusicRestoreAfterSpeech();
         if (!silent) showToast('Đã dừng đọc âm thanh.');
       }
 
@@ -3692,6 +3693,7 @@
           setAutoStatus('');
           updateAutoButtonsUI();
         }
+        if (typeof window.fvMusicDuckForSpeech === 'function') window.fvMusicDuckForSpeech();
         const myGen = ++fvSpeechGen;
         try {
           if (window.speechSynthesis.paused) window.speechSynthesis.resume();
@@ -3727,6 +3729,7 @@
           fvSetActiveSpeakBtn(null);
           if (window._fvLastUtterance === u) window._fvLastUtterance = null;
           if (typeof opts.onEnd === 'function') opts.onEnd();
+          if (!opts.keepAutoPlay && typeof window.fvMusicRestoreAfterSpeech === 'function') window.fvMusicRestoreAfterSpeech();
         };
         u.onerror = function (ev) {
           if (myGen !== fvSpeechGen) return;
@@ -3734,6 +3737,7 @@
           if (window._fvLastUtterance === u) window._fvLastUtterance = null;
           const errCode = (ev && ev.error) ? String(ev.error) : 'unknown';
           if (errCode === 'canceled' || errCode === 'interrupted') return;
+          if (!opts.keepAutoPlay && typeof window.fvMusicRestoreAfterSpeech === 'function') window.fvMusicRestoreAfterSpeech();
           const msg = errCode === 'not-allowed'
             ? 'Trình duyệt chặn tự phát âm. Hãy chạm trực tiếp nút loa để nghe.'
             : (errCode === 'network'
@@ -7737,7 +7741,7 @@
         btn.disabled = true;
         btn.textContent = '...';
 
-        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v4.3.2). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v4.3.2: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 263 đề trong kho IELTS Writing (130 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org, 251 Reported chưa phải tất cả đã xác minh đầy đủ, và 7 minh họa nội bộ — luôn kiểm tra trạng thái xác minh thực tế của từng đề), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1–10, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
+        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v4.3.7). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v4.3.7: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 263 đề trong kho IELTS Writing (130 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org, 251 Reported chưa phải tất cả đã xác minh đầy đủ, và 7 minh họa nội bộ — luôn kiểm tra trạng thái xác minh thực tế của từng đề), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1–10, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
         try {
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
           const recentTurns = geminiHistory.slice(-10).map(function (m, idx, arr) {
@@ -9976,19 +9980,22 @@
         let cfg = loadCfg();
         applyCfg(cfg);
 
-        const modal = document.getElementById('xmasModal');
-        function openModal() { if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); } }
-        function closeModal() { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
-
-        const hBtn = document.getElementById('xmasHeaderBtn');
-        const bBtn = document.getElementById('xmasBannerCfgBtn');
-        const cBtn = document.getElementById('xmasModalClose');
-        const dBtn = document.getElementById('xmasModalDone');
-        if (hBtn) hBtn.addEventListener('click', openModal);
-        if (bBtn) bBtn.addEventListener('click', openModal);
-        if (cBtn) cBtn.addEventListener('click', closeModal);
-        if (dBtn) dBtn.addEventListener('click', closeModal);
-        if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        function initXmasModalUI() {
+          const modal = document.getElementById('xmasModal');
+          function openModal() { if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); } }
+          function closeModal() { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
+          const hBtn = document.getElementById('xmasHeaderBtn');
+          const bBtn = document.getElementById('xmasBannerCfgBtn');
+          const cBtn = document.getElementById('xmasModalClose');
+          const dBtn = document.getElementById('xmasModalDone');
+          if (hBtn) hBtn.addEventListener('click', openModal);
+          if (bBtn) bBtn.addEventListener('click', openModal);
+          if (cBtn) cBtn.addEventListener('click', closeModal);
+          if (dBtn) dBtn.addEventListener('click', closeModal);
+          if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initXmasModalUI);
+        else initXmasModalUI();
 
         ['xmasChkEnabled', 'xmasChkSnow', 'xmasChkLights'].forEach(function (id) {
           const el = document.getElementById(id);
@@ -10107,6 +10114,8 @@
           muted: false,
           repeat: saved.repeat,
           playing: false,
+          status: 'idle', // 'idle' | 'loading' | 'playing' | 'paused' | 'ducked' | 'error'
+          duckedForSpeech: false,
           elapsed: 0,
           sleepMins: saved.sleepMins || 0,
           sleepEndAt: saved.sleepEndAt || 0,
@@ -10266,7 +10275,11 @@
         }
 
         function playLocalById(id) {
+          const myGen = ++playGen;
+          state.status = 'loading';
+          renderAll();
           return idbGetTrack(id).then(function (rec) {
+            if (myGen !== playGen) return;
             if (!rec || !rec.blob) {
               showErr('Không tìm thấy dữ liệu âm thanh cho bài này.');
               return;
@@ -10385,6 +10398,8 @@
         let chordTimer = null;
         let progressTimer = null;
         let htmlAudio = null;
+        let playGen = 0;
+        let duckSafetyTimer = null;
 
         function getPlaylist() {
           return PLAYLISTS.find(p => p.id === state.plId) || PLAYLISTS[0];
@@ -10404,31 +10419,58 @@
           const s = sec % 60;
           return m + ':' + (s < 10 ? '0' : '') + s;
         }
-        function showErr(msg) {
+        function showErr(msg, canRetry) {
+          const wrap = document.getElementById('fvMusicMsgWrap');
           const el = document.getElementById('fvMusicMsg');
+          const rbtn = document.getElementById('fvMusicRetryBtn');
           if (!el) return;
-          if (!msg) { el.classList.add('hidden'); el.textContent = ''; }
-          else { el.textContent = msg; el.classList.remove('hidden'); }
+          if (!msg) {
+            el.textContent = '';
+            if (wrap) wrap.classList.add('hidden');
+            else el.classList.add('hidden');
+          } else {
+            el.textContent = msg;
+            if (wrap) wrap.classList.remove('hidden');
+            else el.classList.remove('hidden');
+            if (rbtn) rbtn.classList.toggle('hidden', canRetry === false);
+          }
         }
         function ensureCtx() {
           const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) { showErr('Trình duyệt này không hỗ trợ Web Audio API.'); return null; }
+          if (!AC) {
+            state.status = 'error';
+            showErr('Trình duyệt này không hỗ trợ Web Audio API.', false);
+            return null;
+          }
+          try {
+            if (typeof navigator !== 'undefined' && navigator.audioSession && 'type' in navigator.audioSession) {
+              navigator.audioSession.type = 'playback';
+            }
+          } catch (e) {}
           if (!audioCtx) {
             audioCtx = new AC();
             const comp = audioCtx.createDynamicsCompressor();
             comp.threshold.value = -16;
             comp.ratio.value = 3;
             masterGain = audioCtx.createGain();
-            masterGain.gain.value = state.muted ? 0 : Math.max(0.05, (state.vol / 100) * 0.85);
+            masterGain.gain.value = state.muted ? 0 : (state.vol / 100) * 0.85;
             masterGain.connect(comp);
             comp.connect(audioCtx.destination);
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().then(function () {
-              showErr('');
-            }).catch(function () {
-              showErr('Trình duyệt đang tạm khóa âm thanh. Hãy chạm trực tiếp vào nút Play hoặc mở file bằng Safari/Chrome.');
-            });
+            audioCtx.onstatechange = function () {
+              if (!audioCtx) return;
+              if (state.usingLocal || state.duckedForSpeech) return;
+              if (audioCtx.state === 'running' && state.status === 'loading') {
+                state.playing = true;
+                state.status = 'playing';
+                showErr('');
+                renderAll();
+              } else if ((audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') && state.playing) {
+                state.playing = false;
+                state.status = 'paused';
+                showErr('Âm thanh nền đã tạm dừng bởi hệ thống/iOS — chạm "Thử lại" hoặc Play để tiếp tục.', true);
+                renderAll();
+              }
+            };
           }
           return audioCtx;
         }
@@ -10561,7 +10603,83 @@
           return true;
         }
 
+        function startProgressTimer() {
+          if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+          progressTimer = setInterval(function () {
+            if (!state.playing) return;
+            if (state.usingLocal && htmlAudio) {
+              state.elapsed = htmlAudio.currentTime || 0;
+              if (Number.isFinite(htmlAudio.duration) && htmlAudio.duration > 0) state.localTrack.dur = htmlAudio.duration;
+            } else {
+              state.elapsed += 1;
+              if (state.elapsed >= getTrack().dur) {
+                handleEnded();
+                return;
+              }
+            }
+            if (state.sleepEndAt && Date.now() >= state.sleepEndAt) {
+              setSleep(0);
+              pauseMusic();
+              if (typeof showToast === 'function') showToast('Sleep Timer đã tắt nhạc 🌙');
+              return;
+            }
+            updateProgressUI();
+          }, 1000);
+        }
+
+        function bindHtmlAudioEvents(a) {
+          if (a._fvBound) return;
+          a._fvBound = true;
+          a.addEventListener('play', function () {
+            if (!state.usingLocal || state.duckedForSpeech) return;
+            if (a.paused) return;
+            state.status = 'loading';
+            renderAll();
+          });
+          a.addEventListener('playing', function () {
+            if (!state.usingLocal) return;
+            state.playing = true;
+            state.status = 'playing';
+            state.duckedForSpeech = false;
+            showErr('');
+            startProgressTimer();
+            renderAll();
+          });
+          a.addEventListener('waiting', function () {
+            if (!state.usingLocal || !state.playing) return;
+            state.status = 'loading';
+            renderAll();
+          });
+          a.addEventListener('stalled', function () {
+            if (!state.usingLocal || !state.playing) return;
+            state.status = 'loading';
+            showErr('Đang tải dữ liệu âm thanh...', true);
+            renderAll();
+          });
+          a.addEventListener('pause', function () {
+            if (!state.usingLocal || state.duckedForSpeech) return;
+            if (!a.ended && state.playing) {
+              state.playing = false;
+              state.status = 'paused';
+              if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+              renderAll();
+            }
+          });
+          a.addEventListener('ended', handleEnded);
+          a.addEventListener('error', function () {
+            state.playing = false;
+            state.status = 'error';
+            state.duckedForSpeech = false;
+            if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+            showErr('Không phát được file âm thanh này. Hãy thử file khác hoặc chọn playlist tích hợp.', true);
+            renderAll();
+          });
+        }
+
         function startTrack(fromZero) {
+          const myGen = ++playGen;
+          clearTimeout(duckSafetyTimer);
+          state.duckedForSpeech = false;
           stopAudioEngine();
           showErr('');
           const tr = getTrack();
@@ -10569,61 +10687,99 @@
 
           if (state.usingLocal && state.localTrack && state.localTrack.url) {
             try {
-              if (!htmlAudio) {
-                htmlAudio = new Audio();
-                htmlAudio.addEventListener('ended', handleEnded);
-                htmlAudio.addEventListener('error', function () {
-                  showErr('Không phát được file âm thanh này. Hãy thử file khác hoặc chọn playlist tích hợp.');
+              if (!htmlAudio) htmlAudio = new Audio();
+              bindHtmlAudioEvents(htmlAudio);
+              if (htmlAudio.src !== state.localTrack.url) htmlAudio.src = state.localTrack.url;
+              try { htmlAudio.currentTime = state.elapsed || 0; } catch (e) {}
+              applyVolume();
+              state.playing = false;
+              state.status = 'loading';
+              renderAll();
+              const p = htmlAudio.play();
+              if (p && typeof p.then === 'function') {
+                p.then(function () {
+                  if (myGen !== playGen) return;
+                  state.playing = true;
+                  state.status = 'playing';
+                  showErr('');
+                  startProgressTimer();
+                  renderAll();
+                }).catch(function (err) {
+                  if (myGen !== playGen) return;
                   state.playing = false;
+                  state.status = 'error';
+                  const msg = (err && err.name === 'NotAllowedError')
+                    ? 'Trình duyệt chặn tự phát — hãy chạm trực tiếp vào nút Play.'
+                    : 'Không phát được file âm thanh. Chạm "Thử lại" hoặc chọn playlist tích hợp.';
+                  showErr(msg, true);
                   renderAll();
                 });
               }
-              if (htmlAudio.src !== state.localTrack.url) htmlAudio.src = state.localTrack.url;
-              htmlAudio.currentTime = state.elapsed || 0;
-              applyVolume();
-              htmlAudio.play().catch(function () {
-                showErr('Trình duyệt chặn tự phát — hãy bấm Play một lần nữa.');
-                state.playing = false;
-                renderAll();
-              });
-              state.playing = true;
             } catch (e) {
-              showErr('Lỗi tải file âm thanh cá nhân.');
               state.playing = false;
+              state.status = 'error';
+              showErr('Lỗi tải file âm thanh cá nhân.', true);
+              renderAll();
             }
-          } else {
-            state.playing = true;
-            const ok = startProcedural(tr);
-            if (!ok) state.playing = false;
-            applyVolume();
+            return;
           }
 
-          if (state.playing) {
-            progressTimer = setInterval(function () {
-              if (!state.playing) return;
-              if (state.usingLocal && htmlAudio) {
-                state.elapsed = htmlAudio.currentTime || 0;
-                if (Number.isFinite(htmlAudio.duration) && htmlAudio.duration > 0) state.localTrack.dur = htmlAudio.duration;
-              } else {
-                state.elapsed += 1;
-                if (state.elapsed >= getTrack().dur) {
-                  handleEnded();
-                  return;
-                }
-              }
-              if (state.sleepEndAt && Date.now() >= state.sleepEndAt) {
-                setSleep(0);
-                pauseMusic();
-                if (typeof showToast === 'function') showToast('Sleep Timer đã tắt nhạc 🌙');
-                return;
-              }
-              updateProgressUI();
-            }, 1000);
+          // Procedural Web Audio path — wait for running state before flipping UI to 'playing'
+          const ctx = ensureCtx();
+          if (!ctx) {
+            state.playing = false;
+            state.status = 'error';
+            renderAll();
+            return;
           }
-          renderAll();
+          function launchNodes() {
+            if (myGen !== playGen) return;
+            state.playing = true;
+            state.status = 'playing';
+            const ok = startProcedural(tr);
+            if (!ok) {
+              state.playing = false;
+              state.status = 'error';
+              renderAll();
+              return;
+            }
+            applyVolume();
+            startProgressTimer();
+            renderAll();
+          }
+          if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+            state.playing = false;
+            state.status = 'loading';
+            renderAll();
+            ctx.resume().then(function () {
+              if (myGen !== playGen) return;
+              if (ctx.state === 'running') {
+                showErr('');
+                launchNodes();
+              } else {
+                state.playing = false;
+                state.status = 'paused';
+                showErr('Safari/iOS chưa mở khóa âm thanh. Hãy chạm trực tiếp nút Play.', true);
+                renderAll();
+              }
+            }).catch(function () {
+              if (myGen !== playGen) return;
+              state.playing = false;
+              state.status = 'error';
+              showErr('Trình duyệt đang tạm khóa âm thanh. Hãy chạm "Thử lại" hoặc bật âm lượng máy.', true);
+              renderAll();
+            });
+          } else {
+            launchNodes();
+          }
         }
+
         function pauseMusic() {
+          playGen++;
+          clearTimeout(duckSafetyTimer);
+          state.duckedForSpeech = false;
           state.playing = false;
+          state.status = state.elapsed > 0 ? 'paused' : 'idle';
           stopAudioEngine();
           renderAll();
         }
@@ -10717,6 +10873,26 @@
           const nTi = document.getElementById('fvNowTitle');
           const nDe = document.getElementById('fvNowDesc');
           if (nPl) nPl.textContent = state.usingLocal ? 'Nhạc cá nhân' : (pl.icon + ' ' + pl.name);
+          const sBadge = document.getElementById('fvMusicStatusBadge');
+          if (sBadge) {
+            const stMap = {
+              idle: ['Sẵn sàng', 'bg-slate-200/80 text-slate-600'],
+              loading: ['Đang tải…', 'bg-amber-100 text-amber-800'],
+              playing: ['Đang phát', 'bg-emerald-100 text-emerald-800'],
+              paused: ['Tạm dừng', 'bg-slate-200 text-slate-700'],
+              ducked: ['Tạm dừng đọc từ', 'bg-indigo-100 text-indigo-700'],
+              error: ['Lỗi phát âm', 'bg-rose-100 text-rose-700']
+            };
+            const info = stMap[state.status] || stMap.idle;
+            sBadge.textContent = info[0];
+            sBadge.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold ' + info[1];
+          }
+          const diagEl = document.getElementById('fvMusicDiag');
+          if (diagEl) {
+            const ctxSt = state.usingLocal ? (htmlAudio ? (htmlAudio.paused ? 'paused' : 'playing') : 'idle') : (audioCtx ? audioCtx.state : 'chưa tạo');
+            const sess = (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type) ? navigator.audioSession.type : 'default';
+            diagEl.textContent = 'Trạng thái lõi: ' + ctxSt + ' · Phiên âm: ' + sess + ' · Âm lượng: ' + (state.muted ? 0 : state.vol) + '%';
+          }
           if (nTi) nTi.textContent = tr.title;
           if (nDe) nDe.textContent = tr.desc;
           const pBtn = document.getElementById('fvMusicPlay');
@@ -10732,7 +10908,7 @@
 
           // Home status text
           const hst = document.getElementById('homeMusicStatus');
-          if (hst) hst.textContent = state.playing ? ('Đang phát: ' + tr.title + ' · ' + pl.name) : '5 playlist không lời · Hẹn giờ tắt · 100% offline & không quảng cáo';
+          if (hst) hst.textContent = state.playing ? ('Đang phát: ' + tr.title + ' · ' + (state.usingLocal ? 'Nhạc cá nhân' : pl.name)) : (state.duckedForSpeech ? ('Tạm dừng đọc từ: ' + tr.title) : '5 playlist không lời · Hẹn giờ tắt · 100% offline & không quảng cáo');
 
           // Mini Player visibility (show while playing or paused mid-track)
           const mini = document.getElementById('fvMiniPlayer');
@@ -10799,59 +10975,445 @@
           updateProgressUI();
         }
 
-        const modal = document.getElementById('fvMusicModal');
-        function openMusic() { if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); renderAll(); } }
-        function closeMusic() { if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
+        function getMusicModal() { return document.getElementById('fvMusicModal'); }
+        function openMusic() {
+          const m = getMusicModal();
+          if (m) { m.classList.remove('hidden'); m.classList.add('flex'); renderAll(); }
+        }
+        function closeMusic() {
+          const m = getMusicModal();
+          if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
         window.fvMusicOpen = openMusic;
 
-        const hBtn = document.getElementById('musicHeaderBtn');
-        if (hBtn) hBtn.addEventListener('click', openMusic);
-        const cBtn = document.getElementById('fvMusicClose');
-        if (cBtn) cBtn.addEventListener('click', closeMusic);
-        if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeMusic(); });
+        function bindEv(id, evt, fn) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(evt, fn);
+        }
 
-        document.getElementById('fvMiniExpand').addEventListener('click', openMusic);
-        document.getElementById('fvMiniPlay').addEventListener('click', function () { if (state.playing) pauseMusic(); else startTrack(false); });
-        document.getElementById('fvMiniPrev').addEventListener('click', prevTrack);
-        document.getElementById('fvMiniNext').addEventListener('click', function () { nextTrack(false); });
-        document.getElementById('fvMiniMute').addEventListener('click', function () { state.muted = !state.muted; applyVolume(); renderAll(); });
-        document.getElementById('fvMiniClose').addEventListener('click', stopAndHideMini);
+        function initMusicUI() {
+          if (window._fvMusicUiInited) return;
+          window._fvMusicUiInited = true;
+          const m = getMusicModal();
+          bindEv('musicHeaderBtn', 'click', openMusic);
+          bindEv('fvMusicClose', 'click', closeMusic);
+          if (m) m.addEventListener('click', function (e) { if (e.target === m) closeMusic(); });
 
-        document.getElementById('fvMusicPlay').addEventListener('click', function () { if (state.playing) pauseMusic(); else startTrack(false); });
-        document.getElementById('fvMusicPrev').addEventListener('click', prevTrack);
-        document.getElementById('fvMusicNext').addEventListener('click', function () { nextTrack(false); });
-        document.getElementById('fvMusicMute').addEventListener('click', function () { state.muted = !state.muted; applyVolume(); renderAll(); });
-        document.getElementById('fvStopAllBtn').addEventListener('click', stopAndHideMini);
-        document.getElementById('fvMusicRepeat').addEventListener('click', function () {
-          state.repeat = state.repeat === 'list' ? 'one' : (state.repeat === 'one' ? 'none' : 'list');
-          saveCfg(); renderAll();
-        });
-        document.getElementById('fvMusicVol').addEventListener('input', function (e) {
-          state.vol = Number(e.target.value); state.muted = false; saveCfg(); applyVolume(); renderAll();
-        });
-        document.getElementById('fvMusicSeek').addEventListener('input', function (e) {
-          state.elapsed = Number(e.target.value);
-          if (state.usingLocal && htmlAudio) { try { htmlAudio.currentTime = state.elapsed; } catch (err) {} }
-          updateProgressUI();
-        });
-        document.querySelectorAll('.fv-sleep-btn').forEach(function (b) {
-          b.addEventListener('click', function () { setSleep(Number(b.getAttribute('data-sleep'))); });
-        });
-        document.getElementById('fvLocalAudioInput').addEventListener('change', function (e) {
-          const fl = e.target.files;
-          if (!fl || !fl.length) return;
-          addLocalAudioFiles(fl).then(function (added) {
-            if (added && added.length) playLocalById(added[0].id);
+          bindEv('fvMiniExpand', 'click', openMusic);
+          bindEv('fvMiniPlay', 'click', function () { if (state.playing) pauseMusic(); else startTrack(false); });
+          bindEv('fvMiniPrev', 'click', prevTrack);
+          bindEv('fvMiniNext', 'click', function () { nextTrack(false); });
+          bindEv('fvMiniMute', 'click', function () { state.muted = !state.muted; applyVolume(); renderAll(); });
+          bindEv('fvMiniClose', 'click', stopAndHideMini);
+
+          bindEv('fvMusicPlay', 'click', function () { if (state.playing) pauseMusic(); else startTrack(false); });
+          bindEv('fvMusicPrev', 'click', prevTrack);
+          bindEv('fvMusicNext', 'click', function () { nextTrack(false); });
+          bindEv('fvMusicMute', 'click', function () { state.muted = !state.muted; applyVolume(); renderAll(); });
+          bindEv('fvStopAllBtn', 'click', stopAndHideMini);
+          bindEv('fvMusicRepeat', 'click', function () {
+            state.repeat = state.repeat === 'list' ? 'one' : (state.repeat === 'one' ? 'none' : 'list');
+            saveCfg(); renderAll();
           });
-          e.target.value = '';
-        });
-        window.addEventListener('beforeunload', revokeLocalUrl);
-        refreshLocalTracks();
+          bindEv('fvMusicVol', 'input', function (e) {
+            state.vol = Number(e.target.value); state.muted = false; saveCfg(); applyVolume(); renderAll();
+          });
+          bindEv('fvMusicSeek', 'input', function (e) {
+            state.elapsed = Number(e.target.value);
+            if (state.usingLocal && htmlAudio) { try { htmlAudio.currentTime = state.elapsed; } catch (err) {} }
+            updateProgressUI();
+          });
+          document.querySelectorAll('.fv-sleep-btn').forEach(function (b) {
+            b.addEventListener('click', function () { setSleep(Number(b.getAttribute('data-sleep'))); });
+          });
+          bindEv('fvLocalAudioInput', 'change', function (e) {
+            const fl = e.target.files;
+            if (!fl || !fl.length) return;
+            addLocalAudioFiles(fl).then(function (added) {
+              if (added && added.length) playLocalById(added[0].id);
+            });
+            e.target.value = '';
+          });
+          bindEv('fvMusicRetryBtn', 'click', function () { startTrack(false); });
+
+          // Official YouTube IFrame Player API Controller (single-instance, real state sync, Speech coordination)
+          const YT_KEY = 'flashvn_yt_music_v1';
+          const YT_DEFAULT = { id: 'g9Xy8AfK-1w', title: 'HỌC BÀI TRONG 1H VỚI NHẠC TẬP TRUNG // Studywithmer' };
+          let ytPlayer = null;
+          let ytReady = false;
+          let ytApiLoading = false;
+          let ytApiTimer = null;
+          let ytState = 'idle'; // 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error' | 'ducked'
+          let ytDuckedForSpeech = false;
+          let ytLoadedId = '';
+          let ytCollapsed = false;
+          let ytResumeSafetyTimer = null;
+          let ytPendingAutoPlay = false;
+
+          function parseYtId(url) {
+            const s = String(url || '').trim();
+            const m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+            if (m) return m[1];
+            if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+            return '';
+          }
+          function getYtSaved() {
+            try {
+              const p = JSON.parse(localStorage.getItem(YT_KEY) || '{}') || {};
+              if (p.id && /^[A-Za-z0-9_-]{11}$/.test(p.id)) return p;
+            } catch (e) {}
+            return YT_DEFAULT;
+          }
+          function setYtMsg(msg, allowRetry) {
+            const el = document.getElementById('fvYtMsg');
+            const rb = document.getElementById('fvYtRetryBtn');
+            if (el) {
+              el.textContent = msg || '';
+              el.classList.toggle('hidden', !msg);
+            }
+            if (rb) rb.classList.toggle('hidden', !allowRetry);
+          }
+          function renderYtUI() {
+            const info = getYtSaved();
+            const tEl = document.getElementById('fvYtTitle');
+            const ext = document.getElementById('fvYtExternalLink');
+            const pBtn = document.getElementById('fvYtPlayBtn');
+            const badge = document.getElementById('fvYtStatusBadge');
+            const cBtn = document.getElementById('fvYtCloseBtn');
+            const vBtn = document.getElementById('fvYtToggleVisBtn');
+            const wrap = document.getElementById('fvYtWrap');
+            if (tEl) tEl.textContent = info.title || ('YouTube: ' + info.id);
+            if (ext) ext.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(info.id);
+            const map = {
+              idle: ['Chưa mở', 'bg-slate-200/80 text-slate-600', '▶ Phát YouTube'],
+              loading: ['Đang tải…', 'bg-amber-100 text-amber-800', 'Đang tải…'],
+              playing: ['Đang phát', 'bg-emerald-100 text-emerald-800', '⏸ Tạm dừng YT'],
+              paused: ['Tạm dừng', 'bg-slate-200 text-slate-700', '▶ Tiếp tục YT'],
+              ducked: ['Tạm dừng đọc từ', 'bg-indigo-100 text-indigo-700', '▶ Phát lại YT'],
+              ended: ['Đã kết thúc', 'bg-slate-200 text-slate-700', '↻ Phát lại YT'],
+              error: ['Lỗi phát', 'bg-rose-100 text-rose-700', '▶ Phát YouTube']
+            };
+            const st = map[ytState] || map.idle;
+            if (badge) { badge.textContent = st[0]; badge.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold ' + st[1]; }
+            if (pBtn) pBtn.textContent = st[2];
+            const active = !!ytPlayer || ytState === 'loading';
+            if (cBtn) cBtn.classList.toggle('hidden', !active);
+            if (vBtn) {
+              vBtn.classList.toggle('hidden', !active);
+              vBtn.textContent = ytCollapsed ? 'Hiện video' : 'Thu gọn';
+            }
+            if (wrap) {
+              if (!active) wrap.classList.add('hidden');
+              else if (ytCollapsed) {
+                wrap.classList.remove('hidden');
+                wrap.style.height = '180px';
+                wrap.style.maxHeight = '180px';
+                wrap.style.opacity = '0.96';
+              } else {
+                wrap.classList.remove('hidden');
+                wrap.style.height = '';
+                wrap.style.maxHeight = '';
+                wrap.style.opacity = '';
+              }
+            }
+          }
+
+          function destroyYtPlayer() {
+            clearTimeout(ytApiTimer);
+            clearTimeout(ytResumeSafetyTimer);
+            ytDuckedForSpeech = false;
+            ytPendingAutoPlay = false;
+            if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+              try { ytPlayer.destroy(); } catch (e) {}
+            }
+            ytPlayer = null;
+            ytReady = false;
+            ytLoadedId = '';
+            ytState = 'idle';
+            const wrap = document.getElementById('fvYtWrap');
+            if (wrap) {
+              wrap.innerHTML = '<div id="fvYtPlayerEl" class="h-full w-full"></div>';
+              wrap.classList.add('hidden');
+            }
+            setYtMsg('', false);
+            renderYtUI();
+          }
+
+          function ensureYtApi(onReady) {
+            if (window.YT && typeof window.YT.Player === 'function') { onReady(); return; }
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+              ytState = 'error';
+              setYtMsg('Đang mất mạng Internet. Video YouTube cần kết nối mạng để phát (học từ vựng Unit 1–10 vẫn hoạt động bình thường).', true);
+              renderYtUI();
+              return;
+            }
+            if (ytApiLoading) return;
+            ytApiLoading = true;
+            ytState = 'loading';
+            setYtMsg('Đang tải trình phát YouTube chính thức…', false);
+            renderYtUI();
+
+            const prevCb = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = function () {
+              clearTimeout(ytApiTimer);
+              ytApiLoading = false;
+              if (typeof prevCb === 'function') { try { prevCb(); } catch (e) {} }
+              onReady();
+            };
+
+            ytApiTimer = setTimeout(function () {
+              if (!window.YT || typeof window.YT.Player !== 'function') {
+                ytApiLoading = false;
+                ytState = 'error';
+                setYtMsg('YouTube API tải quá lâu hoặc bị chặn mạng. Chạm "Thử lại" hoặc "Mở video gốc trên YouTube".', true);
+                renderYtUI();
+              }
+            }, 10000);
+
+            if (!document.getElementById('fvYtApiScript')) {
+              const sc = document.createElement('script');
+              sc.id = 'fvYtApiScript';
+              sc.src = 'https://www.youtube.com/iframe_api';
+              sc.async = true;
+              sc.onerror = function () {
+                clearTimeout(ytApiTimer);
+                ytApiLoading = false;
+                ytState = 'error';
+                setYtMsg('Không tải được YouTube IFrame API (kiểm tra mạng hoặc trình chặn quảng cáo).', true);
+                renderYtUI();
+              };
+              document.head.appendChild(sc);
+            }
+          }
+
+          function createOrPlayYt(videoId, forceReload) {
+            if (state.playing) pauseMusic();
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+              ytState = 'error';
+              setYtMsg('Đang mất mạng Internet. Video YouTube cần mạng để phát.', true);
+              renderYtUI();
+              return;
+            }
+            // Reuse existing instance if same video (never create duplicates!)
+            if (ytPlayer && ytReady && !forceReload && ytLoadedId === videoId) {
+              ytDuckedForSpeech = false;
+              try { ytPlayer.playVideo(); } catch (e) {
+                ytState = 'error';
+                setYtMsg('Không phát được video. Chạm "Thử lại" hoặc mở video trực tiếp trên YouTube.', true);
+                renderYtUI();
+              }
+              return;
+            }
+            ytPendingAutoPlay = true;
+            ytState = 'loading';
+            setYtMsg('', false);
+            renderYtUI();
+
+            ensureYtApi(function () {
+              const host = document.getElementById('fvYtPlayerEl');
+              if (!host) {
+                const wrap = document.getElementById('fvYtWrap');
+                if (wrap) wrap.innerHTML = '<div id="fvYtPlayerEl" class="h-full w-full"></div>';
+              }
+              if (ytPlayer && typeof ytPlayer.loadVideoById === 'function' && ytReady) {
+                ytLoadedId = videoId;
+                try { ytPlayer.loadVideoById(videoId); } catch (e) {}
+                return;
+              }
+              if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+              }
+              ytLoadedId = videoId;
+              ytReady = false;
+              ytPlayer = new window.YT.Player('fvYtPlayerEl', {
+                videoId: videoId,
+                host: 'https://www.youtube-nocookie.com',
+                playerVars: {
+                  rel: 0,
+                  playsinline: 1,
+                  modestbranding: 1,
+                  origin: (window.location && /^https?:/i.test(window.location.origin)) ? window.location.origin : undefined
+                },
+                events: {
+                  onReady: function (ev) {
+                    ytReady = true;
+                    setYtMsg('', false);
+                    if (ytPendingAutoPlay) {
+                      ytPendingAutoPlay = false;
+                      try { ev.target.playVideo(); } catch (e) {
+                        ytState = 'paused';
+                        setYtMsg('Hãy chạm trực tiếp vào nút Play trong khung video YouTube để bắt đầu phát.', false);
+                        renderYtUI();
+                      }
+                    } else {
+                      ytState = 'paused';
+                      renderYtUI();
+                    }
+                  },
+                  onStateChange: function (ev) {
+                    const YTST = (window.YT && window.YT.PlayerState) ? window.YT.PlayerState : {};
+                    if (ev.data === YTST.PLAYING) {
+                      ytState = 'playing';
+                      ytDuckedForSpeech = false;
+                      setYtMsg('', false);
+                      if (state.playing) pauseMusic();
+                    } else if (ev.data === YTST.BUFFERING) {
+                      ytState = 'loading';
+                    } else if (ev.data === YTST.PAUSED) {
+                      if (!ytDuckedForSpeech) ytState = 'paused';
+                    } else if (ev.data === YTST.ENDED) {
+                      ytState = 'ended';
+                      ytDuckedForSpeech = false;
+                    }
+                    renderYtUI();
+                  },
+                  onError: function (ev) {
+                    const code = ev && ev.data;
+                    ytState = 'error';
+                    ytDuckedForSpeech = false;
+                    let msg = 'Không phát được video YouTube (mã ' + code + '). Chạm "Mở video gốc trên YouTube".';
+                    if (code === 101 || code === 150) {
+                      msg = 'Chủ kênh không cho phép nhúng phát video này trên trang web ngoài (mã ' + code + '). Hãy chạm "Mở video gốc trên YouTube ↗".';
+                    } else if (code === 100) {
+                      msg = 'Video không tồn tại, đã bị xóa hoặc ở chế độ riêng tư (mã 100).';
+                    } else if (code === 2) {
+                      msg = 'ID video YouTube không hợp lệ (mã 2).';
+                    } else if (code === 5) {
+                      msg = 'Trình phát HTML5 gặp lỗi trên thiết bị này (mã 5). Chạm "Thử lại" hoặc mở trên YouTube.';
+                    }
+                    setYtMsg(msg, true);
+                    renderYtUI();
+                  }
+                }
+              });
+            });
+          }
+
+          // Toggle Play / Pause YouTube
+          bindEv('fvYtPlayBtn', 'click', function () {
+            const info = getYtSaved();
+            if (ytState === 'playing' && ytPlayer && ytReady) {
+              ytDuckedForSpeech = false;
+              try { ytPlayer.pauseVideo(); } catch (e) {}
+              ytState = 'paused';
+              renderYtUI();
+            } else {
+              createOrPlayYt(info.id, false);
+            }
+          });
+          bindEv('fvYtRetryBtn', 'click', function () {
+            createOrPlayYt(getYtSaved().id, true);
+          });
+          bindEv('fvYtCloseBtn', 'click', destroyYtPlayer);
+          bindEv('fvYtToggleVisBtn', 'click', function () {
+            ytCollapsed = !ytCollapsed;
+            renderYtUI();
+          });
+          bindEv('fvYtSaveBtn', 'click', function () {
+            const inp = document.getElementById('fvYtUrlInput');
+            const id = parseYtId(inp ? inp.value : '');
+            if (!id) {
+              setYtMsg('Link YouTube chưa hợp lệ. Hãy dán link dạng https://youtu.be/... hoặc youtube.com/watch?v=...', false);
+              return;
+            }
+            try { localStorage.setItem(YT_KEY, JSON.stringify({ id: id, title: 'Video YouTube đã lưu (' + id + ')' })); } catch (e) {}
+            if (inp) inp.value = '';
+            createOrPlayYt(id, true);
+          });
+
+          // Expose Speech <-> YouTube duck/restore hooks safely
+          window.fvYtDuckForSpeech = function () {
+            if (ytState !== 'playing' || !ytPlayer || !ytReady) return;
+            clearTimeout(ytResumeSafetyTimer);
+            ytDuckedForSpeech = true;
+            ytState = 'ducked';
+            try { ytPlayer.pauseVideo(); } catch (e) {}
+            renderYtUI();
+            ytResumeSafetyTimer = setTimeout(function () {
+              if (ytDuckedForSpeech) window.fvYtRestoreAfterSpeech();
+            }, 12000);
+          };
+          window.fvYtRestoreAfterSpeech = function () {
+            if (!ytDuckedForSpeech) return;
+            clearTimeout(ytResumeSafetyTimer);
+            ytDuckedForSpeech = false;
+            if (!ytPlayer || !ytReady) return;
+            try {
+              ytPlayer.playVideo();
+              setTimeout(function () {
+                if (ytState === 'ducked') {
+                  ytState = 'paused';
+                  setYtMsg('Trình duyệt đã chặn tự phát lại YouTube — chạm "▶ Tiếp tục YT" để nghe tiếp.', false);
+                  renderYtUI();
+                }
+              }, 800);
+            } catch (e) {
+              ytState = 'paused';
+              setYtMsg('Chạm "▶ Tiếp tục YT" để tiếp tục nghe nhạc YouTube.', false);
+              renderYtUI();
+            }
+          };
+          window.fvYtGetState = function () {
+            return { state: ytState, ready: ytReady, videoId: ytLoadedId || getYtSaved().id, ducked: ytDuckedForSpeech };
+          };
+          window.addEventListener('online', function () {
+            if (ytState === 'error') setYtMsg('Đã có mạng trở lại. Chạm "Thử lại" để mở video YouTube.', true);
+          });
+          window.addEventListener('offline', function () {
+            if (ytState === 'playing' || ytState === 'loading') {
+              setYtMsg('Mất kết nối Internet — video YouTube tạm ngưng. Bạn vẫn học từ vựng Unit 1–10 offline bình thường.', true);
+            }
+          });
+          renderYtUI();
+
+          window.addEventListener('beforeunload', revokeLocalUrl);
+          refreshLocalTracks();
+          renderAll();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMusicUI);
+        else initMusicUI();
+
+        // Speech <-> Music coordination (never restarts music the user manually paused)
+        window.fvMusicDuckForSpeech = function () {
+          if (typeof window.fvYtDuckForSpeech === 'function') window.fvYtDuckForSpeech();
+          if (!state.playing) return;
+          clearTimeout(duckSafetyTimer);
+          state.duckedForSpeech = true;
+          state.playing = false;
+          state.status = 'ducked';
+          stopAudioEngine();
+          renderAll();
+          // Safety fallback in case iOS Safari drops speech onend event
+          duckSafetyTimer = setTimeout(function () {
+            if (state.duckedForSpeech) window.fvMusicRestoreAfterSpeech();
+          }, 12000);
+        };
+        window.fvMusicRestoreAfterSpeech = function () {
+          if (typeof window.fvYtRestoreAfterSpeech === 'function') window.fvYtRestoreAfterSpeech();
+          if (!state.duckedForSpeech) return;
+          clearTimeout(duckSafetyTimer);
+          state.duckedForSpeech = false;
+          startTrack(false);
+        };
+        window.fvMusicGetState = function () {
+          return { playing: state.playing, status: state.status, duckedForSpeech: state.duckedForSpeech, usingLocal: state.usingLocal, track: getTrack().title, vol: state.vol };
+        };
 
         document.addEventListener('visibilitychange', function () {
-          if (!document.hidden && state.playing && audioCtx && audioCtx.state === 'suspended') {
+          if (document.hidden) return;
+          if (state.duckedForSpeech) return;
+          if (state.usingLocal && htmlAudio && state.playing && htmlAudio.paused) {
+            state.playing = false;
+            state.status = 'paused';
+            showErr('Safari đã tạm dừng nhạc khi chạy nền — chạm "Thử lại" hoặc Play để tiếp tục.', true);
+            renderAll();
+          } else if (!state.usingLocal && state.playing && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
             audioCtx.resume().catch(function () {
-              showErr('Safari đã tạm dừng âm thanh khi chạy nền — bấm Play để tiếp tục.');
+              state.playing = false;
+              state.status = 'paused';
+              showErr('Safari đã tạm dừng âm thanh khi chạy nền — chạm "Thử lại" để tiếp tục.', true);
+              renderAll();
             });
           }
         });
@@ -12537,7 +13099,10 @@
       <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div id="fvNowPl" class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Winter Lofi</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div id="fvNowPl" class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Winter Lofi</div>
+              <span id="fvMusicStatusBadge" class="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-bold text-slate-600">Sẵn sàng</span>
+            </div>
             <div id="fvNowTitle" class="text-base font-extrabold text-slate-900 truncate">Snowy Window Tape</div>
             <div id="fvNowDesc" class="text-[11px] text-slate-500 truncate">Hợp âm ấm nhẹ + tiếng mưa tuyết êm</div>
           </div>
@@ -12570,9 +13135,13 @@
           <input id="fvMusicVol" type="range" min="0" max="100" value="45" class="flex-1 h-1.5 accent-indigo-600 cursor-pointer" />
           <span id="fvVolPct" class="w-8 text-right text-[10px] font-bold text-slate-600">45%</span>
         </div>
+        <div id="fvMusicDiag" class="text-[10px] font-mono text-slate-400 text-center"></div>
 
         <!-- Error / status message -->
-        <div id="fvMusicMsg" class="hidden rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700"></div>
+        <div id="fvMusicMsgWrap" class="hidden rounded-lg bg-rose-50 px-2.5 py-1.5 flex items-center justify-between gap-2">
+          <div id="fvMusicMsg" class="text-[11px] font-semibold text-rose-700"></div>
+          <button type="button" id="fvMusicRetryBtn" class="shrink-0 rounded-md bg-rose-600 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-rose-700">Thử lại</button>
+        </div>
       </div>
 
       <!-- Sleep Timer -->
@@ -12592,6 +13161,41 @@
         <div class="text-[11px] font-bold text-slate-600">5 Playlist không lời</div>
         <div id="fvPlaylistTabs" class="flex flex-wrap gap-1.5"></div>
         <div id="fvTrackList" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Official YouTube IFrame Player API (Online Only — g9Xy8AfK-1w) -->
+      <div id="fvYtCard" class="space-y-2 rounded-xl border border-rose-200 bg-rose-50/50 p-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-extrabold text-rose-800">▶ Nhạc YouTube học tập</span>
+              <span id="fvYtStatusBadge" class="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-bold text-slate-600">Chưa mở</span>
+            </div>
+            <div class="text-[10px] text-rose-700/90">Cần Internet · Dùng YouTube IFrame Player API chính thức · Không chạy nền khi khóa màn hình iPhone.</div>
+          </div>
+          <div class="flex shrink-0 items-center gap-1">
+            <button type="button" id="fvYtToggleVisBtn" class="hidden rounded-md border border-rose-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-700 hover:bg-slate-50">Thu gọn</button>
+            <button type="button" id="fvYtCloseBtn" class="hidden rounded-md border border-rose-200 bg-white px-2 py-0.5 text-[10px] font-bold text-rose-700 hover:bg-rose-50">Đóng</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-200/80 bg-white px-2.5 py-2">
+          <div class="min-w-0 flex-1">
+            <div id="fvYtTitle" class="truncate text-xs font-bold text-slate-900">HỌC BÀI TRONG 1H VỚI NHẠC TẬP TRUNG // Studywithmer</div>
+            <a id="fvYtExternalLink" href="https://www.youtube.com/watch?v=g9Xy8AfK-1w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-semibold text-rose-700 underline hover:text-rose-900">Mở video gốc trên YouTube ↗</a>
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button type="button" id="fvYtPlayBtn" class="rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700">▶ Phát YouTube</button>
+            <button type="button" id="fvYtRetryBtn" class="hidden rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Thử lại</button>
+          </div>
+        </div>
+        <div id="fvYtMsg" class="hidden rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900"></div>
+        <div id="fvYtWrap" class="hidden overflow-hidden rounded-xl border border-slate-200 bg-black aspect-video">
+          <div id="fvYtPlayerEl" class="h-full w-full"></div>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="fvYtUrlInput" type="url" placeholder="Dán link YouTube khác (youtu.be/...)" class="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] outline-none" />
+          <button type="button" id="fvYtSaveBtn" class="shrink-0 rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Lưu</button>
+        </div>
       </div>
 
       <!-- Optional local file upload -->
@@ -13454,7 +14058,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v4.3.2</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v4.3.7</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -13552,7 +14156,7 @@
               '</div>' +
               '<div id="fvAuthMsg" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 break-words">' + esc(window._fvLastSyncMsg || '') + '</div>' +
               _adminHtml +
-              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v4.3.2</div>'
+              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v4.3.7</div>'
             : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +

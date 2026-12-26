@@ -1,6 +1,6 @@
 /* FlashVN Offline-First Service Worker (v4.1.0 — GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v34';
+const FV_CACHE = 'flashvn-shell-v39';
 const FV_CORE_ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,7 @@ function fvShouldCacheRequest(url) {
   if (h.includes('generativelanguage.googleapis.com')) return false;
   if (h.includes('accounts.google.com')) return false;
   if (h.includes('supabase.co')) return false;
+  if (h.includes('youtube.com') || h.includes('youtube-nocookie.com') || h.includes('youtu.be') || h.includes('ytimg.com') || h.includes('googlevideo.com')) return false;
   if (url.searchParams.has('key') || url.searchParams.has('api_key') || url.searchParams.has('token')) return false;
   return (
     url.origin === self.location.origin ||
