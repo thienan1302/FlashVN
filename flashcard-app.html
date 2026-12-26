@@ -7293,7 +7293,7 @@
         btn.disabled = true;
         btn.textContent = '...';
 
-        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v3.9.1). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v3.9.3: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 256 đề thực tế đã xác minh (123 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org và 251 Reported actual test từ BC/IDP), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1-5, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
+        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v3.9.1). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v4.0.0: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 256 đề thực tế đã xác minh (123 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org và 251 Reported actual test từ BC/IDP), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1-5, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
         try {
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
           const recentTurns = geminiHistory.slice(-10).map(function (m, idx, arr) {
@@ -12418,7 +12418,25 @@
       }
       window.fvSyncSettingsUI = fvSyncSettingsUI;
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { try { fvSyncSettingsUI(); fvRenderGuide('overview'); } catch (e) {} });
+        document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (state.t1Running) {
+      const l1 = syncDeadlineTimer('t1TimerSec', 't1EndAt', 't1Running');
+      const el1 = document.getElementById('wsT1Clock'); if (el1) el1.textContent = fmtTimer(l1);
+    }
+    if (state.t2Running) {
+      const l2 = syncDeadlineTimer('t2TimerSec', 't2EndAt', 't2Running');
+      const el2 = document.getElementById('wsT2Clock'); if (el2) el2.textContent = fmtTimer(l2);
+    }
+    if (state.mockActive && state.mockEndAt && !state.mockSubmitted) {
+      const lm = Math.max(0, Math.round((state.mockEndAt - Date.now()) / 1000));
+      state.mockSecLeft = lm;
+      const elm = document.getElementById('wsMockClock'); if (elm) elm.textContent = fmtTimer(lm);
+      if (lm <= 0) finishMock();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () { try { fvSyncSettingsUI(); fvRenderGuide('overview'); } catch (e) {} });
       } else {
         setTimeout(function () { try { fvSyncSettingsUI(); fvRenderGuide('overview'); } catch (e) {} }, 80);
       }
@@ -12983,7 +13001,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.9.3</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v4.0.0</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -13038,7 +13056,7 @@
                 '<button type="button" id="fvAuthLogoutBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Đăng xuất</button>' +
               '</div>' +
               '<div id="fvAuthMsg" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 break-words">' + esc(window._fvLastSyncMsg || '') + '</div>' +
-              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.9.3</div>'
+              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v4.0.0</div>'
             : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
@@ -14624,9 +14642,49 @@
     if (custom.edits && custom.edits[it.id] && custom.edits[it.id].imageUrl) return custom.edits[it.id].imageUrl;
     return it.imageUrl || null;
   }
+  function getChartQuality(it) {
+    if (!it || it.taskType !== 'task1') return 'not_applicable';
+    if (getPromptImage(it)) return it.chartQuality === 'original_verified' ? 'original_verified' : 'needs_review';
+    return it.chartQuality || (it.chartSvg ? 'needs_review' : 'missing');
+  }
+  function isTask1ExamEligible(it) {
+    if (!it || it.taskType !== 'task1') return false;
+    if (it.duplicateOf || it.examEligible === false) return false;
+    if (it.auditStatus) return it.auditStatus === 'verified_exact';
+    const q = getChartQuality(it);
+    return q === 'original_verified' || (q === 'reconstructed_verified' && !it.chartDataApprox);
+  }
+  function isTask2ExamEligible(it) {
+    if (!it || it.taskType !== 'task2') return false;
+    if (it.duplicateOf) return false;
+    return it.promptVerification === 'official_verified' || it.promptVerification === 'reported_cross_checked';
+  }
+  function pickUniqueByDupGroup(list) {
+    const seen = new Set();
+    return list.filter(function (it) {
+      const g = it.duplicateGroup;
+      if (!g) return true;
+      if (seen.has(g)) return false;
+      seen.add(g);
+      return true;
+    });
+  }
   function hasPromptVisual(it) {
     if (!it) return false;
     return Boolean(it.chartSvg || getPromptImage(it));
+  }
+  function chartQualityBadge(q, isApprox) {
+    if (q === 'original_verified') return '<span class="ws-badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">✓ Hình gốc đã xác minh</span>';
+    if (q === 'reconstructed_verified') return isApprox ? '<span class="ws-badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">≈ Tái dựng gần đúng (luyện tập)</span>' : '<span class="ws-badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">✓ Đã xác minh chính xác</span>';
+    if (q === 'illustrative') return '<span class="ws-badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">🎨 Minh họa luyện tập</span>';
+    if (q === 'needs_review') return '<span class="ws-badge bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200">⚠ Chờ xác minh hình</span>';
+    return '<span class="ws-badge bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200">⛔ Thiếu biểu đồ</span>';
+  }
+  function syncDeadlineTimer(secLeftProp, endAtProp, runningProp) {
+    if (!state[runningProp] || !state[endAtProp]) return state[secLeftProp];
+    const left = Math.max(0, Math.round((state[endAtProp] - Date.now()) / 1000));
+    state[secLeftProp] = left;
+    return left;
   }
   function openImageZoom(src, caption) {
     if (!src) return;
@@ -14648,12 +14706,17 @@
     const srcCredit = it.sourceUrl
       ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName || 'Nguồn gốc') + ' ↗</a>'
       : esc(it.sourceName || 'Không rõ nguồn');
+    const cq = getChartQuality(it);
+    const chartSrcLink = it.chartSourceUrl
+      ? '<a href="' + esc(it.chartSourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sky-700 dark:text-sky-300">Nguồn dữ liệu biểu đồ ↗</a>'
+      : srcCredit;
     if (it.chartSvg && !imgSrc) {
-      return '<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 p-2 space-y-1.5">' +
+      return '<div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 space-y-1.5">' +
         '<div class="flex flex-wrap items-center justify-between gap-1 text-[10px]">' +
-          (it.chartIsReconstructed ? '<span class="font-bold text-sky-700 dark:text-sky-300">📊 Biểu đồ minh họa tái dựng theo đề (xem trực tiếp offline)</span>' : '<span class="font-bold text-emerald-700 dark:text-emerald-400">📊 Biểu đồ luyện tập tích hợp sẵn (xem offline)</span>') +
-          '<span class="text-slate-400">' + srcCredit + '</span>' +
+          chartQualityBadge(cq, Boolean(it.chartDataApprox)) +
+          '<span class="text-slate-400">' + chartSrcLink + '</span>' +
         '</div>' +
+        (it.examDateStatus === 'conflicting_sources' ? '<div class="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded px-2 py-1">⚠ Lưu ý: Ngày thi của đề này khác nhau giữa các nguồn báo cáo (chưa xác nhận chính thức từ BC/IDP).</div>' : '') +
         '<div class="w-full overflow-x-auto">' + it.chartSvg + '</div>' +
         (!isMock ? '<div class="flex flex-wrap gap-1.5 pt-1">' +
           '<label class="ws-btn text-[11px] py-1 px-2 cursor-pointer">📷 Thay bằng ảnh từ máy<input type="file" accept="image/*" class="hidden" data-ws-upload-img="' + esc(it.id) + '" /></label>' +
@@ -14706,7 +14769,8 @@
     try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
   }
   function saveJson(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { return false; }
   }
   function wordCount(text) {
     const t = String(text || '').trim();
@@ -14948,7 +15012,7 @@
     mockT2Id: '',
     mockT1Text: '',
     mockT2Text: '',
-    mockSecLeft: 60 * 60,
+    mockSecLeft: 60 * 60, mockEndAt: 0, mockSubmitted: false, t1EndAt: 0, t2EndAt: 0,
     mockHandle: null,
     viewHistId: '',
     importPreview: null
@@ -14989,7 +15053,7 @@
   function saveDraft(key, data) {
     const d = getDrafts();
     d[key] = Object.assign({}, d[key] || {}, data, { updatedAt: Date.now() });
-    saveJson(kDrafts(), d);
+    return saveJson(kDrafts(), d);
   }
 
   async function ensureBankLoaded() {
@@ -15032,6 +15096,10 @@
         if (y !== state.fYear) return false;
       }
       if (state.fVer !== 'all' && it.verificationStatus !== state.fVer) return false;
+      if (state.fStatus === 'verified_chart' && !isTask1ExamEligible(it)) return false;
+      if (state.fStatus === 'reconstructed_verified' && getChartQuality(it) !== 'reconstructed_verified') return false;
+      if (state.fStatus === 'illustrative' && getChartQuality(it) !== 'illustrative') return false;
+      if (state.fStatus === 'missing_chart' && !(it.taskType === 'task1' && getChartQuality(it) === 'missing')) return false;
       if (state.fStatus === 'fav' && !prefs.favorites[it.id]) return false;
       if (state.fStatus === 'saved' && !prefs.saved[it.id]) return false;
       if (state.fStatus === 'practiced' && !prefs.practiced[it.id]) return false;
@@ -15160,7 +15228,10 @@
             '<select id="wsFTopic" class="ws-select"><option value="all">Mọi chủ đề</option>' + topics.map(function (t) { return '<option value="' + esc(t) + '" ' + (state.fTopic===t?'selected':'') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
             '<select id="wsFYear" class="ws-select"><option value="all">Mọi năm</option>' + years.map(function (y) { return '<option value="' + esc(y) + '" ' + (state.fYear===y?'selected':'') + '>' + esc(y) + '</option>'; }).join('') + '</select>' +
             '<select id="wsFVer" class="ws-select"><option value="all">Mọi mức xác minh</option><option value="Official" ' + (state.fVer==='Official'?'selected':'') + '>Official</option><option value="Reported actual test" ' + (state.fVer==='Reported actual test'?'selected':'') + '>Reported actual test</option><option value="Recalled question" ' + (state.fVer==='Recalled question'?'selected':'') + '>Recalled question</option><option value="Unverified" ' + (state.fVer==='Unverified'?'selected':'') + '>Unverified</option></select>' +
-            '<select id="wsFStatus" class="ws-select"><option value="all">Mọi trạng thái</option><option value="has_chart" ' + (state.fStatus==='has_chart'?'selected':'') + '>📊 Có biểu đồ sẵn</option>' +
+            '<select id="wsFStatus" class="ws-select"><option value="all">Mọi trạng thái</option><option value="verified_chart" ' + (state.fStatus==='verified_chart'?'selected':'') + '>✓ Đã xác minh biểu đồ (Thi thử)</option>' +
+            '<option value="reconstructed_verified" ' + (state.fStatus==='reconstructed_verified'?'selected':'') + '>✓ Tái dựng đã đối chiếu</option>' +
+            '<option value="illustrative" ' + (state.fStatus==='illustrative'?'selected':'') + '>🎨 Minh họa luyện tập</option>' +
+            '<option value="missing_chart" ' + (state.fStatus==='missing_chart'?'selected':'') + '>⛔ Chờ bổ sung biểu đồ</option>' +
             '<option value="fav" ' + (state.fStatus==='fav'?'selected':'') + '>★ Yêu thích</option><option value="saved" ' + (state.fStatus==='saved'?'selected':'') + '>🔖 Luyện sau</option><option value="practiced" ' + (state.fStatus==='practiced'?'selected':'') + '>✓ Đã luyện</option><option value="unpracticed" ' + (state.fStatus==='unpracticed'?'selected':'') + '>○ Chưa luyện</option></select>' +
           '</div>' +
           '<div class="text-[11px] text-slate-500">Đang hiển thị <b>' + filtered.length + '</b> đề (trang ' + state.page + '/' + totalPages + '). ' + (state.bankStats && state.bankStats.duplicatesRemoved ? ('Đã tự động loại ' + state.bankStats.duplicatesRemoved + ' đề trùng lặp.') : '') + '</div>' +
@@ -15207,7 +15278,7 @@
   }
 
   function renderTask1() {
-    let it = state.activeT1Id ? findItem(state.activeT1Id) : (allMergedItems().find(function (x) { return x.taskType === 'task1' && hasPromptVisual(x); }) || allMergedItems().find(function (x) { return x.taskType === 'task1'; }));
+    let it = state.activeT1Id ? findItem(state.activeT1Id) : (allMergedItems().find(isTask1ExamEligible) || allMergedItems().find(function (x) { return x.taskType === 'task1'; }));
     if (it && !state.activeT1Id) state.activeT1Id = it.id;
     const dKey = it ? ('t1_' + it.id) : 't1_custom';
     const d = getDrafts()[dKey] || {};
@@ -15321,7 +15392,7 @@
           '<h3 class="text-base font-extrabold">⏱ Chế độ thi thử IELTS Writing Academic (60 phút)</h3>' +
           '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Mô phỏng đúng áp lực phòng thi: làm cả <b>Task 1</b> (khuyến nghị 20\', ≥150 từ) và <b>Task 2</b> (khuyến nghị 40\', ≥250 từ) trong tổng <b>60 phút</b>. Trong lúc thi sẽ <b>không hiển thị gợi ý, dàn ý hay bài mẫu</b>. Hết giờ hệ thống tự lưu cả 2 bài vào Lịch sử.</p>' +
           '<div class="flex flex-wrap gap-2">' +
-            '<button type="button" id="wsMockStartRandBtn" class="ws-btn ws-btn-primary">🚀 Bắt đầu đề ngẫu nhiên (60:00)</button>' +
+            '<div class="text-[11px] text-slate-500">Đủ điều kiện thi thử mặc định: <b>' + allMergedItems().filter(isTask1ExamEligible).length + '</b> đề Task 1 đã xác minh biểu đồ · <b>' + pickUniqueByDupGroup(allMergedItems().filter(isTask2ExamEligible)).length + '</b> đề Task 2. (Các đề thiếu biểu đồ hoặc chỉ minh họa bị ẩn khỏi thi thử.)</div><button type="button" id="wsMockStartRandBtn" class="ws-btn ws-btn-primary">🚀 Bắt đầu đề ngẫu nhiên (60:00)</button>' +
           '</div>' +
         '</div>'
       );
@@ -15397,7 +15468,7 @@
             '<div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm whitespace-pre-wrap leading-relaxed">' + esc(selected.text) + '</div>' +
           '</div>' +
           '<div class="ws-card space-y-2 border-indigo-200 dark:border-indigo-900">' +
-            '<div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">🔍 Phân tích kỹ thuật bài viết (quy tắc thực tế)</div>' +
+            '<div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">🔍 Writing Analysis — Phân tích kỹ thuật bằng quy tắc (KHÔNG phải điểm band IELTS)</div>' +
             '<div class="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg p-2">' + esc(a.aiNotice) + '</div>' +
             '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">' +
               '<div class="ws-kpi"><div class="text-base font-extrabold">' + a.wc + '/' + a.minWords + '</div><div class="text-[10px] text-slate-500">Số từ</div></div>' +
@@ -15551,6 +15622,9 @@
   }
 
   function finishMock() {
+    if (state.mockSubmitted) return;
+    state.mockSubmitted = true;
+    state.mockEndAt = 0;
     if (state.mockHandle) { clearInterval(state.mockHandle); state.mockHandle = null; }
     const spent = 60 * 60 - state.mockSecLeft;
     const it1 = findItem(state.mockT1Id);
@@ -15654,12 +15728,18 @@
     if (t.id === 'wsT1TimerBtn') {
       state.t1Running = !state.t1Running;
       if (state.t1Running) {
+        state.t1EndAt = Date.now() + state.t1TimerSec * 1000;
         state.t1Handle = setInterval(function () {
-          if (state.t1TimerSec > 0) state.t1TimerSec--;
+          const left = syncDeadlineTimer('t1TimerSec', 't1EndAt', 't1Running');
           const el = document.getElementById('wsT1Clock');
-          if (el) el.textContent = fmtTimer(state.t1TimerSec);
-        }, 1000);
-      } else if (state.t1Handle) { clearInterval(state.t1Handle); state.t1Handle = null; }
+          if (el) el.textContent = fmtTimer(left);
+          if (left <= 0 && state.t1Handle) { clearInterval(state.t1Handle); state.t1Handle = null; state.t1Running = false; }
+        }, 500);
+      } else {
+        syncDeadlineTimer('t1TimerSec', 't1EndAt', 't1Running');
+        state.t1EndAt = 0;
+        if (state.t1Handle) { clearInterval(state.t1Handle); state.t1Handle = null; }
+      }
       render();
       return;
     }
@@ -15670,12 +15750,18 @@
     if (t.id === 'wsT2TimerBtn') {
       state.t2Running = !state.t2Running;
       if (state.t2Running) {
+        state.t2EndAt = Date.now() + state.t2TimerSec * 1000;
         state.t2Handle = setInterval(function () {
-          if (state.t2TimerSec > 0) state.t2TimerSec--;
+          const left = syncDeadlineTimer('t2TimerSec', 't2EndAt', 't2Running');
           const el = document.getElementById('wsT2Clock');
-          if (el) el.textContent = fmtTimer(state.t2TimerSec);
-        }, 1000);
-      } else if (state.t2Handle) { clearInterval(state.t2Handle); state.t2Handle = null; }
+          if (el) el.textContent = fmtTimer(left);
+          if (left <= 0 && state.t2Handle) { clearInterval(state.t2Handle); state.t2Handle = null; state.t2Running = false; }
+        }, 500);
+      } else {
+        syncDeadlineTimer('t2TimerSec', 't2EndAt', 't2Running');
+        state.t2EndAt = 0;
+        if (state.t2Handle) { clearInterval(state.t2Handle); state.t2Handle = null; }
+      }
       render();
       return;
     }
@@ -15706,19 +15792,21 @@
     }
     if (t.id === 'wsMockStartRandBtn') {
       const items = allMergedItems();
-      const l1All = items.filter(function (x) { return x.taskType === 'task1'; }); const l1Visual = l1All.filter(hasPromptVisual); const l1 = l1Visual.length ? l1Visual : l1All;
-      const l2 = items.filter(function (x) { return x.taskType === 'task2'; });
-      if (!l1.length || !l2.length) { alert('Chưa đủ đề Task 1/Task 2 để thi thử.'); return; }
+      const l1 = items.filter(isTask1ExamEligible);
+      const l1u = pickUniqueByDupGroup(l1); const l2 = pickUniqueByDupGroup(items.filter(isTask2ExamEligible)); if (!l1u.length || !l2.length) { alert('Strict Mock v4.0.0 yêu cầu Task 1 verified_exact (' + l1u.length + ') và Task 2 đã đối chiếu nguồn (' + l2.length + '). Vui lòng chuyển sang chế độ luyện tập tự do nếu muốn mở rộng.'); return; }
+      if (!l1.length || !l2.length) { alert('Hiện có ' + l1.length + ' đề Task 1 đủ điều kiện biểu đồ đã xác minh và ' + l2.length + ' đề Task 2. Chưa đủ để bắt đầu thi thử.'); return; }
       state.mockT1Id = l1[Math.floor(Math.random() * l1.length)].id;
       state.mockT2Id = l2[Math.floor(Math.random() * l2.length)].id;
       state.mockT1Text = ''; state.mockT2Text = ''; state.mockSecLeft = 60 * 60;
+      state.mockEndAt = Date.now() + 60 * 60 * 1000; state.mockSubmitted = false;
       state.mockTaskTab = 'task1'; state.mockActive = true;
       state.mockHandle = setInterval(function () {
-        state.mockSecLeft--;
+        const left = Math.max(0, Math.round((state.mockEndAt - Date.now()) / 1000));
+        state.mockSecLeft = left;
         const el = document.getElementById('wsMockClock');
-        if (el) el.textContent = fmtTimer(state.mockSecLeft);
-        if (state.mockSecLeft <= 0) finishMock();
-      }, 1000);
+        if (el) el.textContent = fmtTimer(left);
+        if (left <= 0) finishMock();
+      }, 500);
       render();
       return;
     }
@@ -15856,12 +15944,12 @@
       else if (t.id === 'wsT1Overview') cur.overview = t.value;
       else if (t.id === 'wsT1Body1') cur.body1 = t.value;
       else if (t.id === 'wsT1Body2') cur.body2 = t.value;
-      saveDraft(dKey, cur);
+      const ok1 = saveDraft(dKey, cur);
       const comb = state.t1PartMode ? [cur.intro||'',cur.overview||'',cur.body1||'',cur.body2||''].filter(Boolean).join('\n\n') : (cur.full||'');
       const wcEl = document.getElementById('wsT1WC');
       if (wcEl) wcEl.textContent = String(wordCount(comb));
       const svEl = document.getElementById('wsT1Saved');
-      if (svEl) svEl.textContent = '✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+      if (svEl) svEl.textContent = ok1 ? ('✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN')) : '⚠ Chưa lưu được (bộ nhớ đầy!)';
       return;
     }
     if (t.id === 'wsT2Full' || t.id === 'wsT2Thesis' || t.id === 'wsT2Point1' || t.id === 'wsT2Point2') {
@@ -15871,11 +15959,11 @@
       else if (t.id === 'wsT2Thesis') cur.thesis = t.value;
       else if (t.id === 'wsT2Point1') cur.point1 = t.value;
       else if (t.id === 'wsT2Point2') cur.point2 = t.value;
-      saveDraft(dKey, cur);
+      const ok2 = saveDraft(dKey, cur);
       const wcEl = document.getElementById('wsT2WC');
       if (wcEl) wcEl.textContent = String(wordCount(cur.full || ''));
       const svEl = document.getElementById('wsT2Saved');
-      if (svEl) svEl.textContent = '✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+      if (svEl) svEl.textContent = ok2 ? ('✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN')) : '⚠ Chưa lưu được (bộ nhớ đầy!)';
       return;
     }
   });
