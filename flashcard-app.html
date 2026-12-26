@@ -12935,7 +12935,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.8.1</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.8.2</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -12988,7 +12988,9 @@
               '<div class="flex flex-wrap gap-2">' +
                 '<button type="button" id="fvAuthSyncBtn" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">↻ Kiểm tra quyền Premium</button>' +
                 '<button type="button" id="fvAuthLogoutBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Đăng xuất</button>' +
-              '</div>'
+              '</div>' +
+              '<div id="fvAuthMsg" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 break-words">' + esc(window._fvLastSyncMsg || '') + '</div>' +
+              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.8.2</div>'
             : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
@@ -13422,37 +13424,48 @@
       return !!(c.supabaseUrl && c.supabaseAnonKey);
     }
 
+    window._fvLastSyncMsg = '';
     async function fvSyncEntitlementFromServer() {
-      const msgEl = document.getElementById('fvAuthMsg');
+      const setMsg = function (txt) {
+        window._fvLastSyncMsg = txt;
+        const msgEl = document.getElementById('fvAuthMsg');
+        if (msgEl) msgEl.textContent = txt;
+      };
       const auth = window.fvGetAuthSession();
-      if (!auth) { if (msgEl) msgEl.textContent = 'Vui lòng đăng nhập để kiểm tra quyền.'; return; }
-      if (!fvSbReady()) { if (msgEl) msgEl.textContent = 'Supabase chưa được cấu hình (supabaseUrl / supabaseAnonKey).'; return; }
-      if (msgEl) msgEl.textContent = '⏳ Đang kiểm tra quyền Premium từ máy chủ...';
+      if (!auth) { setMsg('Vui lòng đăng nhập để kiểm tra quyền.'); return; }
+      if (!fvSbReady()) { setMsg('Supabase chưa được cấu hình (supabaseUrl / supabaseAnonKey).'); return; }
+      setMsg('⏳ Đang kiểm tra quyền Premium từ máy chủ...');
       try {
         const url = window.FV_COMMERCIAL_CONFIG.supabaseUrl.replace(/\/$/, '');
-        const r = await fetch(url + '/rest/v1/premium_entitlements?select=plan,status,granted_at&user_id=eq.' + encodeURIComponent(auth.user_id || ''), {
+        const uid = auth.user_id || '';
+        const queryUrl = url + '/rest/v1/premium_entitlements?select=plan,status,granted_at' + (uid ? ('&user_id=eq.' + encodeURIComponent(uid)) : '');
+        const r = await fetch(queryUrl, {
           headers: { 'apikey': window.FV_COMMERCIAL_CONFIG.supabaseAnonKey, 'Authorization': 'Bearer ' + auth.access_token }
         });
         if (!r.ok) {
-          if (msgEl) msgEl.textContent = 'Không kiểm tra được lúc này (HTTP ' + r.status + '). Quyền đã lưu trên máy vẫn được giữ nguyên.';
+          const errTxt = await r.text().catch(function () { return ''; });
+          setMsg('⚠ Lỗi kiểm tra quyền (HTTP ' + r.status + ')' + (errTxt ? ': ' + errTxt.slice(0, 140) : '') + '.');
+          if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
           return;
         }
         const rows = await r.json();
         const active = Array.isArray(rows) && rows.find(function (x) { return x.status === 'active' && x.plan === 'lifetime'; });
         if (active) {
           localStorage.setItem('flashvn_entitlement_v1', JSON.stringify({
-            plan: 'lifetime', status: 'active', verifiedOnline: true, grantedAt: active.granted_at || Date.now(), userId: auth.user_id || ''
+            plan: 'lifetime', status: 'active', verifiedOnline: true, grantedAt: active.granted_at || Date.now(), userId: uid
           }));
-          if (msgEl) msgEl.textContent = '✓ Tài khoản đã kích hoạt Premium Lifetime!';
+          setMsg('✓ Tài khoản đã kích hoạt Premium Lifetime!');
         } else {
           try { localStorage.removeItem('flashvn_entitlement_v1'); } catch (e) {}
-          if (msgEl) msgEl.textContent = 'Tài khoản hiện đang ở gói Free (chưa có Premium Lifetime).';
+          const n = Array.isArray(rows) ? rows.length : 0;
+          setMsg('Tài khoản đang ở gói Free (máy chủ trả về ' + n + ' dòng quyền' + (uid ? ', uid=' + uid.slice(0, 8) + '...' : '') + ').');
         }
         if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
         if (window.FlashVNPlanner && window.FlashVNPlanner.renderHomeCard) window.FlashVNPlanner.renderHomeCard();
         if (window.FlashVNPlanner && window.FlashVNPlanner.render) window.FlashVNPlanner.render();
       } catch (e) {
-        if (msgEl) msgEl.textContent = 'Mất kết nối. Dữ liệu và quyền đã lưu trên máy vẫn an toàn.';
+        setMsg('⚠ Mất kết nối (' + (e && e.message ? e.message : 'network error') + ').');
+        if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
       }
     }
 
