@@ -1309,6 +1309,39 @@
   #viewStudyPlanner { padding-bottom: 108px; }
 </style>
 
+<style id="fvWritingStudioStyle">
+  #viewWritingStudio { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .ws-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .ws-tabs::-webkit-scrollbar { display: none; }
+  .ws-tab { flex: 0 0 auto; white-space: nowrap; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; border: 1px solid rgba(100,116,139,.28); background: #fff; color: #334155; cursor: pointer; transition: all .15s; }
+  .dark .ws-tab { background: #1e293b; color: #e2e8f0; border-color: rgba(148,163,184,.25); }
+  .ws-tab.active { background: #174c3c; color: #faf6ee; border-color: #174c3c; }
+  .dark .ws-tab.active { background: #10b981; color: #052e16; border-color: #10b981; }
+  .ws-card { border-radius: 16px; border: 1px solid rgba(148,163,184,.28); background: #fff; padding: 14px; }
+  .dark .ws-card { background: #0f172a; border-color: rgba(148,163,184,.2); }
+  .ws-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800; }
+  .ws-badge-official { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .dark .ws-badge-official { background: rgba(245,158,11,.2); color: #fcd34d; border-color: rgba(245,158,11,.45); }
+  .ws-badge-reported { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
+  .dark .ws-badge-reported { background: rgba(16,185,129,.18); color: #6ee7b7; border-color: rgba(16,185,129,.4); }
+  .ws-badge-recalled { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
+  .dark .ws-badge-recalled { background: rgba(56,189,248,.18); color: #7dd3fc; border-color: rgba(56,189,248,.4); }
+  .ws-badge-unverified { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .dark .ws-badge-unverified { background: #1e293b; color: #94a3b8; border-color: #334155; }
+  .ws-textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(148,163,184,.4); background: #fff; color: #0f172a; padding: 12px; font-size: 15px; line-height: 1.6; resize: vertical; }
+  .dark .ws-textarea { background: #020617; color: #f8fafc; border-color: rgba(148,163,184,.3); }
+  .ws-textarea:focus { outline: none; border-color: #174c3c; box-shadow: 0 0 0 2px rgba(23,76,60,.18); }
+  .ws-input, .ws-select { border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: #fff; color: #0f172a; padding: 7px 10px; font-size: 12px; }
+  .dark .ws-input, .dark .ws-select { background: #0f172a; color: #f1f5f9; border-color: rgba(148,163,184,.28); }
+  .ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(148,163,184,.35); background: #fff; color: #0f172a; }
+  .dark .ws-btn { background: #1e293b; color: #f1f5f9; border-color: rgba(148,163,184,.3); }
+  .ws-btn-primary { background: #174c3c; color: #faf6ee; border-color: #174c3c; }
+  .dark .ws-btn-primary { background: #10b981; color: #052e16; border-color: #10b981; }
+  .ws-btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .dark .ws-btn-danger { background: rgba(239,68,68,.2); color: #fca5a5; border-color: rgba(239,68,68,.4); }
+  .ws-kpi { border-radius: 14px; border: 1px solid rgba(148,163,184,.22); background: #f8fafc; padding: 10px 12px; }
+  .dark .ws-kpi { background: #1e293b; border-color: rgba(148,163,184,.18); }
+</style>
 </head>
 <body class="min-h-screen transition-colors duration-200">
 
@@ -1769,6 +1802,7 @@
     <!-- VIEW 0: TRANG TỔNG QUAN & STREAK -->
     <section id="viewHome" class="hidden space-y-5">
       <div id="fvHomeTodayPlannerCard" class="mb-4"></div>
+      <div id="fvHomeStudyHubCard" class="mb-4"></div>
       <!-- ===== V-ACT 2027 – COUNTDOWN (DASHBOARD) ===== -->
       <section id="vactHomeCountdown" class="vact-cd-shell space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1806,6 +1840,7 @@
         <button type="button" data-fv-act="setView" data-fv-a0="guide" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📖 Hướng dẫn sử dụng</button>
         <button type="button" data-fv-act="setView" data-fv-a0="settings" class="inline-flex items-center gap-1.5 rounded-full border border-[#174c3c]/30 bg-[#174c3c] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0f382c]">⚙ Cài đặt &amp; Dữ liệu</button>
         <button type="button" data-fv-act="setView" data-fv-a0="studyplanner" class="inline-flex items-center gap-1.5 rounded-full border border-[#174c3c]/30 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-[#174c3c] shadow-sm hover:bg-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-700/60">🗓 Lộ trình học tập</button>
+        <button type="button" data-fv-act="setView" data-fv-a0="writing" class="inline-flex items-center gap-1.5 rounded-full border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-extrabold text-indigo-800 shadow-sm hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-700/60">✍️ Writing Studio</button>
         <button type="button" data-fv-act="setView" data-fv-a0="premium" class="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/70 bg-[#faf6ee] px-3.5 py-2 text-xs font-extrabold text-[#174c3c] shadow-sm hover:bg-[#f3e7cc] dark:bg-[#174c3c]/60 dark:text-[#f3e7cc]">👑 Premium</button>
         <button type="button" data-fv-act="setView" data-fv-a0="analytics" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">📊 Phân tích</button>
         <button type="button" data-fv-act="setView" data-fv-a0="customquiz" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">🎯 Kiểm tra tùy chỉnh</button>
@@ -2591,6 +2626,19 @@
     
     
     <!-- ===== VIEW: PERSONALIZED STUDY PLANNER (v3.8.0) ===== -->
+    
+    <!-- VIEW: IELTS WRITING STUDIO (v3.9.0) -->
+    <section id="viewWritingStudio" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">✍️ IELTS Writing Studio</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Kho đề xác minh thực tế · Luyện Task 1 & 2 · Thi thử 60 phút · Phân tích kỹ thuật · Liên kết SRS</p>
+        </div>
+        <button type="button" onclick="setView('home')" class="ws-btn">← Tổng quan</button>
+      </div>
+      <div id="fvWritingStudioRoot" class="space-y-4"></div>
+    </section>
+
     <section id="viewStudyPlanner" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -12935,7 +12983,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.8.2</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.9.0</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -12990,7 +13038,7 @@
                 '<button type="button" id="fvAuthLogoutBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Đăng xuất</button>' +
               '</div>' +
               '<div id="fvAuthMsg" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 break-words">' + esc(window._fvLastSyncMsg || '') + '</div>' +
-              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.8.2</div>'
+              '<div class="text-[10px] text-slate-400">Phiên bản: FlashVN v3.9.0</div>'
             : '<p class="text-[11px] text-slate-500 dark:text-slate-400">Học Free không cần đăng nhập. Đăng ký/đăng nhập khi mua để gắn quyền <b>Premium Lifetime</b> vào tài khoản và khôi phục khi đổi thiết bị.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 '<input id="fvAuthEmail" type="email" placeholder="Email của bạn" autocomplete="email" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:bg-slate-900 dark:border-slate-600 dark:text-white" />' +
@@ -14541,5 +14589,1166 @@
     }
   })();
   </script>
+<!-- ===== FLASHVN v3.9.0: PERSONALIZED STUDY HUB & IELTS WRITING STUDIO ===== -->
+<script id="fvWritingStudioScript">
+(function () {
+  'use strict';
+
+  const WS_VERSION = '3.9.0';
+  const PAGE_SIZE = 20;
+
+  function userScope() {
+    try {
+      const a = window.fvGetAuthSession ? window.fvGetAuthSession() : null;
+      if (a && a.user_id) return 'u_' + String(a.user_id).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+    } catch (e) {}
+    return 'local_guest';
+  }
+  function kDrafts() { return 'flashvn_ws_drafts_v1__' + userScope(); }
+  function kHistory() { return 'flashvn_ws_history_v1__' + userScope(); }
+  function kPrefs() { return 'flashvn_ws_prefs_v1__' + userScope(); }
+  function kCustomBank() { return 'flashvn_ws_custom_bank_v1'; }
+  function kLastSession() { return 'flashvn_last_session_v1__' + userScope(); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function safeJson(key, fallback) {
+    try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function wordCount(text) {
+    const t = String(text || '').trim();
+    if (!t) return 0;
+    return t.split(/\s+/).filter(Boolean).length;
+  }
+  function fmtTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function normPromptKey(taskType, text) {
+    let s = String(text || '').toLowerCase();
+    s = s.replace(/summari[sz]e the information.*$/g, '');
+    s = s.replace(/provide an overview of the information.*$/g, '');
+    s = s.replace(/give reasons for your answer.*$/g, '');
+    s = s.replace(/[^a-z0-9]+/g, ' ').trim();
+    return String(taskType || 'task2') + '::' + s;
+  }
+
+  // ---- Built-in High-Value Writing Vocabulary & Structures ----
+  const WRITING_PHRASES = [
+    { group: 'Task 1 · Overview', phrase: 'Overall, it is clear that ...', vi: 'Nhìn chung, có thể thấy rõ rằng ...', example: 'Overall, it is clear that renewable energy experienced the fastest growth.' },
+    { group: 'Task 1 · Trends', phrase: 'experience a dramatic surge', vi: 'trải qua sự tăng vọt đáng kể', example: 'Online sales experienced a dramatic surge between 2015 and 2020.' },
+    { group: 'Task 1 · Trends', phrase: 'decline steadily / drop sharply', vi: 'giảm đều / giảm mạnh', example: 'Coal production declined steadily over the two-decade period.' },
+    { group: 'Task 1 · Trends', phrase: 'level off / plateau at', vi: 'chững lại / đi ngang ở mức', example: 'The figure levelled off at approximately 45% in the final five years.' },
+    { group: 'Task 1 · Comparisons', phrase: 'in stark contrast to', vi: 'trái ngược hoàn toàn với', example: 'In stark contrast to France, Germany saw a sharp drop in usage.' },
+    { group: 'Task 1 · Process', phrase: 'subsequently / undergo a process of', vi: 'sau đó / trải qua quá trình', example: 'The beans are subsequently dried and undergo a process of fermentation.' },
+    { group: 'Task 2 · Introduction', phrase: 'While some argue that ..., others contend that ...', vi: 'Trong khi một số cho rằng ..., những người khác lại lập luận ...', example: 'While some argue that university should be free, others contend that tuition ensures quality.' },
+    { group: 'Task 2 · Thesis', phrase: 'I largely concur with the view that ...', vi: 'Tôi phần lớn đồng tình với quan điểm rằng ...', example: 'I largely concur with the view that preventive healthcare deserves greater funding.' },
+    { group: 'Task 2 · Cohesion', phrase: 'Consequently, / As a result,', vi: 'Do đó, / Kết quả là,', example: 'Consequently, urban air quality has deteriorated noticeably.' },
+    { group: 'Task 2 · Concession', phrase: 'Admittedly, ... However, ...', vi: 'Phải thừa nhận rằng ... Tuy nhiên, ...', example: 'Admittedly, space exploration is costly. However, its technological spin-offs are substantial.' },
+    { group: 'Task 2 · Hedging', phrase: 'tend to / are likely to', vi: 'có xu hướng / có khả năng sẽ', example: 'Young adults tend to prioritize career flexibility over job stability.' },
+    { group: 'Task 2 · Examples', phrase: 'A compelling illustration of this is ...', vi: 'Một minh chứng thuyết phục cho điều này là ...', example: 'A compelling illustration of this is the expansion of metro networks in major capitals.' }
+  ];
+
+  // ---- Real Rule-Based Writing Mechanics Analyzer (NO fake AI scores!) ----
+  const LINKERS = [
+    'however','moreover','furthermore','nevertheless','consequently','therefore','thus','overall',
+    'in contrast','on the other hand','for example','for instance','in addition','similarly',
+    'likewise','meanwhile','although','whereas','while','subsequently','finally','firstly','secondly',
+    'in conclusion','to conclude','to summarize','admittedly','as a result','in particular','specifically'
+  ];
+  const INFORMAL = ["don't","can't","won't","isn't","aren't","doesn't","didn't","it's","that's","i'm","we're","they're","kids","stuff","things","a lot of","gonna","wanna","okay","ok"];
+  const STOP_WORDS = new Set(['the','a','an','and','or','but','in','on','at','to','of','for','with','by','is','are','was','were','be','been','being','that','this','these','those','it','as','from','have','has','had','not','their','there','which','who','more','most','also','very','can','will','would','should','could','about','into','than','then','they','them','its','our','your','may','some','many','much','such','only','other','both','each','all','any']);
+
+  function analyzeEssay(text, taskType) {
+    const raw = String(text || '').trim();
+    const minWords = taskType === 'task1' ? 150 : 250;
+    const words = raw ? raw.split(/\s+/).filter(Boolean) : [];
+    const wc = words.length;
+    const paras = raw ? raw.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean) : [];
+    const sentences = raw ? raw.split(/[.!?]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 3; }) : [];
+    const avgSentLen = sentences.length ? Math.round((wc / sentences.length) * 10) / 10 : 0;
+
+    const lo = raw.toLowerCase();
+    const foundLinkers = [];
+    LINKERS.forEach(function (lk) {
+      const re = new RegExp('\\b' + lk.replace(/\s+/g, '\\s+') + '\\b', 'i');
+      if (re.test(lo)) foundLinkers.push(lk);
+    });
+
+    const foundInformal = [];
+    INFORMAL.forEach(function (inf) {
+      if (lo.indexOf(inf) >= 0) {
+        const re = new RegExp('(?:^|[^a-z])' + inf.replace(/'/g, "'") + '(?:$|[^a-z])', 'i');
+        if (re.test(lo)) foundInformal.push(inf);
+      }
+    });
+
+    // Word frequency (non-stop words, len >= 4)
+    const freq = {};
+    words.forEach(function (w) {
+      const c = w.toLowerCase().replace(/[^a-z]/g, '');
+      if (c.length >= 4 && !STOP_WORDS.has(c)) freq[c] = (freq[c] || 0) + 1;
+    });
+    const repeated = Object.keys(freq)
+      .filter(function (w) { return freq[w] >= 4; })
+      .sort(function (a, b) { return freq[b] - freq[a]; })
+      .slice(0, 8)
+      .map(function (w) { return { word: w, count: freq[w] }; });
+
+    const uniqueRatio = wc ? Math.round((Object.keys(freq).length / Math.max(1, wc)) * 100) : 0;
+    const hasOverview = taskType === 'task1' ? /\b(overall|in general|generally|to summarize|broadly speaking)\b/i.test(lo) : null;
+    const hasConclusion = taskType === 'task2' ? /\b(in conclusion|to conclude|to sum up|overall)\b/i.test(lo) : null;
+
+    const strengths = [];
+    const improvements = [];
+    if (wc >= minWords) strengths.push('Đạt số từ tối thiểu (' + wc + ' / ' + minWords + ' từ).');
+    else improvements.push('Thiếu số từ tối thiểu: mới đạt ' + wc + ' / ' + minWords + ' từ (cần thêm ' + (minWords - wc) + ' từ).');
+
+    if (paras.length >= 4) strengths.push('Bố cục rõ ràng với ' + paras.length + ' đoạn văn.');
+    else improvements.push('Nên chia thành ít nhất 4 đoạn văn rõ ràng (hiện có ' + paras.length + ' đoạn).');
+
+    if (foundLinkers.length >= 4) strengths.push('Sử dụng đa dạng từ nối (' + foundLinkers.length + ' cụm: ' + foundLinkers.slice(0, 5).join(', ') + ').');
+    else improvements.push('Nên bổ sung thêm từ nối logic (mới phát hiện ' + foundLinkers.length + ' cụm).');
+
+    if (foundInformal.length === 0 && wc > 20) strengths.push('Không phát hiện từ viết tắt hoặc từ ngữ thân mật không phù hợp văn phong học thuật.');
+    else if (foundInformal.length > 0) improvements.push('Phát hiện cách dùng thân mật / viết tắt: ' + foundInformal.join(', ') + '. Nên đổi sang dạng đầy đủ/học thuật.');
+
+    if (taskType === 'task1') {
+      if (hasOverview) strengths.push('Có dấu hiệu đoạn/câu Overview (overall / in general).');
+      else improvements.push('Chưa thấy câu Overview rõ ràng (bắt buộc trong Task 1 để không bị kẹt Band 5 TA).');
+    } else {
+      if (hasConclusion) strengths.push('Có câu kết luận rõ ràng.');
+      else improvements.push('Chưa thấy từ hiệu kết luận (In conclusion / To conclude).');
+    }
+
+    if (repeated.length > 0) {
+      improvements.push('Lặp từ cần paraphrase: ' + repeated.slice(0, 5).map(function (r) { return r.word + ' (' + r.count + '×)'; }).join(', ') + '.');
+    }
+    if (avgSentLen > 28) improvements.push('Độ dài câu trung bình khá dài (' + avgSentLen + ' từ/câu) — cân nhắc tách bớt câu quá dài cho dễ đọc.');
+    else if (avgSentLen > 0 && avgSentLen < 12 && wc > 60) improvements.push('Độ dài câu trung bình khá ngắn (' + avgSentLen + ' từ/câu) — thử kết hợp thêm câu phức.');
+
+    return {
+      wc: wc, minWords: minWords, paraCount: paras.length, sentCount: sentences.length,
+      avgSentLen: avgSentLen, uniqueRatio: uniqueRatio, linkers: foundLinkers,
+      informal: foundInformal, repeated: repeated,
+      hasOverview: hasOverview, hasConclusion: hasConclusion,
+      strengths: strengths, improvements: improvements,
+      aiNotice: 'Phân tích kỹ thuật dựa trên quy tắc thực tế (chưa cấu hình backend AI API). Không tự động chấm điểm Band ngẫu nhiên.'
+    };
+  }
+
+  // ---- Home Study Hub Card (100% real data from localStorage) ----
+  function renderHomeStudyHub() {
+    const el = document.getElementById('fvHomeStudyHubCard');
+    if (!el) return;
+
+    const srs = safeJson('flashvn_ielts_srs_v1', {});
+    const events = safeJson('flashvn_review_events_v1', []);
+    const history = safeJson(kHistory(), []);
+    const lastSess = safeJson(kLastSession(), null);
+
+    let exposed = 0, mastered = 0, due = 0, wrongTotal = 0, rightTotal = 0;
+    const now = Date.now();
+    Object.keys(srs || {}).forEach(function (id) {
+      const r = srs[id];
+      if (!r || typeof r !== 'object') return;
+      const reps = Number(r.reps || r.repetitions || 0);
+      const ivl = Number(r.interval || r.intervalDays || 0);
+      const ok = Number(r.correct || r.right || 0);
+      const bad = Number(r.wrong || r.lapses || 0);
+      if (reps > 0 || ivl > 0 || ok > 0 || bad > 0) exposed++;
+      if (reps >= 3 || ivl >= 14) mastered++;
+      const nextAt = Number(r.due || r.nextReview || r.dueAt || 0);
+      if (nextAt && nextAt <= now) due++;
+      rightTotal += ok;
+      wrongTotal += bad;
+    });
+
+    // Compute streak from review events
+    const daysSet = {};
+    let totalStudyMins = 0;
+    if (Array.isArray(events)) {
+      events.forEach(function (ev) {
+        const ts = Number(ev && (ev.ts || ev.at || ev.time) || 0);
+        if (ts) {
+          const d = new Date(ts);
+          const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          daysSet[iso] = true;
+        }
+        if (ev && typeof ev.correct === 'boolean') {
+          if (ev.correct) rightTotal++; else wrongTotal++;
+        }
+      });
+    }
+    // Count writing sessions in streak & study time
+    history.forEach(function (h) {
+      if (h && h.date) daysSet[h.date.slice(0, 10)] = true;
+      totalStudyMins += Math.round((Number(h && h.durationSec) || 0) / 60);
+    });
+    totalStudyMins += Math.round((Array.isArray(events) ? events.length : 0) * 0.25);
+
+    let streak = 0;
+    const cur = new Date(); cur.setHours(0, 0, 0, 0);
+    for (let i = 0; i < 365; i++) {
+      const iso = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+      if (daysSet[iso]) { streak++; cur.setDate(cur.getDate() - 1); }
+      else if (i === 0) { cur.setDate(cur.getDate() - 1); }
+      else break;
+    }
+
+    const totalAns = rightTotal + wrongTotal;
+    const retention = totalAns > 0 ? Math.round((rightTotal / totalAns) * 100) : 0;
+
+    el.innerHTML =
+      '<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-3">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div>' +
+            '<div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Bảng điều khiển học tập thực tế</div>' +
+            '<div class="text-sm font-bold text-slate-900 dark:text-white">Chuỗi học: ' + streak + ' ngày · Bài Writing đã lưu: ' + history.length + '</div>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' +
+            '<button type="button" onclick="setView(\'writing\')" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">✍️ IELTS Writing Studio</button>' +
+            (lastSess && lastSess.view ? '<button type="button" onclick="setView(\'' + esc(lastSess.view) + '\')" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200">▶ Tiếp tục học</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-slate-900 dark:text-white">' + exposed + '</div><div class="text-[10px] font-semibold text-slate-500">Thẻ đã học</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">' + mastered + '</div><div class="text-[10px] font-semibold text-slate-500">Từ đã nhớ</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-amber-600 dark:text-amber-400">' + due + '</div><div class="text-[10px] font-semibold text-slate-500">Đến hạn ôn</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">' + (totalAns > 0 ? (retention + '%') : '—') + '</div><div class="text-[10px] font-semibold text-slate-500">Tỷ lệ nhớ (' + rightTotal + '/' + totalAns + ')</div></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // ---- Writing Studio State ----
+  const state = {
+    tab: 'library',
+    bankLoaded: false,
+    bankLoading: false,
+    bankError: '',
+    bankStats: null,
+    baseItems: [],
+    page: 1,
+    q: '',
+    fTask: 'all',
+    fType: 'all',
+    fTopic: 'all',
+    fYear: 'all',
+    fVer: 'all',
+    fStatus: 'all',
+    sortBy: 'examDate',
+    activeT1Id: '',
+    activeT2Id: '',
+    t1PartMode: false,
+    t1TimerSec: 20 * 60,
+    t1Running: false,
+    t1Handle: null,
+    t2TimerSec: 40 * 60,
+    t2Running: false,
+    t2Handle: null,
+    // Mock exam 60 mins
+    mockActive: false,
+    mockTaskTab: 'task1',
+    mockT1Id: '',
+    mockT2Id: '',
+    mockT1Text: '',
+    mockT2Text: '',
+    mockSecLeft: 60 * 60,
+    mockHandle: null,
+    viewHistId: '',
+    importPreview: null
+  };
+
+  function allMergedItems() {
+    const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+    const hidden = new Set(custom.hiddenIds || []);
+    const edits = custom.edits || {};
+    const out = [];
+    state.baseItems.forEach(function (item) {
+      if (hidden.has(item.id)) return;
+      out.push(edits[item.id] ? Object.assign({}, item, edits[item.id]) : item);
+    });
+    (custom.added || []).forEach(function (item) {
+      if (!hidden.has(item.id)) out.push(item);
+    });
+    return out;
+  }
+
+  function findItem(id) {
+    return allMergedItems().find(function (x) { return x.id === id; }) || null;
+  }
+
+  function getPrefs() {
+    return safeJson(kPrefs(), { favorites: {}, saved: {}, practiced: {} });
+  }
+  function togglePref(kind, id) {
+    const p = getPrefs();
+    p[kind] = p[kind] || {};
+    if (p[kind][id]) delete p[kind][id];
+    else p[kind][id] = Date.now();
+    saveJson(kPrefs(), p);
+    render();
+  }
+
+  function getDrafts() { return safeJson(kDrafts(), {}); }
+  function saveDraft(key, data) {
+    const d = getDrafts();
+    d[key] = Object.assign({}, d[key] || {}, data, { updatedAt: Date.now() });
+    saveJson(kDrafts(), d);
+  }
+
+  async function ensureBankLoaded() {
+    if (state.bankLoaded || state.bankLoading) return;
+    state.bankLoading = true;
+    state.bankError = '';
+    try {
+      const r = await fetch('./writing-bank.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      state.baseItems = Array.isArray(d.items) ? d.items : [];
+      state.bankStats = d.stats || null;
+      state.bankLoaded = true;
+    } catch (e) {
+      state.bankError = 'Không tải được writing-bank.json (' + (e && e.message ? e.message : 'offline') + '). Bạn vẫn có thể xem bản nháp, lịch sử và đề tự thêm.';
+      state.baseItems = [];
+      state.bankLoaded = true;
+    } finally {
+      state.bankLoading = false;
+      render();
+    }
+  }
+
+  function verBadge(status) {
+    if (status === 'Official') return '<span class="ws-badge ws-badge-official">★ Official</span>';
+    if (status === 'Reported actual test') return '<span class="ws-badge ws-badge-reported">✓ Reported actual test</span>';
+    if (status === 'Recalled question') return '<span class="ws-badge ws-badge-recalled">↺ Recalled question</span>';
+    return '<span class="ws-badge ws-badge-unverified">Unverified</span>';
+  }
+
+  function getFilteredItems() {
+    const prefs = getPrefs();
+    const q = state.q.trim().toLowerCase();
+    let list = allMergedItems().filter(function (it) {
+      if (state.fTask !== 'all' && it.taskType !== state.fTask) return false;
+      if (state.fType !== 'all' && it.questionType !== state.fType) return false;
+      if (state.fTopic !== 'all' && it.topic !== state.fTopic) return false;
+      if (state.fYear !== 'all') {
+        const y = (it.examDate || '').slice(0, 4);
+        if (y !== state.fYear) return false;
+      }
+      if (state.fVer !== 'all' && it.verificationStatus !== state.fVer) return false;
+      if (state.fStatus === 'fav' && !prefs.favorites[it.id]) return false;
+      if (state.fStatus === 'saved' && !prefs.saved[it.id]) return false;
+      if (state.fStatus === 'practiced' && !prefs.practiced[it.id]) return false;
+      if (state.fStatus === 'unpracticed' && prefs.practiced[it.id]) return false;
+      if (q) {
+        const hay = (it.questionText + ' ' + it.topic + ' ' + it.questionType + ' ' + (it.id || '') + ' ' + (it.sourceName || '') + ' ' + (it.reportedLocation || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if (state.sortBy === 'dateAdded') {
+      list.sort(function (a, b) { return String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')); });
+    } else {
+      list.sort(function (a, b) {
+        const ao = a.verificationStatus === 'Official' ? 0 : 1;
+        const bo = b.verificationStatus === 'Official' ? 0 : 1;
+        if (ao !== bo) return ao - bo;
+        return String(b.examDate || '').localeCompare(String(a.examDate || ''));
+      });
+    }
+    return list;
+  }
+
+  function uniqueVals(field) {
+    const s = new Set();
+    allMergedItems().forEach(function (it) { if (it[field]) s.add(it[field]); });
+    return Array.from(s).sort();
+  }
+
+  function openPromptInEditor(id) {
+    const it = findItem(id);
+    if (!it) return;
+    if (it.taskType === 'task1') {
+      state.activeT1Id = id;
+      state.tab = 'task1';
+    } else {
+      state.activeT2Id = id;
+      state.tab = 'task2';
+    }
+    render();
+  }
+
+  function addPhraseToFlashcard(front, back, hint) {
+    let decks = safeJson('flashvn_decks_v6', []);
+    if (!Array.isArray(decks)) decks = [];
+    const targetName = prompt('Nhập tên bộ thẻ đích (để trống để dùng "IELTS Writing Phrases"):', 'IELTS Writing Phrases');
+    if (targetName === null) return;
+    const name = targetName.trim() || 'IELTS Writing Phrases';
+    let deck = decks.find(function (d) { return (d.name || d.title || '').toLowerCase() === name.toLowerCase(); });
+    if (!deck) {
+      deck = {
+        id: 'ws_deck_' + Date.now(),
+        name: name,
+        title: name,
+        category: 'IELTS Writing',
+        cards: []
+      };
+      decks.push(deck);
+    }
+    deck.cards = Array.isArray(deck.cards) ? deck.cards : [];
+    const dup = deck.cards.find(function (c) { return String(c.front || c.q || '').toLowerCase() === front.toLowerCase(); });
+    if (dup) { alert('Thẻ này đã có trong bộ "' + name + '".'); return; }
+    deck.cards.push({
+      id: 'ws_card_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      front: front,
+      back: back + (hint ? ('\nVD: ' + hint) : ''),
+      q: front,
+      a: back + (hint ? ('\nVD: ' + hint) : ''),
+      createdAt: Date.now()
+    });
+    saveJson('flashvn_decks_v6', decks);
+    alert('✓ Đã thêm thẻ "' + front + '" vào bộ "' + name + '" (dùng chung hệ thống SRS của FlashVN).');
+  }
+
+  function renderTabs() {
+    const defs = [
+      ['library', '📚 Thư viện'],
+      ['task1', '📊 Task 1'],
+      ['task2', '📝 Task 2'],
+      ['mock', '⏱ Thi thử 60\''],
+      ['history', '📈 Lịch sử & Phân tích'],
+      ['vocab', '🧠 Từ vựng & Cấu trúc'],
+      ['admin', '🛠 Quản trị đề']
+    ];
+    return '<div class="ws-tabs">' + defs.map(function (d) {
+      return '<button type="button" class="ws-tab ' + (state.tab === d[0] ? 'active' : '') + '" data-ws-tab="' + d[0] + '">' + d[1] + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderLibrary() {
+    const items = allMergedItems();
+    const filtered = getFilteredItems();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    const start = (state.page - 1) * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+    const prefs = getPrefs();
+
+    const t1Count = items.filter(function (x) { return x.taskType === 'task1'; }).length;
+    const t2Count = items.filter(function (x) { return x.taskType === 'task2'; }).length;
+    const offCount = items.filter(function (x) { return x.verificationStatus === 'Official'; }).length;
+    const repCount = items.filter(function (x) { return x.verificationStatus === 'Reported actual test'; }).length;
+
+    const types = uniqueVals('questionType');
+    const topics = uniqueVals('topic');
+    const years = Array.from(new Set(items.map(function (x) { return (x.examDate || '').slice(0, 4); }).filter(Boolean))).sort().reverse();
+
+    return (
+      '<div class="space-y-3">' +
+        (state.bankError ? '<div class="ws-card border-amber-300 bg-amber-50 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">' + esc(state.bankError) + '</div>' : '') +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold">' + items.length + '</div><div class="text-[10px] text-slate-500">Tổng đề thực có</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">' + t1Count + ' / ' + t2Count + '</div><div class="text-[10px] text-slate-500">Task 1 / Task 2</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-amber-600 dark:text-amber-400">' + offCount + '</div><div class="text-[10px] text-slate-500">Official (IELTS.org)</div></div>' +
+          '<div class="ws-kpi"><div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">' + repCount + '</div><div class="text-[10px] text-slate-500">Reported BC/IDP</div></div>' +
+        '</div>' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<input id="wsSearchInp" class="ws-input flex-1 min-w-[160px]" placeholder="Tìm theo từ khóa, mã đề, địa điểm..." value="' + esc(state.q) + '" />' +
+            '<button type="button" id="wsRandomBtn" class="ws-btn ws-btn-primary">🎲 Chọn ngẫu nhiên</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">' +
+            '<select id="wsFTask" class="ws-select"><option value="all">Mọi Task</option><option value="task1" ' + (state.fTask==='task1'?'selected':'') + '>Task 1</option><option value="task2" ' + (state.fTask==='task2'?'selected':'') + '>Task 2</option></select>' +
+            '<select id="wsFType" class="ws-select"><option value="all">Mọi dạng bài</option>' + types.map(function (t) { return '<option value="' + esc(t) + '" ' + (state.fType===t?'selected':'') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
+            '<select id="wsFTopic" class="ws-select"><option value="all">Mọi chủ đề</option>' + topics.map(function (t) { return '<option value="' + esc(t) + '" ' + (state.fTopic===t?'selected':'') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
+            '<select id="wsFYear" class="ws-select"><option value="all">Mọi năm</option>' + years.map(function (y) { return '<option value="' + esc(y) + '" ' + (state.fYear===y?'selected':'') + '>' + esc(y) + '</option>'; }).join('') + '</select>' +
+            '<select id="wsFVer" class="ws-select"><option value="all">Mọi mức xác minh</option><option value="Official" ' + (state.fVer==='Official'?'selected':'') + '>Official</option><option value="Reported actual test" ' + (state.fVer==='Reported actual test'?'selected':'') + '>Reported actual test</option><option value="Recalled question" ' + (state.fVer==='Recalled question'?'selected':'') + '>Recalled question</option><option value="Unverified" ' + (state.fVer==='Unverified'?'selected':'') + '>Unverified</option></select>' +
+            '<select id="wsFStatus" class="ws-select"><option value="all">Mọi trạng thái</option><option value="fav" ' + (state.fStatus==='fav'?'selected':'') + '>★ Yêu thích</option><option value="saved" ' + (state.fStatus==='saved'?'selected':'') + '>🔖 Luyện sau</option><option value="practiced" ' + (state.fStatus==='practiced'?'selected':'') + '>✓ Đã luyện</option><option value="unpracticed" ' + (state.fStatus==='unpracticed'?'selected':'') + '>○ Chưa luyện</option></select>' +
+          '</div>' +
+          '<div class="text-[11px] text-slate-500">Đang hiển thị <b>' + filtered.length + '</b> đề (trang ' + state.page + '/' + totalPages + '). ' + (state.bankStats && state.bankStats.duplicatesRemoved ? ('Đã tự động loại ' + state.bankStats.duplicatesRemoved + ' đề trùng lặp.') : '') + '</div>' +
+        '</div>' +
+        (state.bankLoading ? '<div class="ws-card text-center text-xs py-6">⏳ Đang tải kho đề...</div>' : '') +
+        (!state.bankLoading && !slice.length ? '<div class="ws-card text-center text-xs text-slate-500 py-6">Không tìm thấy đề phù hợp bộ lọc.</div>' : '') +
+        '<div class="space-y-2">' + slice.map(function (it) {
+          const isFav = !!(prefs.favorites && prefs.favorites[it.id]);
+          const isSaved = !!(prefs.saved && prefs.saved[it.id]);
+          const isPrac = !!(prefs.practiced && prefs.practiced[it.id]);
+          return (
+            '<div class="ws-card space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="ws-badge ' + (it.taskType==='task1' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' : 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200') + '">' + (it.taskType==='task1'?'Task 1':'Task 2') + '</span>' +
+                  '<span class="ws-badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">' + esc(it.questionType) + '</span>' +
+                  '<span class="ws-badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">' + esc(it.topic) + '</span>' +
+                  verBadge(it.verificationStatus) +
+                  (isPrac ? '<span class="ws-badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">✓ Đã luyện</span>' : '') +
+                '</div>' +
+                '<span class="text-[10px] font-mono text-slate-400">' + esc(it.id) + (it.examDate ? (' · ' + esc(it.examDate)) : '') + '</span>' +
+              '</div>' +
+              '<p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">' + esc(it.questionText) + '</p>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">' +
+                '<div>Nguồn: ' + (it.sourceUrl ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName) + '</a>' : esc(it.sourceName || 'Tự nhập')) + (it.reportedLocation ? (' · ' + esc(it.reportedLocation)) : '') + '</div>' +
+                '<div class="flex flex-wrap gap-1.5">' +
+                  '<button type="button" class="ws-btn" data-ws-fav="' + esc(it.id) + '">' + (isFav ? '★' : '☆') + '</button>' +
+                  '<button type="button" class="ws-btn" data-ws-save="' + esc(it.id) + '">' + (isSaved ? '🔖 Đã lưu' : '🔖 Lưu') + '</button>' +
+                  '<button type="button" class="ws-btn ws-btn-primary" data-ws-open="' + esc(it.id) + '">Luyện viết →</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') + '</div>' +
+        (totalPages > 1 ? (
+          '<div class="flex items-center justify-between pt-1">' +
+            '<button type="button" class="ws-btn" id="wsPrevPage" ' + (state.page <= 1 ? 'disabled' : '') + '>← Trang trước</button>' +
+            '<span class="text-xs text-slate-500">Trang ' + state.page + ' / ' + totalPages + '</span>' +
+            '<button type="button" class="ws-btn" id="wsNextPage" ' + (state.page >= totalPages ? 'disabled' : '') + '>Trang sau →</button>' +
+          '</div>'
+        ) : '') +
+      '</div>'
+    );
+  }
+
+  function renderTask1() {
+    let it = state.activeT1Id ? findItem(state.activeT1Id) : allMergedItems().find(function (x) { return x.taskType === 'task1'; });
+    if (it && !state.activeT1Id) state.activeT1Id = it.id;
+    const dKey = it ? ('t1_' + it.id) : 't1_custom';
+    const d = getDrafts()[dKey] || {};
+    const combined = state.t1PartMode
+      ? [d.intro || '', d.overview || '', d.body1 || '', d.body2 || ''].filter(Boolean).join('\n\n')
+      : (d.full || '');
+    const wc = wordCount(combined);
+
+    return (
+      '<div class="space-y-3">' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex flex-wrap gap-1.5 items-center">' +
+              '<span class="ws-badge bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200">Task 1 · 20 phút · ≥150 từ</span>' +
+              (it ? verBadge(it.verificationStatus) : '') +
+              (it ? '<span class="ws-badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">' + esc(it.questionType) + '</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span id="wsT1Clock" class="font-mono text-sm font-extrabold ' + (state.t1TimerSec < 180 ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400') + '">' + fmtTimer(state.t1TimerSec) + '</span>' +
+              '<button type="button" id="wsT1TimerBtn" class="ws-btn">' + (state.t1Running ? '⏸ Tạm dừng' : '▶ Bắt đầu') + '</button>' +
+              '<button type="button" id="wsT1ResetBtn" class="ws-btn">↺</button>' +
+            '</div>' +
+          '</div>' +
+          (it
+            ? '<p class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed">' + esc(it.questionText) + '</p>' +
+              '<div class="text-[11px] text-slate-500">Lưu ý bản quyền: Để tôn trọng bản quyền biểu đồ gốc, vui lòng bấm xem hình/biểu đồ tại nguồn: ' + (it.sourceUrl ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName) + ' ↗</a>' : esc(it.sourceName)) + '</div>'
+            : '<p class="text-xs text-slate-500">Chưa có đề Task 1. Hãy chọn từ Thư viện.</p>') +
+          '<div class="flex flex-wrap gap-2 pt-1">' +
+            '<button type="button" class="ws-btn ' + (!state.t1PartMode ? 'ws-btn-primary' : '') + '" id="wsT1ModeFull">Viết bài hoàn chỉnh</button>' +
+            '<button type="button" class="ws-btn ' + (state.t1PartMode ? 'ws-btn-primary' : '') + '" id="wsT1ModePart">Luyện từng phần (4 đoạn)</button>' +
+            '<button type="button" class="ws-btn" data-ws-tab="library">Đổi đề khác</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ws-card space-y-3">' +
+          '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-bold">Số từ: <span id="wsT1WC" class="' + (wc >= 150 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400') + '">' + wc + '</span> / 150 từ</span>' +
+            '<span id="wsT1Saved" class="text-[10px] text-slate-400">Tự động lưu bản nháp</span>' +
+          '</div>' +
+          (state.t1PartMode
+            ? '<div class="space-y-2">' +
+                '<div><label class="text-[11px] font-bold text-slate-500">1. Introduction (paraphrase đề bài)</label><textarea id="wsT1Intro" rows="2" class="ws-textarea mt-1" placeholder="The chart illustrates...">' + esc(d.intro || '') + '</textarea></div>' +
+                '<div><label class="text-[11px] font-bold text-slate-500">2. Overview (xu hướng chính, KHÔNG đưa số liệu nhỏ)</label><textarea id="wsT1Overview" rows="3" class="ws-textarea mt-1" placeholder="Overall, it is clear that...">' + esc(d.overview || '') + '</textarea></div>' +
+                '<div><label class="text-[11px] font-bold text-slate-500">3. Body Paragraph 1</label><textarea id="wsT1Body1" rows="4" class="ws-textarea mt-1" placeholder="In detail, ...">' + esc(d.body1 || '') + '</textarea></div>' +
+                '<div><label class="text-[11px] font-bold text-slate-500">4. Body Paragraph 2</label><textarea id="wsT1Body2" rows="4" class="ws-textarea mt-1" placeholder="In contrast, ...">' + esc(d.body2 || '') + '</textarea></div>' +
+              '</div>'
+            : '<textarea id="wsT1Full" rows="11" class="ws-textarea" placeholder="Nhập bài viết IELTS Writing Task 1 của bạn tại đây...">' + esc(d.full || '') + '</textarea>') +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" id="wsT1SubmitBtn" class="ws-btn ws-btn-primary">💾 Lưu vào Lịch sử & Phân tích</button>' +
+            '<button type="button" id="wsT1ClearBtn" class="ws-btn ws-btn-danger">Xóa nháp</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderTask2() {
+    let it = state.activeT2Id ? findItem(state.activeT2Id) : allMergedItems().find(function (x) { return x.taskType === 'task2'; });
+    if (it && !state.activeT2Id) state.activeT2Id = it.id;
+    const dKey = it ? ('t2_' + it.id) : 't2_custom';
+    const d = getDrafts()[dKey] || {};
+    const wc = wordCount(d.full || '');
+
+    return (
+      '<div class="space-y-3">' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex flex-wrap gap-1.5 items-center">' +
+              '<span class="ws-badge bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200">Task 2 · 40 phút · ≥250 từ</span>' +
+              (it ? verBadge(it.verificationStatus) : '') +
+              (it ? '<span class="ws-badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">' + esc(it.questionType) + '</span>' : '') +
+              (it ? '<span class="ws-badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">' + esc(it.topic) + '</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span id="wsT2Clock" class="font-mono text-sm font-extrabold ' + (state.t2TimerSec < 300 ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400') + '">' + fmtTimer(state.t2TimerSec) + '</span>' +
+              '<button type="button" id="wsT2TimerBtn" class="ws-btn">' + (state.t2Running ? '⏸ Tạm dừng' : '▶ Bắt đầu') + '</button>' +
+              '<button type="button" id="wsT2ResetBtn" class="ws-btn">↺</button>' +
+            '</div>' +
+          '</div>' +
+          (it
+            ? '<p class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed">' + esc(it.questionText) + '</p>' +
+              '<div class="text-[11px] text-slate-500">Nguồn: ' + (it.sourceUrl ? '<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700 dark:text-emerald-400">' + esc(it.sourceName) + '</a>' : esc(it.sourceName)) + ' · <button type="button" class="underline" data-ws-tab="library">Đổi đề khác</button></div>'
+            : '<p class="text-xs text-slate-500">Chưa có đề Task 2. Hãy chọn từ Thư viện.</p>') +
+        '</div>' +
+        '<details class="ws-card">' +
+          '<summary class="cursor-pointer text-xs font-extrabold text-emerald-800 dark:text-emerald-300">🧭 Lập dàn ý & Thesis Statement (không tự điền bài mẫu)</summary>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3">' +
+            '<div class="sm:col-span-2"><label class="text-[11px] font-bold text-slate-500">Thesis statement (quan điểm chính)</label><input id="wsT2Thesis" class="ws-input w-full mt-1" value="' + esc(d.thesis || '') + '" placeholder="Ghi câu luận điểm chính của bạn..." /></div>' +
+            '<div><label class="text-[11px] font-bold text-slate-500">Luận điểm 1 + Ví dụ</label><textarea id="wsT2Point1" rows="3" class="ws-textarea mt-1 text-xs" placeholder="Ý chính 1 + giải thích + ví dụ thực tế...">' + esc(d.point1 || '') + '</textarea></div>' +
+            '<div><label class="text-[11px] font-bold text-slate-500">Luận điểm 2 + Ví dụ</label><textarea id="wsT2Point2" rows="3" class="ws-textarea mt-1 text-xs" placeholder="Ý chính 2 + giải thích + ví dụ thực tế...">' + esc(d.point2 || '') + '</textarea></div>' +
+          '</div>' +
+        '</details>' +
+        '<div class="ws-card space-y-3">' +
+          '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-bold">Số từ: <span id="wsT2WC" class="' + (wc >= 250 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400') + '">' + wc + '</span> / 250 từ</span>' +
+            '<span id="wsT2Saved" class="text-[10px] text-slate-400">Tự động lưu bản nháp</span>' +
+          '</div>' +
+          '<textarea id="wsT2Full" rows="13" class="ws-textarea" placeholder="Nhập bài luận IELTS Writing Task 2 của bạn tại đây...">' + esc(d.full || '') + '</textarea>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" id="wsT2SubmitBtn" class="ws-btn ws-btn-primary">💾 Lưu vào Lịch sử & Phân tích</button>' +
+            '<button type="button" id="wsT2ClearBtn" class="ws-btn ws-btn-danger">Xóa nháp</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderMock() {
+    if (!state.mockActive) {
+      return (
+        '<div class="ws-card space-y-3">' +
+          '<h3 class="text-base font-extrabold">⏱ Chế độ thi thử IELTS Writing Academic (60 phút)</h3>' +
+          '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Mô phỏng đúng áp lực phòng thi: làm cả <b>Task 1</b> (khuyến nghị 20\', ≥150 từ) và <b>Task 2</b> (khuyến nghị 40\', ≥250 từ) trong tổng <b>60 phút</b>. Trong lúc thi sẽ <b>không hiển thị gợi ý, dàn ý hay bài mẫu</b>. Hết giờ hệ thống tự lưu cả 2 bài vào Lịch sử.</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" id="wsMockStartRandBtn" class="ws-btn ws-btn-primary">🚀 Bắt đầu đề ngẫu nhiên (60:00)</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+    const it1 = findItem(state.mockT1Id);
+    const it2 = findItem(state.mockT2Id);
+    const curItem = state.mockTaskTab === 'task1' ? it1 : it2;
+    const curText = state.mockTaskTab === 'task1' ? state.mockT1Text : state.mockT2Text;
+    const wc1 = wordCount(state.mockT1Text);
+    const wc2 = wordCount(state.mockT2Text);
+
+    return (
+      '<div class="space-y-3">' +
+        '<div class="ws-card flex flex-wrap items-center justify-between gap-2 border-rose-300 dark:border-rose-800">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="ws-badge bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200">ĐANG THI THỬ</span>' +
+            '<span id="wsMockClock" class="font-mono text-base font-extrabold ' + (state.mockSecLeft < 300 ? 'text-rose-600' : 'text-slate-900 dark:text-white') + '">' + fmtTimer(state.mockSecLeft) + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' +
+            '<button type="button" id="wsMockTab1" class="ws-btn ' + (state.mockTaskTab==='task1'?'ws-btn-primary':'') + '">Task 1 (' + wc1 + ' từ)</button>' +
+            '<button type="button" id="wsMockTab2" class="ws-btn ' + (state.mockTaskTab==='task2'?'ws-btn-primary':'') + '">Task 2 (' + wc2 + ' từ)</button>' +
+            '<button type="button" id="wsMockFinishBtn" class="ws-btn ws-btn-danger">Nộp bài</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="text-[11px] font-bold text-slate-500">' + (state.mockTaskTab === 'task1' ? 'WRITING TASK 1 (≥150 từ)' : 'WRITING TASK 2 (≥250 từ)') + '</div>' +
+          '<p class="text-sm font-medium leading-relaxed">' + esc(curItem ? curItem.questionText : 'Không tìm thấy đề.') + '</p>' +
+          (curItem && curItem.sourceUrl && state.mockTaskTab === 'task1' ? '<a href="' + esc(curItem.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] underline text-emerald-700 dark:text-emerald-400">Mở nguồn để xem biểu đồ gốc ↗</a>' : '') +
+        '</div>' +
+        '<textarea id="wsMockEditor" rows="13" class="ws-textarea" placeholder="Nhập bài làm của bạn (không có gợi ý trong chế độ thi thử)...">' + esc(curText) + '</textarea>' +
+      '</div>'
+    );
+  }
+
+  function renderProgressChart(history) {
+    const pts = history.slice(0, 12).reverse();
+    if (pts.length < 2) return '';
+    const W = 320, H = 90, pad = 18;
+    const maxW = Math.max(300, Math.max.apply(null, pts.map(function (p) { return p.wordCount || 0; })));
+    const coords = pts.map(function (p, i) {
+      const x = pad + (i * (W - pad * 2) / Math.max(1, pts.length - 1));
+      const y = H - pad - ((p.wordCount || 0) / maxW) * (H - pad * 2);
+      return [Math.round(x), Math.round(y), p.wordCount || 0];
+    });
+    const pathD = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c[0] + ',' + c[1]; }).join(' ');
+    return (
+      '<div class="ws-card space-y-1">' +
+        '<div class="text-xs font-bold">Biểu đồ số từ các bài gần nhất</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-24">' +
+          '<path d="' + pathD + '" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+          coords.map(function (c) {
+            return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3.5" fill="#174c3c"/><text x="' + c[0] + '" y="' + (c[1] - 6) + '" font-size="8" text-anchor="middle" fill="currentColor">' + c[2] + '</text>';
+          }).join('') +
+        '</svg>' +
+      '</div>'
+    );
+  }
+
+  function renderHistory() {
+    const history = safeJson(kHistory(), []);
+    const selected = state.viewHistId ? history.find(function (h) { return h.id === state.viewHistId; }) : null;
+    if (selected) {
+      const a = analyzeEssay(selected.text, selected.taskType === 'task1' ? 'task1' : 'task2');
+      return (
+        '<div class="space-y-3">' +
+          '<button type="button" class="ws-btn" id="wsHistBackBtn">← Quay lại Lịch sử</button>' +
+          '<div class="ws-card space-y-2">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="ws-badge bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">' + esc(selected.taskType.toUpperCase()) + ' · ' + esc(selected.date) + ' · ' + selected.wordCount + ' từ · ' + fmtTimer(selected.durationSec || 0) + '</span>' +
+              '<button type="button" class="ws-btn ws-btn-danger" data-ws-del-hist="' + esc(selected.id) + '">Xóa bài</button>' +
+            '</div>' +
+            '<p class="text-xs text-slate-500 italic">' + esc(selected.promptText || '') + '</p>' +
+            '<div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm whitespace-pre-wrap leading-relaxed">' + esc(selected.text) + '</div>' +
+          '</div>' +
+          '<div class="ws-card space-y-2 border-indigo-200 dark:border-indigo-900">' +
+            '<div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">🔍 Phân tích kỹ thuật bài viết (quy tắc thực tế)</div>' +
+            '<div class="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg p-2">' + esc(a.aiNotice) + '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">' +
+              '<div class="ws-kpi"><div class="text-base font-extrabold">' + a.wc + '/' + a.minWords + '</div><div class="text-[10px] text-slate-500">Số từ</div></div>' +
+              '<div class="ws-kpi"><div class="text-base font-extrabold">' + a.paraCount + '</div><div class="text-[10px] text-slate-500">Đoạn văn</div></div>' +
+              '<div class="ws-kpi"><div class="text-base font-extrabold">' + a.avgSentLen + '</div><div class="text-[10px] text-slate-500">Từ / câu TB</div></div>' +
+              '<div class="ws-kpi"><div class="text-base font-extrabold">' + a.linkers.length + '</div><div class="text-[10px] text-slate-500">Từ nối</div></div>' +
+            '</div>' +
+            (a.strengths.length ? '<div class="space-y-1"><div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Điểm tốt</div><ul class="list-disc pl-5 text-xs space-y-0.5">' + a.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+            (a.improvements.length ? '<div class="space-y-1"><div class="text-xs font-bold text-amber-700 dark:text-amber-400">Cần cải thiện</div><ul class="list-disc pl-5 text-xs space-y-0.5">' + a.improvements.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    return (
+      '<div class="space-y-3">' +
+        renderProgressChart(history) +
+        '<div class="ws-card text-[11px] text-slate-500">Chưa cấu hình backend AI API — phân tích bài viết sử dụng bộ kiểm tra kỹ thuật thực tế (số từ, bố cục đoạn, từ nối, từ lặp, văn phong thân mật, câu Overview/Kết luận) và không gửi bài ra dịch vụ ngoài.</div>' +
+        (!history.length
+          ? '<div class="ws-card text-center text-xs text-slate-500 py-8">Chưa có bài viết nào được lưu. Hãy luyện Task 1, Task 2 hoặc Thi thử 60\'!</div>'
+          : '<div class="space-y-2">' + history.map(function (h) {
+              return (
+                '<div class="ws-card flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="space-y-0.5 min-w-0 flex-1">' +
+                    '<div class="text-xs font-extrabold">' + esc(h.taskType.toUpperCase()) + ' · ' + h.wordCount + ' từ · ' + fmtTimer(h.durationSec || 0) + ' <span class="font-normal text-slate-400">(' + esc(h.date) + ')</span></div>' +
+                    '<div class="text-xs text-slate-500 truncate">' + esc(h.promptText || '(Đề tự do)') + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="ws-btn ws-btn-primary" data-ws-view-hist="' + esc(h.id) + '">Xem & Phân tích</button>' +
+                '</div>'
+              );
+            }).join('') + '</div>') +
+      '</div>'
+    );
+  }
+
+  function renderVocab() {
+    return (
+      '<div class="space-y-3">' +
+        '<div class="ws-card text-xs text-slate-600 dark:text-slate-300">Bấm <b>➕ Tạo flashcard</b> để lưu bất kỳ cấu trúc/cụm từ nào vào bộ thẻ FlashVN (dùng chung hệ thống SRS hiện có, luôn hỏi xác nhận trước khi thêm).</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">' +
+          WRITING_PHRASES.map(function (p, i) {
+            return (
+              '<div class="ws-card space-y-1.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="ws-badge bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">' + esc(p.group) + '</span>' +
+                  '<button type="button" class="ws-btn text-[11px] py-1 px-2" data-ws-addcard="' + i + '">➕ Tạo flashcard</button>' +
+                '</div>' +
+                '<div class="text-sm font-bold text-slate-900 dark:text-white">' + esc(p.phrase) + '</div>' +
+                '<div class="text-xs text-slate-600 dark:text-slate-300">' + esc(p.vi) + '</div>' +
+                '<div class="text-[11px] italic text-slate-500">"' + esc(p.example) + '"</div>' +
+              '</div>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderAdmin() {
+    const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+    const stats = state.bankStats || { totalUnique: state.baseItems.length, duplicatesRemoved: 0 };
+    return (
+      '<div class="space-y-3">' +
+        '<div class="ws-card space-y-1.5">' +
+          '<h3 class="text-sm font-extrabold">🛠 Quản trị kho đề IELTS Writing (lưu cục bộ trên máy này)</h3>' +
+          '<p class="text-[11px] text-slate-500">Kho nền <code>writing-bank.json</code>: <b>' + (stats.totalUnique || state.baseItems.length) + '</b> đề (đã loại ' + (stats.duplicatesRemoved || 0) + ' trùng lặp). Đề tự thêm: <b>' + (custom.added || []).length + '</b>. GitHub Pages là máy chủ tĩnh nên không tự crawl Internet định kỳ; bạn dùng form thêm nhanh hoặc nhập JSON/CSV bên dưới có bước kiểm duyệt trùng lặp trước khi lưu.</p>' +
+        '</div>' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="text-xs font-extrabold">➕ Thêm đề mới</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+            '<select id="wsAdmTask" class="ws-select"><option value="task1">Task 1</option><option value="task2" selected>Task 2</option></select>' +
+            '<input id="wsAdmType" class="ws-input" placeholder="Dạng bài (vd: Agree or Disagree)" />' +
+            '<input id="wsAdmTopic" class="ws-input" placeholder="Chủ đề (vd: Education)" />' +
+            '<select id="wsAdmVer" class="ws-select"><option value="Reported actual test">Reported actual test</option><option value="Official">Official</option><option value="Recalled question">Recalled question</option><option value="Unverified">Unverified</option></select>' +
+          '</div>' +
+          '<textarea id="wsAdmText" rows="3" class="ws-textarea text-xs" placeholder="Nhập nội dung đề bài..."></textarea>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+            '<input id="wsAdmSrcName" class="ws-input" placeholder="Tên nguồn" />' +
+            '<input id="wsAdmSrcUrl" class="ws-input" placeholder="https://... (nguồn xác minh)" />' +
+            '<input id="wsAdmDate" class="ws-input" type="date" />' +
+          '</div>' +
+          '<button type="button" id="wsAdmAddBtn" class="ws-btn ws-btn-primary">Kiểm tra trùng & Thêm đề</button>' +
+        '</div>' +
+        '<div class="ws-card space-y-2">' +
+          '<div class="text-xs font-extrabold">📥 Nhập hàng loạt từ JSON (hoặc xuất kho đề hiện tại)</div>' +
+          '<textarea id="wsAdmBulk" rows="4" class="ws-textarea text-xs font-mono" placeholder=\'[{"taskType":"task2","questionText":"...","sourceName":"...","sourceUrl":"https://...","verificationStatus":"Reported actual test"}]\'></textarea>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" id="wsAdmPreviewBtn" class="ws-btn">🔍 Kiểm tra trước khi nhập</button>' +
+            '<button type="button" id="wsAdmExportBtn" class="ws-btn">⬇ Xuất JSON toàn bộ kho đề</button>' +
+          '</div>' +
+          (state.importPreview ? '<div class="rounded-lg bg-slate-50 dark:bg-slate-900 p-2 text-xs space-y-1"><div>Hợp lệ mới: <b>' + state.importPreview.valid.length + '</b> · Trùng lặp bỏ qua: <b>' + state.importPreview.dups + '</b> · Lỗi định dạng: <b>' + state.importPreview.bad + '</b></div>' + (state.importPreview.valid.length ? '<button type="button" id="wsAdmCommitBtn" class="ws-btn ws-btn-primary">✓ Xác nhận nhập ' + state.importPreview.valid.length + ' đề</button>' : '') + '</div>' : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    const root = document.getElementById('fvWritingStudioRoot');
+    if (!root) return;
+    let body = '';
+    if (state.tab === 'library') body = renderLibrary();
+    else if (state.tab === 'task1') body = renderTask1();
+    else if (state.tab === 'task2') body = renderTask2();
+    else if (state.tab === 'mock') body = renderMock();
+    else if (state.tab === 'history') body = renderHistory();
+    else if (state.tab === 'vocab') body = renderVocab();
+    else if (state.tab === 'admin') body = renderAdmin();
+    root.innerHTML = renderTabs() + body;
+  }
+
+  function saveEssayToHistory(taskType, item, text, durationSec) {
+    const clean = String(text || '').trim();
+    if (!clean) { alert('Bài viết đang trống!'); return; }
+    const history = safeJson(kHistory(), []);
+    const now = new Date();
+    const rec = {
+      id: 'ws_h_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      taskType: taskType,
+      promptId: item ? item.id : null,
+      promptText: item ? item.questionText : '',
+      date: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'),
+      wordCount: wordCount(clean),
+      durationSec: Math.max(0, Math.round(durationSec || 0)),
+      text: clean
+    };
+    history.unshift(rec);
+    saveJson(kHistory(), history);
+    if (item && item.id) {
+      const p = getPrefs();
+      p.practiced = p.practiced || {};
+      p.practiced[item.id] = Date.now();
+      saveJson(kPrefs(), p);
+    }
+    state.viewHistId = rec.id;
+    state.tab = 'history';
+    renderHomeStudyHub();
+    render();
+  }
+
+  function finishMock() {
+    if (state.mockHandle) { clearInterval(state.mockHandle); state.mockHandle = null; }
+    const spent = 60 * 60 - state.mockSecLeft;
+    const it1 = findItem(state.mockT1Id);
+    const it2 = findItem(state.mockT2Id);
+    const history = safeJson(kHistory(), []);
+    const now = new Date();
+    const dStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    if (state.mockT1Text.trim()) {
+      history.unshift({ id: 'ws_m1_' + Date.now(), taskType: 'task1 (mock)', promptId: it1 && it1.id, promptText: it1 && it1.questionText, date: dStr, wordCount: wordCount(state.mockT1Text), durationSec: Math.round(spent / 3), text: state.mockT1Text.trim() });
+    }
+    if (state.mockT2Text.trim()) {
+      history.unshift({ id: 'ws_m2_' + (Date.now() + 1), taskType: 'task2 (mock)', promptId: it2 && it2.id, promptText: it2 && it2.questionText, date: dStr, wordCount: wordCount(state.mockT2Text), durationSec: Math.round(spent * 2 / 3), text: state.mockT2Text.trim() });
+    }
+    saveJson(kHistory(), history);
+    state.mockActive = false;
+    state.tab = 'history';
+    renderHomeStudyHub();
+    render();
+    alert('✓ Đã lưu bài thi thử 60 phút vào Lịch sử!');
+  }
+
+  // ---- Delegated Events ----
+  document.addEventListener('click', function (ev) {
+    const t = ev.target && ev.target.closest ? ev.target.closest('#viewWritingStudio button, [data-ws-tab]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-ws-tab')) {
+      state.tab = t.getAttribute('data-ws-tab');
+      state.viewHistId = '';
+      render();
+      return;
+    }
+    if (t.hasAttribute('data-ws-open')) { openPromptInEditor(t.getAttribute('data-ws-open')); return; }
+    if (t.hasAttribute('data-ws-fav')) { togglePref('favorites', t.getAttribute('data-ws-fav')); return; }
+    if (t.hasAttribute('data-ws-save')) { togglePref('saved', t.getAttribute('data-ws-save')); return; }
+    if (t.hasAttribute('data-ws-view-hist')) { state.viewHistId = t.getAttribute('data-ws-view-hist'); render(); return; }
+    if (t.id === 'wsHistBackBtn') { state.viewHistId = ''; render(); return; }
+    if (t.hasAttribute('data-ws-del-hist')) {
+      if (!confirm('Xóa bài viết này khỏi lịch sử?')) return;
+      const id = t.getAttribute('data-ws-del-hist');
+      saveJson(kHistory(), safeJson(kHistory(), []).filter(function (h) { return h.id !== id; }));
+      state.viewHistId = '';
+      renderHomeStudyHub();
+      render();
+      return;
+    }
+    if (t.hasAttribute('data-ws-addcard')) {
+      const p = WRITING_PHRASES[Number(t.getAttribute('data-ws-addcard'))];
+      if (p) addPhraseToFlashcard(p.phrase, p.vi, p.example);
+      return;
+    }
+    if (t.id === 'wsPrevPage' && state.page > 1) { state.page--; render(); return; }
+    if (t.id === 'wsNextPage') { state.page++; render(); return; }
+    if (t.id === 'wsRandomBtn') {
+      const f = getFilteredItems();
+      if (!f.length) return;
+      openPromptInEditor(f[Math.floor(Math.random() * f.length)].id);
+      return;
+    }
+    if (t.id === 'wsT1ModeFull') { state.t1PartMode = false; render(); return; }
+    if (t.id === 'wsT1ModePart') { state.t1PartMode = true; render(); return; }
+    if (t.id === 'wsT1TimerBtn') {
+      state.t1Running = !state.t1Running;
+      if (state.t1Running) {
+        state.t1Handle = setInterval(function () {
+          if (state.t1TimerSec > 0) state.t1TimerSec--;
+          const el = document.getElementById('wsT1Clock');
+          if (el) el.textContent = fmtTimer(state.t1TimerSec);
+        }, 1000);
+      } else if (state.t1Handle) { clearInterval(state.t1Handle); state.t1Handle = null; }
+      render();
+      return;
+    }
+    if (t.id === 'wsT1ResetBtn') {
+      if (state.t1Handle) { clearInterval(state.t1Handle); state.t1Handle = null; }
+      state.t1Running = false; state.t1TimerSec = 20 * 60; render(); return;
+    }
+    if (t.id === 'wsT2TimerBtn') {
+      state.t2Running = !state.t2Running;
+      if (state.t2Running) {
+        state.t2Handle = setInterval(function () {
+          if (state.t2TimerSec > 0) state.t2TimerSec--;
+          const el = document.getElementById('wsT2Clock');
+          if (el) el.textContent = fmtTimer(state.t2TimerSec);
+        }, 1000);
+      } else if (state.t2Handle) { clearInterval(state.t2Handle); state.t2Handle = null; }
+      render();
+      return;
+    }
+    if (t.id === 'wsT2ResetBtn') {
+      if (state.t2Handle) { clearInterval(state.t2Handle); state.t2Handle = null; }
+      state.t2Running = false; state.t2TimerSec = 40 * 60; render(); return;
+    }
+    if (t.id === 'wsT1SubmitBtn') {
+      const it = findItem(state.activeT1Id);
+      const d = getDrafts()['t1_' + (it ? it.id : 'custom')] || {};
+      const txt = state.t1PartMode ? [d.intro||'',d.overview||'',d.body1||'',d.body2||''].filter(Boolean).join('\n\n') : (d.full||'');
+      saveEssayToHistory('task1', it, txt, 20 * 60 - state.t1TimerSec);
+      return;
+    }
+    if (t.id === 'wsT1ClearBtn') {
+      if (!confirm('Xóa bản nháp Task 1 này?')) return;
+      const d = getDrafts(); delete d['t1_' + (state.activeT1Id || 'custom')]; saveJson(kDrafts(), d); render(); return;
+    }
+    if (t.id === 'wsT2SubmitBtn') {
+      const it = findItem(state.activeT2Id);
+      const d = getDrafts()['t2_' + (it ? it.id : 'custom')] || {};
+      saveEssayToHistory('task2', it, d.full || '', 40 * 60 - state.t2TimerSec);
+      return;
+    }
+    if (t.id === 'wsT2ClearBtn') {
+      if (!confirm('Xóa bản nháp Task 2 này?')) return;
+      const d = getDrafts(); delete d['t2_' + (state.activeT2Id || 'custom')]; saveJson(kDrafts(), d); render(); return;
+    }
+    if (t.id === 'wsMockStartRandBtn') {
+      const items = allMergedItems();
+      const l1 = items.filter(function (x) { return x.taskType === 'task1'; });
+      const l2 = items.filter(function (x) { return x.taskType === 'task2'; });
+      if (!l1.length || !l2.length) { alert('Chưa đủ đề Task 1/Task 2 để thi thử.'); return; }
+      state.mockT1Id = l1[Math.floor(Math.random() * l1.length)].id;
+      state.mockT2Id = l2[Math.floor(Math.random() * l2.length)].id;
+      state.mockT1Text = ''; state.mockT2Text = ''; state.mockSecLeft = 60 * 60;
+      state.mockTaskTab = 'task1'; state.mockActive = true;
+      state.mockHandle = setInterval(function () {
+        state.mockSecLeft--;
+        const el = document.getElementById('wsMockClock');
+        if (el) el.textContent = fmtTimer(state.mockSecLeft);
+        if (state.mockSecLeft <= 0) finishMock();
+      }, 1000);
+      render();
+      return;
+    }
+    if (t.id === 'wsMockTab1') { state.mockTaskTab = 'task1'; render(); return; }
+    if (t.id === 'wsMockTab2') { state.mockTaskTab = 'task2'; render(); return; }
+    if (t.id === 'wsMockFinishBtn') { if (confirm('Xác nhận nộp cả 2 bài thi thử?')) finishMock(); return; }
+    if (t.id === 'wsAdmAddBtn') {
+      const task = document.getElementById('wsAdmTask').value;
+      const text = (document.getElementById('wsAdmText').value || '').trim();
+      if (text.length < 20) { alert('Nội dung đề quá ngắn.'); return; }
+      const key = normPromptKey(task, text);
+      if (allMergedItems().some(function (x) { return normPromptKey(x.taskType, x.questionText) === key; })) {
+        alert('⚠ Phát hiện đề trùng lặp với kho hiện có!'); return;
+      }
+      const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+      custom.added.unshift({
+        id: 'CUST-' + Date.now().toString(36).toUpperCase(),
+        taskType: task, module: 'Academic',
+        questionType: (document.getElementById('wsAdmType').value || '').trim() || (task==='task1'?'Bar chart':'Agree or Disagree'),
+        topic: (document.getElementById('wsAdmTopic').value || '').trim() || 'Society',
+        questionText: text, contentType: 'admin_added', imageUrl: null,
+        sourceName: (document.getElementById('wsAdmSrcName').value || '').trim() || 'Admin',
+        sourceUrl: (document.getElementById('wsAdmSrcUrl').value || '').trim() || null,
+        examDate: (document.getElementById('wsAdmDate').value || '').trim() || null,
+        reportedLocation: null,
+        verificationStatus: document.getElementById('wsAdmVer').value,
+        copyrightStatus: 'admin_verified',
+        dateAdded: new Date().toISOString().slice(0, 10),
+        lastVerified: new Date().toISOString().slice(0, 10),
+        tags: [task, 'custom']
+      });
+      saveJson(kCustomBank(), custom);
+      alert('✓ Đã thêm đề mới thành công!');
+      render();
+      return;
+    }
+    if (t.id === 'wsAdmPreviewBtn') {
+      try {
+        const arr = JSON.parse(document.getElementById('wsAdmBulk').value || '[]');
+        if (!Array.isArray(arr)) throw new Error('Phải là mảng JSON []');
+        const seen = new Set(allMergedItems().map(function (x) { return normPromptKey(x.taskType, x.questionText); }));
+        const valid = []; let dups = 0, bad = 0;
+        arr.forEach(function (item) {
+          if (!item || !item.questionText || !item.taskType) { bad++; return; }
+          const k = normPromptKey(item.taskType, item.questionText);
+          if (seen.has(k)) { dups++; return; }
+          seen.add(k);
+          valid.push(Object.assign({
+            id: 'IMP-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+            module: 'Academic', questionType: item.taskType==='task1'?'Bar chart':'Agree or Disagree',
+            topic: 'Society', contentType: 'admin_imported', imageUrl: null,
+            sourceName: 'Admin Import', sourceUrl: null, examDate: null, reportedLocation: null,
+            verificationStatus: 'Unverified', copyrightStatus: 'admin_imported',
+            dateAdded: new Date().toISOString().slice(0, 10), lastVerified: new Date().toISOString().slice(0, 10), tags: [item.taskType]
+          }, item));
+        });
+        state.importPreview = { valid: valid, dups: dups, bad: bad };
+        render();
+      } catch (e) { alert('JSON không hợp lệ: ' + e.message); }
+      return;
+    }
+    if (t.id === 'wsAdmCommitBtn' && state.importPreview) {
+      const custom = safeJson(kCustomBank(), { added: [], hiddenIds: [], edits: {} });
+      custom.added = state.importPreview.valid.concat(custom.added || []);
+      saveJson(kCustomBank(), custom);
+      const n = state.importPreview.valid.length;
+      state.importPreview = null;
+      alert('✓ Đã nhập thành công ' + n + ' đề mới!');
+      render();
+      return;
+    }
+    if (t.id === 'wsAdmExportBtn') {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), count: allMergedItems().length, items: allMergedItems() }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'flashvn-writing-bank-export.json';
+      a.click();
+      return;
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    const t = ev.target;
+    if (!t) return;
+    if (t.id === 'wsFTask') { state.fTask = t.value; state.page = 1; render(); }
+    else if (t.id === 'wsFType') { state.fType = t.value; state.page = 1; render(); }
+    else if (t.id === 'wsFTopic') { state.fTopic = t.value; state.page = 1; render(); }
+    else if (t.id === 'wsFYear') { state.fYear = t.value; state.page = 1; render(); }
+    else if (t.id === 'wsFVer') { state.fVer = t.value; state.page = 1; render(); }
+    else if (t.id === 'wsFStatus') { state.fStatus = t.value; state.page = 1; render(); }
+  });
+
+  document.addEventListener('input', function (ev) {
+    const t = ev.target;
+    if (!t) return;
+    if (t.id === 'wsSearchInp') { state.q = t.value; state.page = 1; render(); return; }
+    if (t.id === 'wsMockEditor') {
+      if (state.mockTaskTab === 'task1') state.mockT1Text = t.value;
+      else state.mockT2Text = t.value;
+      return;
+    }
+    if (t.id === 'wsT1Full' || t.id === 'wsT1Intro' || t.id === 'wsT1Overview' || t.id === 'wsT1Body1' || t.id === 'wsT1Body2') {
+      const dKey = 't1_' + (state.activeT1Id || 'custom');
+      const cur = getDrafts()[dKey] || {};
+      if (t.id === 'wsT1Full') cur.full = t.value;
+      else if (t.id === 'wsT1Intro') cur.intro = t.value;
+      else if (t.id === 'wsT1Overview') cur.overview = t.value;
+      else if (t.id === 'wsT1Body1') cur.body1 = t.value;
+      else if (t.id === 'wsT1Body2') cur.body2 = t.value;
+      saveDraft(dKey, cur);
+      const comb = state.t1PartMode ? [cur.intro||'',cur.overview||'',cur.body1||'',cur.body2||''].filter(Boolean).join('\n\n') : (cur.full||'');
+      const wcEl = document.getElementById('wsT1WC');
+      if (wcEl) wcEl.textContent = String(wordCount(comb));
+      const svEl = document.getElementById('wsT1Saved');
+      if (svEl) svEl.textContent = '✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+      return;
+    }
+    if (t.id === 'wsT2Full' || t.id === 'wsT2Thesis' || t.id === 'wsT2Point1' || t.id === 'wsT2Point2') {
+      const dKey = 't2_' + (state.activeT2Id || 'custom');
+      const cur = getDrafts()[dKey] || {};
+      if (t.id === 'wsT2Full') cur.full = t.value;
+      else if (t.id === 'wsT2Thesis') cur.thesis = t.value;
+      else if (t.id === 'wsT2Point1') cur.point1 = t.value;
+      else if (t.id === 'wsT2Point2') cur.point2 = t.value;
+      saveDraft(dKey, cur);
+      const wcEl = document.getElementById('wsT2WC');
+      if (wcEl) wcEl.textContent = String(wordCount(cur.full || ''));
+      const svEl = document.getElementById('wsT2Saved');
+      if (svEl) svEl.textContent = '✓ Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+      return;
+    }
+  });
+
+  // ---- Hook setView cleanly ----
+  const origSetView = window.setView;
+  window.setView = function (v) {
+    if (v && v !== 'writing' && v !== 'home') {
+      saveJson(kLastSession(), { view: String(v), at: Date.now() });
+    }
+    if (v === 'writing') {
+      document.querySelectorAll('main section[id^="view"]').forEach(function (sec) {
+        if (sec.id === 'viewWritingStudio') sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+      const ws = document.getElementById('viewWritingStudio');
+      if (ws) ws.classList.remove('hidden');
+      ensureBankLoaded();
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+    const ws = document.getElementById('viewWritingStudio');
+    if (ws) ws.classList.add('hidden');
+    if (typeof origSetView === 'function') origSetView.apply(this, arguments);
+    if (v === 'home') renderHomeStudyHub();
+  };
+
+  window.FlashVNWriting = {
+    version: WS_VERSION,
+    render: render,
+    renderHomeStudyHub: renderHomeStudyHub,
+    analyzeEssay: analyzeEssay,
+    normPromptKey: normPromptKey,
+    wordCount: wordCount
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderHomeStudyHub();
+  });
+  setTimeout(renderHomeStudyHub, 350);
+})();
+</script>
+
 </body>
 </html>

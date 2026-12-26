@@ -1,6 +1,6 @@
 /* FlashVN Offline-First Service Worker (v5 — GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v19';
+const FV_CACHE = 'flashvn-shell-v20';
 const FV_CORE_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const FV_CORE_ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './writing-bank.json'
 ];
 
 self.addEventListener('install', (event) => {
