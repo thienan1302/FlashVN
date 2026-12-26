@@ -12911,10 +12911,13 @@
         const el = document.getElementById('fvPremiumBody');
         if (!el) return;
         const st = loadStatus();
-        const prem = st.mode === 'premium';
+        const prem = isVerifiedLifetime();
+        let verifiedRec = null;
+        try { verifiedRec = JSON.parse(localStorage.getItem('flashvn_entitlement_v1') || 'null'); } catch (e) {}
         const decks = (window.fvGetDecksSafe ? window.fvGetDecksSafe() : []);
         const deckCount = decks.length;
-        const grantDate = st.grantedAt ? new Date(st.grantedAt).toLocaleDateString('vi-VN') : '—';
+        const gTs = (verifiedRec && verifiedRec.grantedAt) || st.grantedAt;
+        const grantDate = gTs ? new Date(gTs).toLocaleDateString('vi-VN') : '—';
 
         const rows = [
           ['Tạo, sửa, xóa flashcard', 'Có', 'Có'],
@@ -12932,7 +12935,7 @@
           ? '<div class="fv-prem-hero space-y-2">' +
               '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                 '<span class="fv-prem-badge">👑 PREMIUM LIFETIME</span>' +
-                '<span class="text-[11px] opacity-80">Chế độ thử nghiệm cục bộ (v3.5.0 Beta)</span>' +
+                '<span class="text-[11px] opacity-80">Đã xác minh trực tuyến · FlashVN v3.8.1</span>' +
               '</div>' +
               '<h3 class="text-xl font-extrabold">Đã mở khóa toàn bộ quyền lợi</h3>' +
               '<div class="text-xs text-[#f3e7cc] space-y-0.5">' +
@@ -13446,6 +13449,8 @@
           if (msgEl) msgEl.textContent = 'Tài khoản hiện đang ở gói Free (chưa có Premium Lifetime).';
         }
         if (window.FlashVNPremium) window.FlashVNPremium.renderPremiumPage();
+        if (window.FlashVNPlanner && window.FlashVNPlanner.renderHomeCard) window.FlashVNPlanner.renderHomeCard();
+        if (window.FlashVNPlanner && window.FlashVNPlanner.render) window.FlashVNPlanner.render();
       } catch (e) {
         if (msgEl) msgEl.textContent = 'Mất kết nối. Dữ liệu và quyền đã lưu trên máy vẫn an toàn.';
       }
