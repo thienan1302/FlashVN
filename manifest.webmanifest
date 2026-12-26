@@ -1,14 +1,19 @@
 {
+  "id": "./",
   "name": "FlashVN – Ôn thi THPTQG & V-ACT 2027",
   "short_name": "FlashVN",
-  "description": "FlashVN v4.3.7 — Ôn thi THPTQG, V-ACT 2027, IELTS & Phân tích điểm yếu (Offline-first PWA).",
+  "description": "FlashVN v4.5.1 — Unit 1–10 đầy đủ IPA/ví dụ/collocation & phím tắt hiển thị trực tiếp trên macOS/Windows.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b2c22",
   "theme_color": "#174c3c",
   "lang": "vi",
-  "orientation": "portrait-primary",
+  "orientation": "any",
+  "categories": [
+    "education"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
@@ -23,7 +28,7 @@
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

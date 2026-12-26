@@ -1,6 +1,6 @@
-/* FlashVN Offline-First Service Worker (v4.1.0 — GitHub Pages /FlashVN/ compatible) */
+/* FlashVN Offline-First Service Worker (v4.5.0 — Unit 1-10 Vocab & Multi-platform GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v39';
+const FV_CACHE = 'flashvn-shell-v43';
 const FV_CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const FV_CORE_ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-512-maskable.png',
   './apple-touch-icon.png',
   './writing-bank.json'
 ];
