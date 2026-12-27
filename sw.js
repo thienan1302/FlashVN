@@ -1,6 +1,6 @@
 /* FlashVN Offline-First Service Worker (v4.5.0 — Unit 1-10 Vocab & Multi-platform GitHub Pages /FlashVN/ compatible) */
 const FV_CACHE_PREFIX = 'flashvn-';
-const FV_CACHE = 'flashvn-shell-v43';
+const FV_CACHE = 'flashvn-shell-v48';
 const FV_CORE_ASSETS = [
   './',
   './index.html',

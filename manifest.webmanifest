@@ -2,7 +2,7 @@
   "id": "./",
   "name": "FlashVN – Ôn thi THPTQG & V-ACT 2027",
   "short_name": "FlashVN",
-  "description": "FlashVN v4.5.1 — Unit 1–10 đầy đủ IPA/ví dụ/collocation & phím tắt hiển thị trực tiếp trên macOS/Windows.",
+  "description": "FlashVN v4.6.2 — Unit 1–10 (656 thẻ), IELTS Vocabulary (2.500/5.000 từ), Phrasal Verbs (237 cụm), IELTS Writing (263 đề), V-ACT & Vật lí 12.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1461,6 +1461,9 @@
           <i data-lucide="languages" class="h-4 w-4"></i>
           <span>IELTS</span>
         </button>
+          <button id="navPhrasalBtn" type="button" onclick="setView('phrasal')" class="flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-amber-50 hover:text-amber-700" title="Cụm động từ – Phrasal Verbs (237 cụm)">
+            <i data-lucide="layers" class="h-4 w-4"></i><span class="hidden xl:inline">Phrasal</span>
+          </button>
         <button id="navPhysicsBtn" type="button" class="flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium transition">
           <i data-lucide="magnet" class="h-4 w-4"></i>
           <span>Lý</span>
@@ -1515,7 +1518,7 @@
         <div>
           <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Tiếng Anh</h1>
           <p class="text-muted mt-1 text-sm text-slate-500">10 bộ Tiếng Anh (Unit 1–10 · 656 thẻ) + 6 môn lớp 12 trọng tâm (Hóa · Văn · Sử · Sinh · Địa · GDKT&amp;PL · 94 thẻ) kèm tự động đọc EN→VI.</p>
-          <div class="mt-2"><button type="button" onclick="setView('ielts')" class="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-teal-700 transition"><i data-lucide="languages" class="h-4 w-4"></i> Mở mục IELTS Vocabulary (2.500 / 5.000 từ)</button></div>
+          <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="setView('ielts')" class="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-teal-700 transition"><i data-lucide="languages" class="h-4 w-4"></i> Mở mục IELTS Vocabulary (2.500 / 5.000 từ)</button><button id="openPhrasalBtn" type="button" onclick="setView('phrasal')" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-amber-700 transition"><i data-lucide="layers" class="h-4 w-4"></i> Cụm động từ – Phrasal Verbs (<span id="pvEntryCount">237</span> cụm)</button></div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 sm:flex-none">
@@ -2117,6 +2120,18 @@
         </div>
         <span class="shrink-0 rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-bold text-white">Học ngay →</span>
       </button>
+      <button id="homePhrasalLaunchCard" type="button" onclick="setView('phrasal')" class="fv-card w-full flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-left transition hover:bg-amber-50">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm">
+            <i data-lucide="layers" class="h-5 w-5"></i>
+          </span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900">Cụm động từ – Phrasal Verbs</div>
+            <div class="text-[11px] font-medium text-slate-600 truncate">237 cụm · 4 buổi · 19 nhóm · Flashcard, Trắc nghiệm &amp; SRS (Mở cho cả Free &amp; Premium)</div>
+          </div>
+        </div>
+        <span class="shrink-0 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-bold text-white">Học ngay →</span>
+      </button>
       <button id="homeMusicLaunchCard" type="button" onclick="window.fvMusicOpen()" class="fv-card w-full flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-left transition hover:bg-slate-50">
         <div class="flex items-center gap-3 min-w-0">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
@@ -2600,6 +2615,75 @@
       <!-- Dynamic Stage -->
       <div id="ieltsStage" class="space-y-3"></div>
     </section>
+
+    <!-- VIEW: PHRASAL VERBS (Cụm động từ) -->
+    <section id="viewPhrasal" class="hidden space-y-4">
+      <div class="fv-card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 border border-amber-200">
+              <i data-lucide="layers" class="h-3.5 w-3.5"></i> Chuyên đề 5 · Cụm động từ (Phrasal Verbs)
+            </div>
+            <h1 class="mt-1.5 text-xl font-extrabold tracking-tight text-slate-900">Cụm động từ – Phrasal Verbs</h1>
+            <p class="mt-0.5 text-xs text-slate-500">Nguồn: <code>Tu_vung_cum_dong_tu_da_ra_soat.docx</code> · Mở toàn bộ cho cả Free &amp; Premium.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setView('decks')" class="surface-soft inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              <i data-lucide="arrow-left" class="h-4 w-4"></i> Tiếng Anh
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic stats -->
+        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-center">
+            <div id="pvStatTotal" class="text-lg font-extrabold text-slate-900">0</div>
+            <div class="text-[11px] font-semibold text-slate-500">Tổng cụm</div>
+          </div>
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-center">
+            <div id="pvStatMastered" class="text-lg font-extrabold text-emerald-700">0</div>
+            <div class="text-[11px] font-semibold text-emerald-700">Đã thuộc</div>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 text-center">
+            <div id="pvStatDue" class="text-lg font-extrabold text-amber-700">0</div>
+            <div class="text-[11px] font-semibold text-amber-700">Cần ôn tập</div>
+          </div>
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-2.5 text-center">
+            <div id="pvStatStar" class="text-lg font-extrabold text-indigo-700">0</div>
+            <div class="text-[11px] font-semibold text-indigo-700">Đã đánh dấu</div>
+          </div>
+        </div>
+
+        <!-- Mode tabs -->
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <button type="button" data-pv-mode="study" onclick="pvSetMode('study')" class="rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm">Flashcard</button>
+          <button type="button" data-pv-mode="list" onclick="pvSetMode('list')" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Danh sách</button>
+          <button type="button" data-pv-mode="quiz_en_vi" onclick="pvSetMode('quiz_en_vi')" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Trắc nghiệm Anh–Việt</button>
+          <button type="button" data-pv-mode="quiz_vi_en" onclick="pvSetMode('quiz_vi_en')" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Trắc nghiệm Việt–Anh</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <select id="pvLessonSelect" class="input-base rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700"></select>
+          <select id="pvGroupSelect" class="input-base rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700"></select>
+          <select id="pvStatusSelect" class="input-base rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+            <option value="all">Trạng thái: Tất cả</option>
+            <option value="new">Chưa học</option>
+            <option value="due">Cần ôn tập</option>
+            <option value="mastered">Đã thuộc</option>
+            <option value="starred">Đã đánh dấu ★</option>
+          </select>
+          <div class="relative">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"></i>
+            <input id="pvSearchInput" type="search" placeholder="Tìm Anh / Việt (hỗ trợ không dấu)..." class="input-base w-full rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-700" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage -->
+      <div id="pvStage"></div>
+    </section>
+
 
   
     <!-- ===== VIEW: LEARNING ROADMAP (LỘ TRÌNH HỌC TẬP) ===== -->
@@ -3229,6 +3313,8 @@
         document.getElementById('viewVi').classList.toggle('hidden', viewName !== 'vi');
         document.getElementById('viewMath').classList.toggle('hidden', viewName !== 'math');
         const viel = document.getElementById('viewIelts'); if (viel) viel.classList.toggle('hidden', viewName !== 'ielts');
+        const vpv = document.getElementById('viewPhrasal'); if (vpv) vpv.classList.toggle('hidden', viewName !== 'phrasal');
+        if (viewName === 'phrasal' && typeof pvInitRender === 'function') pvInitRender();
         const vh = document.getElementById('viewHome'); if (vh) vh.classList.toggle('hidden', viewName !== 'home');
         const vr = document.getElementById('viewReview'); if (vr) vr.classList.toggle('hidden', viewName !== 'review');
         const ve = document.getElementById('viewExam'); if (ve) ve.classList.toggle('hidden', viewName !== 'exam');
@@ -3252,7 +3338,7 @@
         if (viewName === 'customquiz' && window.FlashVNPremium) window.FlashVNPremium.openOrRenderCustomQuiz();
         if (viewName === 'settings' && typeof window.fvSyncSettingsUI === 'function') window.fvSyncSettingsUI();
         if (viewName === 'guide' && typeof window.fvRenderGuide === 'function') window.fvRenderGuide();
-        if (['decks','enquiz','physics','p360','vi','math','ielts'].includes(viewName)) {
+        if (['decks','enquiz','physics','p360','vi','math','ielts','phrasal'].includes(viewName)) {
           try { localStorage.setItem('flashvn_last_view_v1', viewName); } catch (e) {}
         }
 
@@ -3271,6 +3357,7 @@
         document.getElementById('navViBtn').className = viewName === 'vi' ? dAct('bg-emerald-50', 'text-emerald-700') : dIdle;
         document.getElementById('navMathBtn').className = viewName === 'math' ? dAct('bg-sky-50', 'text-sky-700') : dIdle;
         const niel = document.getElementById('navIeltsBtn'); if (niel) niel.className = viewName === 'ielts' ? dAct('bg-teal-50', 'text-teal-700') : dIdle;
+        const npv = document.getElementById('navPhrasalBtn'); if (npv) npv.className = viewName === 'phrasal' ? dAct('bg-amber-50', 'text-amber-700') : dIdle;
         const ne = document.getElementById('navExamBtn'); if (ne) ne.className = viewName === 'exam' ? dAct('bg-rose-50', 'text-rose-700') : dIdle;
         const nr = document.getElementById('navReviewBtn'); if (nr) nr.className = viewName === 'review' ? dAct('bg-amber-50', 'text-amber-700') : dIdle;
         // Mobile bottom bar highlight
@@ -7840,7 +7927,15 @@
         btn.disabled = true;
         btn.textContent = '...';
 
-        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v4.3.7). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v4.3.7: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 263 đề trong kho IELTS Writing (130 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org, 251 Reported chưa phải tất cả đã xác minh đầy đủ, và 7 minh họa nội bộ — luôn kiểm tra trạng thái xác minh thực tế của từng đề), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1–10, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
+        const sysPrompt = 'Bạn là Gia sư AI của FlashVN (phiên bản v4.6.2). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Thông tin chính xác về các tính năng hiện có trong FlashVN v4.6.2: (1) Kho từ vựng IELTS 5.000 từ (gói Free: 2.500 từ + thẻ tự thêm; gói Premium Lifetime: 5.000 từ). (2) Lộ trình học tập cá nhân hóa (Personalized Study Planner) — lập lịch thông minh, cân đối thời gian, theo dõi SRS, lịch Ngày/Tuần/Tháng. (3) IELTS Writing Studio đã ra mắt chính thức với 263 đề trong kho IELTS Writing (130 Task 1, 133 Task 2; gồm 5 Official từ IELTS.org, 251 Reported chưa phải tất cả đã xác minh đầy đủ, và 7 minh họa nội bộ — luôn kiểm tra trạng thái xác minh thực tế của từng đề), hỗ trợ luyện từng phần Task 1, lập dàn ý Task 2, thi thử 60 phút, tự động lưu bản nháp, phân tích kỹ thuật bằng quy tắc thật và tạo flashcard SRS. (4) Lưu ý: Nút chấm AI tự động chưa gắn backend riêng trong Writing Studio, nhưng bạn có thể chữa chi tiết, sửa lỗi ngữ pháp/từ vựng và gợi ý nâng cấp câu khi người dùng dán bài Writing trực tiếp vào đây (ghi rõ band điểm nếu có chỉ là ước lượng tham khảo, không phải điểm thi chính thức). (5) Các học phần khác: Tiếng Anh THPT Unit 1–10, Toán 12, Vật lý 12, Tiếng Việt, V-ACT, Flashcard SRS, Thi thử. Không bịa tính năng chưa có và không tiết lộ mật khẩu hay khóa bí mật.';
+        const _geminiCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const _geminiTimeoutMs = 25000;
+        let _geminiTimer = null;
+        if (_geminiCtrl) {
+          _geminiTimer = setTimeout(function () {
+            try { _geminiCtrl.abort(); } catch (e) {}
+          }, _geminiTimeoutMs);
+        }
         try {
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
           const recentTurns = geminiHistory.slice(-10).map(function (m, idx, arr) {
@@ -7851,7 +7946,9 @@
             systemInstruction: { parts: [{ text: sysPrompt }] },
             contents: recentTurns.length ? recentTurns : [{ role: 'user', parts: [{ text: userMsg }] }]
           };
-          const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const fetchOpts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) };
+          if (_geminiCtrl) fetchOpts.signal = _geminiCtrl.signal;
+          const resp = await fetch(url, fetchOpts);
           const data = await resp.json();
           if (!resp.ok) {
             throw new Error((data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status));
@@ -7863,11 +7960,21 @@
           geminiHistory.push({ role: 'model', text: reply });
           try { localStorage.setItem(GEMINI_CHAT_STORAGE, JSON.stringify(geminiHistory.slice(-24))); } catch (e) {}
         } catch (err) {
+          if (geminiHistory.length && geminiHistory[geminiHistory.length - 1].role === 'user' && geminiHistory[geminiHistory.length - 1].text === text) {
+            geminiHistory.pop();
+          }
           if (inp && !inp.value.trim()) inp.value = text;
-          geminiHistory.push({ role: 'model', text: 'Lỗi kết nối Gemini: ' + (err.message || err) + '. Nội dung bạn đang nhập đã được giữ lại trong ô soạn thảo.' });
+          const isTimeout = !!(err && (err.name === 'AbortError' || String(err).indexOf('AbortError') !== -1));
+          const errMsg = isTimeout
+            ? 'Hết thời gian chờ phản hồi từ Gemini (25 giây). Nội dung bạn đang nhập đã được giữ lại trong ô soạn thảo để thử lại.'
+            : ('Lỗi kết nối Gemini: ' + (err.message || err) + '. Nội dung bạn đang nhập đã được giữ lại trong ô soạn thảo.');
+          geminiHistory.push({ role: 'model', text: errMsg });
         } finally {
-          btn.disabled = false;
-          btn.textContent = 'Gửi';
+          if (_geminiTimer) clearTimeout(_geminiTimer);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Gửi';
+          }
           renderGeminiMessages();
         }
       }
@@ -12415,7 +12522,23 @@
           VACT_SCI_BANK.forEach(q => { if (secFilter === 'logic' && q.subsec !== 'logic') return; if (secFilter === 'reason' && q.subsec !== 'reason') return; out.push(q); });
           // PHYSICS_MCQ_LIST (36 câu ghi nhớ/hình vẽ Vật lý 12) được loại khỏi đề mô phỏng V-ACT để giữ đúng bản chất suy luận khoa học; toàn bộ 36 câu vẫn giữ nguyên ở module Vật lý 12.
         }
-        return out;
+        // Equivalence-group deduplication (v4.6.2): keep all original IDs/banks intact,
+        // prevent identical questions (same section + normalized stem + options + answer) from repeating in a mock exam pool.
+        const seenEq = new Set();
+        const deduped = [];
+        for (let i = 0; i < out.length; i++) {
+          const item = out[i];
+          if (!item) continue;
+          const stem = String(item.q || '').trim().toLowerCase().replace(/\s+/g, ' ');
+          const ansText = (Array.isArray(item.opts) && typeof item.ans === 'number' && item.opts[item.ans] !== undefined)
+            ? String(item.opts[item.ans]).trim().toLowerCase()
+            : String(item.ans || '').trim().toLowerCase();
+          const eqKey = String(item.sec || '') + '|' + stem + '|' + ansText;
+          if (stem && seenEq.has(eqKey)) continue;
+          if (stem) seenEq.add(eqKey);
+          deduped.push(item);
+        }
+        return deduped;
       }
 
       // ---- V-ACT SRS (separate seen vs reps!) ----
@@ -13004,6 +13127,9 @@
         <button type="button" onclick="setView('math'); toggleSubjectSheet(false)" class="col-span-2 flex items-center gap-2 rounded-xl bg-sky-50 p-3 text-left text-xs font-bold text-sky-700"><i data-lucide="sigma" class="h-4 w-4"></i>Toán học 12 (11 Chuyên đề &amp; Đề thi)</button>
         <button type="button" onclick="setView('ielts'); toggleSubjectSheet(false)" class="col-span-2 flex items-center justify-center gap-2 rounded-2xl bg-teal-50 border border-teal-200 py-3 text-xs font-bold text-teal-700">
           <i data-lucide="languages" class="h-4 w-4"></i><span>IELTS Vocabulary (Free 2.500 · Premium 5.000 từ)</span>
+        </button>
+        <button type="button" onclick="setView('phrasal'); toggleSubjectSheet(false)" class="col-span-2 flex items-center justify-center gap-2 rounded-2xl bg-amber-50 border border-amber-200 py-3 text-xs font-bold text-amber-700">
+          <i data-lucide="layers" class="h-4 w-4"></i><span>Cụm động từ – Phrasal Verbs (237 cụm · Free &amp; Premium)</span>
         </button>
       </div>
     </div>
@@ -18406,7 +18532,7 @@
   <div class="fv-mp-card">
     <div class="fv-mp-header">
       <div>
-        <h3 id="fvMpModalTitle" class="fv-mp-title">FlashVN v4.5.1 — Đa nền tảng</h3>
+        <h3 id="fvMpModalTitle" class="fv-mp-title">FlashVN v4.6.2 — Đa nền tảng</h3>
         <p class="fv-mp-sub">macOS · Windows · iOS/iPadOS · Android (1 mã nguồn PWA duy nhất)</p>
       </div>
       <button id="fvMpCloseBtn" class="fv-mp-close" type="button" aria-label="Đóng">×</button>
@@ -18730,7 +18856,7 @@
   }
 
   window.FlashVNMultiPlatform = {
-    version: '4.5.1',
+    version: '4.6.2',
     detectPlatform: detectPlatform,
     getShortcutsEnabled: getShortcutsEnabled,
     setShortcutsEnabled: setShortcutsEnabled,
@@ -18740,5 +18866,457 @@
   };
 })();
 </script>
+<script>
+// === FLASHVN PHRASAL VERBS MODULE (v4.6.2) ===
+const PHRASAL_VERBS_DATA = [{"id": "pv_break_001", "lesson": 1, "group": "BREAK", "order": 1, "phrase": "Break down", "meaning_vi": "Hỏng hóc, sụp đổ, suy sụp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_002", "lesson": 1, "group": "BREAK", "order": 2, "phrase": "Break up", "meaning_vi": "Chia tay, kết thúc", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_003", "lesson": 1, "group": "BREAK", "order": 3, "phrase": "Break out", "meaning_vi": "Bùng phát, nổ ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_004", "lesson": 1, "group": "BREAK", "order": 4, "phrase": "Break in", "meaning_vi": "Ngắt lời, cắt ngang, chen vào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_005", "lesson": 1, "group": "BREAK", "order": 5, "phrase": "Break off", "meaning_vi": "Hủy, chấm dứt đột ngột", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_006", "lesson": 1, "group": "BREAK", "order": 6, "phrase": "Break away", "meaning_vi": "Trốn thoát, tách ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_007", "lesson": 1, "group": "BREAK", "order": 7, "phrase": "Break through", "meaning_vi": "Đột phá, vượt qua, xuyên qua", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_008", "lesson": 1, "group": "BREAK", "order": 8, "phrase": "Break even", "meaning_vi": "Hòa vốn, không lãi không lỗ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_009", "lesson": 1, "group": "BREAK", "order": 9, "phrase": "Break ground", "meaning_vi": "Khởi công, tạo bước tiến mới", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_010", "lesson": 1, "group": "BREAK", "order": 10, "phrase": "Break free", "meaning_vi": "Giải phóng, giải thoát khỏi kìm kẹp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_break_011", "lesson": 1, "group": "BREAK", "order": 11, "phrase": "Break into", "meaning_vi": "Đột nhập, xâm nhập vào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_001", "lesson": 1, "group": "BRING", "order": 1, "phrase": "Bring about", "meaning_vi": "Mang lại, dẫn đến, gây ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_002", "lesson": 1, "group": "BRING", "order": 2, "phrase": "Bring back", "meaning_vi": "Gợi lại, gợi nhắc", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_003", "lesson": 1, "group": "BRING", "order": 3, "phrase": "Bring up", "meaning_vi": "Nuôi dưỡng, chăm lớn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_004", "lesson": 1, "group": "BRING", "order": 4, "phrase": "Bring down", "meaning_vi": "Làm sụp đổ, hạ giá, làm ai đó buồn, làm giảm", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_005", "lesson": 1, "group": "BRING", "order": 5, "phrase": "Bring forward", "meaning_vi": "Đẩy sớm lịch, làm việc gì đó sớm hơn dự kiến", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_006", "lesson": 1, "group": "BRING", "order": 6, "phrase": "Bring through", "meaning_vi": "Giúp vượt qua cái gì đó (một giai đoạn, biến cố,...)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_007", "lesson": 1, "group": "BRING", "order": 7, "phrase": "Bring someone round", "meaning_vi": "Thuyết phục ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_008", "lesson": 1, "group": "BRING", "order": 8, "phrase": "Bring off", "meaning_vi": "Hoàn thành việc gì đó khó khăn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_009", "lesson": 1, "group": "BRING", "order": 9, "phrase": "Bring along", "meaning_vi": "Mang theo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_010", "lesson": 1, "group": "BRING", "order": 10, "phrase": "Bring to", "meaning_vi": "Đưa đến, dẫn đến", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_011", "lesson": 1, "group": "BRING", "order": 11, "phrase": "Bring out", "meaning_vi": "Phát hành, đưa ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_012", "lesson": 1, "group": "BRING", "order": 12, "phrase": "Bring over", "meaning_vi": "Mang qua", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_bring_013", "lesson": 1, "group": "BRING", "order": 13, "phrase": "Bring on something", "meaning_vi": "Gây ra cái gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_001", "lesson": 1, "group": "COME", "order": 1, "phrase": "Come across", "meaning_vi": "Tình cờ thấy, tình cờ gặp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_002", "lesson": 1, "group": "COME", "order": 2, "phrase": "Come back", "meaning_vi": "Quay lại, quay về", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_003", "lesson": 1, "group": "COME", "order": 3, "phrase": "Come on", "meaning_vi": "Nhanh lên (dùng để hối thúc)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_004", "lesson": 1, "group": "COME", "order": 4, "phrase": "Come out", "meaning_vi": "Bộc lộ, công khai, công bố", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_005", "lesson": 1, "group": "COME", "order": 5, "phrase": "Come up", "meaning_vi": "Nảy ra, xuất hiện", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_006", "lesson": 1, "group": "COME", "order": 6, "phrase": "Come along", "meaning_vi": "Đi cùng, tiến triển", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_007", "lesson": 1, "group": "COME", "order": 7, "phrase": "Come through", "meaning_vi": "Vượt qua (khó khăn, thử thách,...)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_008", "lesson": 1, "group": "COME", "order": 8, "phrase": "Come over", "meaning_vi": "Ghé sang, đến thăm", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_009", "lesson": 1, "group": "COME", "order": 9, "phrase": "Come forward", "meaning_vi": "Xung phong, tiên phong", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_010", "lesson": 1, "group": "COME", "order": 10, "phrase": "Come in", "meaning_vi": "Đi vào, bước vào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_011", "lesson": 1, "group": "COME", "order": 11, "phrase": "Come by", "meaning_vi": "Kiếm được, vớ được", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_012", "lesson": 1, "group": "COME", "order": 12, "phrase": "Come away", "meaning_vi": "Bong ra, rời ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_013", "lesson": 1, "group": "COME", "order": 13, "phrase": "Come up against something", "meaning_vi": "Đối mặt, va phải cái gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_014", "lesson": 1, "group": "COME", "order": 14, "phrase": "Come apart", "meaning_vi": "Tách rời, vỡ ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_015", "lesson": 1, "group": "COME", "order": 15, "phrase": "Come off", "meaning_vi": "Xảy ra như dự kiến, thành công", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_016", "lesson": 1, "group": "COME", "order": 16, "phrase": "Come about", "meaning_vi": "Xảy ra, diễn ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_come_017", "lesson": 1, "group": "COME", "order": 17, "phrase": "Come down", "meaning_vi": "Hạ giá, giảm xuống", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_001", "lesson": 1, "group": "GET", "order": 1, "phrase": "Get up", "meaning_vi": "Thức dậy", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_002", "lesson": 1, "group": "GET", "order": 2, "phrase": "Get on", "meaning_vi": "Đi lên, lên xe", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_003", "lesson": 1, "group": "GET", "order": 3, "phrase": "Get in", "meaning_vi": "Đi vào, đến nơi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_004", "lesson": 1, "group": "GET", "order": 4, "phrase": "Get over", "meaning_vi": "Vượt qua, chấm dứt", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_005", "lesson": 1, "group": "GET", "order": 5, "phrase": "Get back", "meaning_vi": "Nhận lại", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_006", "lesson": 1, "group": "GET", "order": 6, "phrase": "Get away", "meaning_vi": "Đi chỗ khác, trốn thoát", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_007", "lesson": 1, "group": "GET", "order": 7, "phrase": "Get ahead", "meaning_vi": "Dẫn đầu, tiến bộ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_008", "lesson": 1, "group": "GET", "order": 8, "phrase": "Get by", "meaning_vi": "Xoay xở, cố gắng để sống", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_009", "lesson": 1, "group": "GET", "order": 9, "phrase": "Get off", "meaning_vi": "Rời khỏi, đi xuống (xe lớn như xe buýt)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_010", "lesson": 1, "group": "GET", "order": 10, "phrase": "Get down", "meaning_vi": "Đi xuống, nằm xuống", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_011", "lesson": 1, "group": "GET", "order": 11, "phrase": "Get someone down", "meaning_vi": "Làm ai đó buồn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_012", "lesson": 1, "group": "GET", "order": 12, "phrase": "Get out", "meaning_vi": "Đi ra, đi xuống (xe nhỏ như ô tô, taxi)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_013", "lesson": 1, "group": "GET", "order": 13, "phrase": "Get along with someone", "meaning_vi": "Làm quen, thân với ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_014", "lesson": 1, "group": "GET", "order": 14, "phrase": "Get through", "meaning_vi": "Vượt qua", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_get_015", "lesson": 1, "group": "GET", "order": 15, "phrase": "Get together", "meaning_vi": "Tụ họp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_001", "lesson": 2, "group": "GIVE", "order": 1, "phrase": "Give up", "meaning_vi": "Từ bỏ (một thói quen, một mục tiêu)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_002", "lesson": 2, "group": "GIVE", "order": 2, "phrase": "Give away", "meaning_vi": "Tặng miễn phí / tiết lộ bí mật", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_003", "lesson": 2, "group": "GIVE", "order": 3, "phrase": "Give back", "meaning_vi": "Trả lại thứ gì đó cho chủ sở hữu", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_004", "lesson": 2, "group": "GIVE", "order": 4, "phrase": "Give in", "meaning_vi": "Đầu hàng, nhượng bộ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_005", "lesson": 2, "group": "GIVE", "order": 5, "phrase": "Give out", "meaning_vi": "Phân phát / cạn kiệt, ngừng hoạt động", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_006", "lesson": 2, "group": "GIVE", "order": 6, "phrase": "Give off", "meaning_vi": "Tỏa ra, phát ra (mùi hương, nhiệt, ánh sáng)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_007", "lesson": 2, "group": "GIVE", "order": 7, "phrase": "Give way to", "meaning_vi": "Bị thay thế bởi / nhường chỗ cho", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_008", "lesson": 2, "group": "GIVE", "order": 8, "phrase": "Give it up (for/to sb)", "meaning_vi": "Vỗ tay hoan nghênh ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_009", "lesson": 2, "group": "GIVE", "order": 9, "phrase": "Give onto", "meaning_vi": "Thông ra, nhìn ra một hướng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_give_010", "lesson": 2, "group": "GIVE", "order": 10, "phrase": "Give over to", "meaning_vi": "Dành thời gian / nỗ lực cho một việc cụ thể", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_001", "lesson": 2, "group": "FALL", "order": 1, "phrase": "Fall over", "meaning_vi": "Vấp vào, ngã nhào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_002", "lesson": 2, "group": "FALL", "order": 2, "phrase": "Fall into", "meaning_vi": "Bắt đầu làm gì / rơi vào trạng thái gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_003", "lesson": 2, "group": "FALL", "order": 3, "phrase": "Fall down", "meaning_vi": "Ngã xuống đất / thất bại trong việc gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_004", "lesson": 2, "group": "FALL", "order": 4, "phrase": "Fall behind", "meaning_vi": "Tụt lại phía sau (tiến độ, học tập)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_005", "lesson": 2, "group": "FALL", "order": 5, "phrase": "Fall out (with)", "meaning_vi": "Cãi nhau và nghỉ chơi với ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_006", "lesson": 2, "group": "FALL", "order": 6, "phrase": "Fall through", "meaning_vi": "(Kế hoạch) bị hỏng, không thành hiện thực", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_007", "lesson": 2, "group": "FALL", "order": 7, "phrase": "Fall apart", "meaning_vi": "Vỡ vụn / suy sụp hoàn toàn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_008", "lesson": 2, "group": "FALL", "order": 8, "phrase": "Fall back on", "meaning_vi": "Phải dựa vào sự trợ giúp dự phòng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_009", "lesson": 2, "group": "FALL", "order": 9, "phrase": "Fall for", "meaning_vi": "Bị lừa bởi cái gì đó / phải lòng ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_fall_010", "lesson": 2, "group": "FALL", "order": 10, "phrase": "Fall in with", "meaning_vi": "Đồng tình với / gia nhập một nhóm người", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_001", "lesson": 2, "group": "CALL", "order": 1, "phrase": "Call back", "meaning_vi": "Gọi điện thoại lại cho ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_002", "lesson": 2, "group": "CALL", "order": 2, "phrase": "Call for", "meaning_vi": "Đòi hỏi, yêu cầu", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_003", "lesson": 2, "group": "CALL", "order": 3, "phrase": "Call off", "meaning_vi": "Hủy bỏ một sự kiện đã lên lịch", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_004", "lesson": 2, "group": "CALL", "order": 4, "phrase": "Call on/upon", "meaning_vi": "Mời ai đó phát biểu / tới thăm ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_005", "lesson": 2, "group": "CALL", "order": 5, "phrase": "Call out", "meaning_vi": "La hét to / yêu cầu sự giúp đỡ khẩn cấp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_006", "lesson": 2, "group": "CALL", "order": 6, "phrase": "Call in", "meaning_vi": "Ghé thăm nhanh / gọi điện cho chương trình", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_007", "lesson": 2, "group": "CALL", "order": 7, "phrase": "Call up", "meaning_vi": "Gọi nhập ngũ / gợi nhớ lại kí ức", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_008", "lesson": 2, "group": "CALL", "order": 8, "phrase": "Call forth", "meaning_vi": "Gợi ra một phản ứng hoặc cảm xúc mạnh", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_009", "lesson": 2, "group": "CALL", "order": 9, "phrase": "Call around", "meaning_vi": "Liên lạc với nhiều nơi để tìm thông tin", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_call_010", "lesson": 2, "group": "CALL", "order": 10, "phrase": "Call at", "meaning_vi": "(Tàu, xe) dừng lại ở một bến nào đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_001", "lesson": 2, "group": "CATCH", "order": 1, "phrase": "Catch up (with)", "meaning_vi": "Theo kịp, đuổi kịp ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_002", "lesson": 2, "group": "CATCH", "order": 2, "phrase": "Catch on", "meaning_vi": "Trở nên phổ biến / hiểu ra vấn đề gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_003", "lesson": 2, "group": "CATCH", "order": 3, "phrase": "Catch out", "meaning_vi": "Bắt quả tang ai đó làm sai / lừa dối", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_004", "lesson": 2, "group": "CATCH", "order": 4, "phrase": "Catch up on", "meaning_vi": "Làm bù để bù đắp phần việc còn thiếu", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_005", "lesson": 2, "group": "CATCH", "order": 5, "phrase": "Catch at", "meaning_vi": "Cố gắng chộp lấy, nắm lấy cái gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_006", "lesson": 2, "group": "CATCH", "order": 6, "phrase": "Catch in", "meaning_vi": "Bị mắc kẹt vào cái gì đó / bị mắng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_007", "lesson": 2, "group": "CATCH", "order": 7, "phrase": "Catch up in", "meaning_vi": "Bị cuốn vào (một tình huống xấu)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_008", "lesson": 2, "group": "CATCH", "order": 8, "phrase": "Catch away", "meaning_vi": "Giật lấy, lấy đi một cách đột ngột", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_catch_009", "lesson": 2, "group": "CATCH", "order": 9, "phrase": "Catch off guard", "meaning_vi": "Khiến ai đó ngạc nhiên (họ không phòng bị)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_001", "lesson": 2, "group": "SET", "order": 1, "phrase": "Set up", "meaning_vi": "Thiết lập, thành lập (công ty, máy móc)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_002", "lesson": 2, "group": "SET", "order": 2, "phrase": "Set off", "meaning_vi": "Khởi hành một chuyến đi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_003", "lesson": 2, "group": "SET", "order": 3, "phrase": "Set out", "meaning_vi": "Bắt đầu một nhiệm vụ / mục tiêu lớn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_004", "lesson": 2, "group": "SET", "order": 4, "phrase": "Set back", "meaning_vi": "Làm chậm tiến độ / tốn bao nhiêu tiền", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_005", "lesson": 2, "group": "SET", "order": 5, "phrase": "Set aside", "meaning_vi": "Gạt sang một bên / tiết kiệm (tiền, thời gian)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_006", "lesson": 2, "group": "SET", "order": 6, "phrase": "Set in", "meaning_vi": "(Thời tiết xấu) bắt đầu và kéo dài", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_007", "lesson": 2, "group": "SET", "order": 7, "phrase": "Set about", "meaning_vi": "Bắt đầu làm việc gì đó một cách quyết tâm", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_008", "lesson": 2, "group": "SET", "order": 8, "phrase": "Set forth", "meaning_vi": "Trình bày, đưa ra ý kiến / kế hoạch", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_009", "lesson": 2, "group": "SET", "order": 9, "phrase": "Set on/upon", "meaning_vi": "Tấn công, cho ai đó bất ngờ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_set_010", "lesson": 2, "group": "SET", "order": 10, "phrase": "Set apart", "meaning_vi": "Làm cho ai đó / cái gì đó trở nên nổi bật", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_001", "lesson": 3, "group": "GO", "order": 1, "phrase": "Go through", "meaning_vi": "Trải qua (khó khăn, quá trình)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_002", "lesson": 3, "group": "GO", "order": 2, "phrase": "Go about (doing sth)", "meaning_vi": "Bắt tay vào làm gì theo cách nào đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_003", "lesson": 3, "group": "GO", "order": 3, "phrase": "Go against", "meaning_vi": "Đi ngược lại, phản đối", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_004", "lesson": 3, "group": "GO", "order": 4, "phrase": "Go ahead with", "meaning_vi": "Tiếp tục thực hiện (kế hoạch)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_005", "lesson": 3, "group": "GO", "order": 5, "phrase": "Go back on", "meaning_vi": "Thất hứa, không giữ lời", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_006", "lesson": 3, "group": "GO", "order": 6, "phrase": "Go beyond", "meaning_vi": "Vượt quá giới hạn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_007", "lesson": 3, "group": "GO", "order": 7, "phrase": "Go by", "meaning_vi": "Trôi qua (thời gian)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_008", "lesson": 3, "group": "GO", "order": 8, "phrase": "Go down as", "meaning_vi": "Được ghi nhớ như là", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_009", "lesson": 3, "group": "GO", "order": 9, "phrase": "Go in for", "meaning_vi": "Tham gia / theo đuổi (sở thích, nghề)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_010", "lesson": 3, "group": "GO", "order": 10, "phrase": "Go off", "meaning_vi": "Mất hứng / (bom súng) nổ / (chuông) reo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_011", "lesson": 3, "group": "GO", "order": 11, "phrase": "Go on about", "meaning_vi": "Nói dai dẳng về", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_012", "lesson": 3, "group": "GO", "order": 12, "phrase": "Go over", "meaning_vi": "Xem xét kỹ, ôn lại", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_013", "lesson": 3, "group": "GO", "order": 13, "phrase": "Go toward", "meaning_vi": "Đóng góp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_014", "lesson": 3, "group": "GO", "order": 14, "phrase": "Go wrong", "meaning_vi": "Gặp trục trặc", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_go_015", "lesson": 3, "group": "GO", "order": 15, "phrase": "Go under", "meaning_vi": "Chìm xuống", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_001", "lesson": 3, "group": "KEEP", "order": 1, "phrase": "Keep up with", "meaning_vi": "Theo kịp (tiến độ, người khác)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_002", "lesson": 3, "group": "KEEP", "order": 2, "phrase": "Keep away", "meaning_vi": "Không cho phép ai đó gần thứ gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_003", "lesson": 3, "group": "KEEP", "order": 3, "phrase": "Keep in", "meaning_vi": "Kiềm chế", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_004", "lesson": 3, "group": "KEEP", "order": 4, "phrase": "Keep to oneself", "meaning_vi": "Giữ bí mật", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_005", "lesson": 3, "group": "KEEP", "order": 5, "phrase": "Keep out", "meaning_vi": "Tránh xa, ngăn chặn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_006", "lesson": 3, "group": "KEEP", "order": 6, "phrase": "Keep around", "meaning_vi": "Giữ ở gần, để sử dụng lại sau", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_007", "lesson": 3, "group": "KEEP", "order": 7, "phrase": "Keep down", "meaning_vi": "Kìm nén, kiềm chế", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_008", "lesson": 3, "group": "KEEP", "order": 8, "phrase": "Keep off", "meaning_vi": "Tránh xa", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_009", "lesson": 3, "group": "KEEP", "order": 9, "phrase": "Keep on", "meaning_vi": "Tiếp tục", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_010", "lesson": 3, "group": "KEEP", "order": 10, "phrase": "Keep back from", "meaning_vi": "Không chia sẻ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_011", "lesson": 3, "group": "KEEP", "order": 11, "phrase": "Keep at", "meaning_vi": "Tiếp tục làm việc, không ngừng nghỉ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_012", "lesson": 3, "group": "KEEP", "order": 12, "phrase": "Keep on top of", "meaning_vi": "Kiểm soát tốt (công việc)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_013", "lesson": 3, "group": "KEEP", "order": 13, "phrase": "Keep across something", "meaning_vi": "Giữ, tiếp tục cập nhật tình hình về cái gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_014", "lesson": 3, "group": "KEEP", "order": 14, "phrase": "Keep alive", "meaning_vi": "Cứu sống, không để chết đi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_keep_015", "lesson": 3, "group": "KEEP", "order": 15, "phrase": "Keep apart", "meaning_vi": "Giữ khoảng cách, không để gần nhau", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_001", "lesson": 3, "group": "LOOK", "order": 1, "phrase": "Look into", "meaning_vi": "Điều tra, xem xét kỹ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_002", "lesson": 3, "group": "LOOK", "order": 2, "phrase": "Look down on", "meaning_vi": "Coi thường", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_003", "lesson": 3, "group": "LOOK", "order": 3, "phrase": "Look up to", "meaning_vi": "Ngưỡng mộ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_004", "lesson": 3, "group": "LOOK", "order": 4, "phrase": "Look back on", "meaning_vi": "Nhìn lại (quá khứ)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_005", "lesson": 3, "group": "LOOK", "order": 5, "phrase": "Look ahead to", "meaning_vi": "Hướng tới tương lai", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_006", "lesson": 3, "group": "LOOK", "order": 6, "phrase": "Look out for", "meaning_vi": "Để ý, đề phòng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_007", "lesson": 3, "group": "LOOK", "order": 7, "phrase": "Look over", "meaning_vi": "Xem xét nhanh", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_008", "lesson": 3, "group": "LOOK", "order": 8, "phrase": "Look through", "meaning_vi": "Xem kỹ (tài liệu)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_009", "lesson": 3, "group": "LOOK", "order": 9, "phrase": "Look beyond", "meaning_vi": "Nhìn xa hơn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_010", "lesson": 3, "group": "LOOK", "order": 10, "phrase": "Look sth up", "meaning_vi": "Tra cứu", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_011", "lesson": 3, "group": "LOOK", "order": 11, "phrase": "Look after", "meaning_vi": "Chăm sóc", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_012", "lesson": 3, "group": "LOOK", "order": 12, "phrase": "Look at something", "meaning_vi": "Nhìn nhận khách quan", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_013", "lesson": 3, "group": "LOOK", "order": 13, "phrase": "Look forward to", "meaning_vi": "Háo hức trông đợi điều gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_014", "lesson": 3, "group": "LOOK", "order": 14, "phrase": "Look to sb for sth", "meaning_vi": "Trông cậy vào ai", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_look_015", "lesson": 3, "group": "LOOK", "order": 15, "phrase": "Look around", "meaning_vi": "Tham quan", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_001", "lesson": 3, "group": "MAKE", "order": 1, "phrase": "Make up for", "meaning_vi": "Bù đắp / bồi thường", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_002", "lesson": 3, "group": "MAKE", "order": 2, "phrase": "Make up", "meaning_vi": "Bịa chuyện", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_003", "lesson": 3, "group": "MAKE", "order": 3, "phrase": "Make towards", "meaning_vi": "Đi theo một hướng nhất định", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_004", "lesson": 3, "group": "MAKE", "order": 4, "phrase": "Make use of", "meaning_vi": "Tận dụng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_005", "lesson": 3, "group": "MAKE", "order": 5, "phrase": "Make off", "meaning_vi": "Chạy trốn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_006", "lesson": 3, "group": "MAKE", "order": 6, "phrase": "Make of", "meaning_vi": "Hiểu hoặc có ý kiến", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_007", "lesson": 3, "group": "MAKE", "order": 7, "phrase": "Make for", "meaning_vi": "Đưa ra kết quả hay tình huống", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_008", "lesson": 3, "group": "MAKE", "order": 8, "phrase": "Make off with", "meaning_vi": "Đánh cắp thứ gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_009", "lesson": 3, "group": "MAKE", "order": 9, "phrase": "Make over", "meaning_vi": "Thay đổi diện mạo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_010", "lesson": 3, "group": "MAKE", "order": 10, "phrase": "Make with", "meaning_vi": "Đưa cho (thường bị bắt buộc)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_011", "lesson": 3, "group": "MAKE", "order": 11, "phrase": "Make away with", "meaning_vi": "Ăn trộm, ăn cắp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_012", "lesson": 3, "group": "MAKE", "order": 12, "phrase": "Make up with", "meaning_vi": "Giảng hòa", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_013", "lesson": 3, "group": "MAKE", "order": 13, "phrase": "Make after", "meaning_vi": "Đuổi theo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_014", "lesson": 3, "group": "MAKE", "order": 14, "phrase": "Make into", "meaning_vi": "Chuyển cái này thành cái khác", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_make_015", "lesson": 3, "group": "MAKE", "order": 15, "phrase": "Make out", "meaning_vi": "Hiểu rõ / nhìn thấy rõ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_001", "lesson": 4, "group": "TAKE", "order": 1, "phrase": "Take after", "meaning_vi": "Giống một ai đó trong gia đình (ngoại hình / tính cách)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_002", "lesson": 4, "group": "TAKE", "order": 2, "phrase": "Take back", "meaning_vi": "Rút lại lời nói / mang đồ đi trả lại cửa hàng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_003", "lesson": 4, "group": "TAKE", "order": 3, "phrase": "Take someone in", "meaning_vi": "Lừa gạt ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_004", "lesson": 4, "group": "TAKE", "order": 4, "phrase": "Take up", "meaning_vi": "Bắt đầu một sở thích, thói quen / chiếm không gian, thời gian", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_005", "lesson": 4, "group": "TAKE", "order": 5, "phrase": "Take someone aback", "meaning_vi": "Làm ai đó bất ngờ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_006", "lesson": 4, "group": "TAKE", "order": 6, "phrase": "Take over", "meaning_vi": "Tiếp quản, nối nghiệp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_007", "lesson": 4, "group": "TAKE", "order": 7, "phrase": "Take against", "meaning_vi": "Bắt đầu ghét ai đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_008", "lesson": 4, "group": "TAKE", "order": 8, "phrase": "Take apart", "meaning_vi": "Tháo rời các bộ phận của cái gì đó ra", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_009", "lesson": 4, "group": "TAKE", "order": 9, "phrase": "Take out", "meaning_vi": "Lấy cái gì đó ra / mời ai đó đi chơi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_010", "lesson": 4, "group": "TAKE", "order": 10, "phrase": "Take for", "meaning_vi": "Nhầm tưởng là", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_011", "lesson": 4, "group": "TAKE", "order": 11, "phrase": "Take down", "meaning_vi": "Đánh bại / Hạ bệ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_012", "lesson": 4, "group": "TAKE", "order": 12, "phrase": "Take on", "meaning_vi": "Tuyển dụng / Đảm nhận một công việc, trách nhiệm", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_013", "lesson": 4, "group": "TAKE", "order": 13, "phrase": "Take through", "meaning_vi": "Giải thích chi tiết", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_014", "lesson": 4, "group": "TAKE", "order": 14, "phrase": "Take to", "meaning_vi": "Bắt đầu yêu thích / Có thói quen", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_take_015", "lesson": 4, "group": "TAKE", "order": 15, "phrase": "Take aside", "meaning_vi": "Kéo ra một chỗ riêng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_001", "lesson": 4, "group": "PUT", "order": 1, "phrase": "Put off", "meaning_vi": "Trì hoãn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_002", "lesson": 4, "group": "PUT", "order": 2, "phrase": "Put aside", "meaning_vi": "Gạt sang một bên / Tiết kiệm (tiền, thời gian)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_003", "lesson": 4, "group": "PUT", "order": 3, "phrase": "Put on", "meaning_vi": "Mặc (quần áo) / Tăng cân / Bật (thiết bị)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_004", "lesson": 4, "group": "PUT", "order": 4, "phrase": "Put up with", "meaning_vi": "Chịu đựng (ai đó / việc gì đó)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_005", "lesson": 4, "group": "PUT", "order": 5, "phrase": "Put in", "meaning_vi": "Dành (thời gian, công sức) vào việc gì", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_006", "lesson": 4, "group": "PUT", "order": 6, "phrase": "Put out", "meaning_vi": "Dập tắt (lửa) / Gây phiền hà cho ai", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_007", "lesson": 4, "group": "PUT", "order": 7, "phrase": "Put back", "meaning_vi": "Để lại chỗ cũ / Lùi lịch trình", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_008", "lesson": 4, "group": "PUT", "order": 8, "phrase": "Put through", "meaning_vi": "Nối máy (điện thoại) / Làm ai đó khổ sở", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_009", "lesson": 4, "group": "PUT", "order": 9, "phrase": "Put away", "meaning_vi": "Cất đi (vào đúng vị trí) / Tống vào tù", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_010", "lesson": 4, "group": "PUT", "order": 10, "phrase": "Put across", "meaning_vi": "Truyền đạt (ý tưởng) một cách rõ ràng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_011", "lesson": 4, "group": "PUT", "order": 11, "phrase": "Put over", "meaning_vi": "Diễn đạt / Giải thích", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_012", "lesson": 4, "group": "PUT", "order": 12, "phrase": "Put forward", "meaning_vi": "Đề xuất (ý kiến, kế hoạch, ứng viên)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_013", "lesson": 4, "group": "PUT", "order": 13, "phrase": "Put forth", "meaning_vi": "Đưa ra (nỗ lực, ý kiến) – trang trọng hơn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_put_014", "lesson": 4, "group": "PUT", "order": 14, "phrase": "Put together", "meaning_vi": "Lắp ráp / Kết hợp / Chuẩn bị xong", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_001", "lesson": 4, "group": "TURN", "order": 1, "phrase": "Turn around", "meaning_vi": "Quay đầu lại / Cải thiện, làm một doanh nghiệp / tình huống tốt lên", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_002", "lesson": 4, "group": "TURN", "order": 2, "phrase": "Turn away", "meaning_vi": "Quay mặt đi chỗ khác / Từ chối không cho ai vào (cửa hàng, sự kiện)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_003", "lesson": 4, "group": "TURN", "order": 3, "phrase": "Turn back", "meaning_vi": "Quay trở lại đường cũ / Bắt ai đó phải quay về", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_004", "lesson": 4, "group": "TURN", "order": 4, "phrase": "Turn down", "meaning_vi": "Vặn nhỏ (âm lượng, nhiệt độ) / Từ chối (một lời mời, lời đề nghị)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_005", "lesson": 4, "group": "TURN", "order": 5, "phrase": "Turn in", "meaning_vi": "Đi ngủ (giao tiếp) / Nộp bài, nộp báo cáo / Giao nộp tội phạm", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_006", "lesson": 4, "group": "TURN", "order": 6, "phrase": "Turn into", "meaning_vi": "Trở thành, biến thành một cái gì đó khác", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_007", "lesson": 4, "group": "TURN", "order": 7, "phrase": "Turn off", "meaning_vi": "Tắt (thiết bị, đèn) / Làm ai đó mất hứng (slang)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_008", "lesson": 4, "group": "TURN", "order": 8, "phrase": "Turn out", "meaning_vi": "Hóa ra là / Tham gia một sự kiện / Sản xuất ra cái gì đó", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_009", "lesson": 4, "group": "TURN", "order": 9, "phrase": "Turn to", "meaning_vi": "Tìm đến ai đó để xin giúp đỡ, lời khuyên / Chuyển sang một trang sách", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_turn_010", "lesson": 4, "group": "TURN", "order": 10, "phrase": "Turn up", "meaning_vi": "Vặn to (âm lượng) / Xuất hiện (thường là bất ngờ hoặc sau khi bị mất)", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_001", "lesson": 4, "group": "CUT", "order": 1, "phrase": "Cut across", "meaning_vi": "Đi ngược lại", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_002", "lesson": 4, "group": "CUT", "order": 2, "phrase": "Cut back", "meaning_vi": "Cắt tỉa", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_003", "lesson": 4, "group": "CUT", "order": 3, "phrase": "Cut back on", "meaning_vi": "Cắt giảm chi tiêu", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_004", "lesson": 4, "group": "CUT", "order": 4, "phrase": "Cut down", "meaning_vi": "Làm nhục", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_005", "lesson": 4, "group": "CUT", "order": 5, "phrase": "Cut down on", "meaning_vi": "Tiết chế", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_006", "lesson": 4, "group": "CUT", "order": 6, "phrase": "Cut in", "meaning_vi": "Nói xen vào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_007", "lesson": 4, "group": "CUT", "order": 7, "phrase": "Cut it out", "meaning_vi": "Thôi đi!", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_008", "lesson": 4, "group": "CUT", "order": 8, "phrase": "Cut off", "meaning_vi": "Cô lập", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_009", "lesson": 4, "group": "CUT", "order": 9, "phrase": "Cut out", "meaning_vi": "Cắt bỏ, loại bỏ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_010", "lesson": 4, "group": "CUT", "order": 10, "phrase": "Cut out on", "meaning_vi": "Bỏ rơi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_011", "lesson": 4, "group": "CUT", "order": 11, "phrase": "Cut through", "meaning_vi": "Vượt qua", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_cut_012", "lesson": 4, "group": "CUT", "order": 12, "phrase": "Cut up", "meaning_vi": "Làm đau lòng", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_001", "lesson": 4, "group": "RUN", "order": 1, "phrase": "Run across", "meaning_vi": "Tình cờ thấy", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_002", "lesson": 4, "group": "RUN", "order": 2, "phrase": "Run after", "meaning_vi": "Theo đuổi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_003", "lesson": 4, "group": "RUN", "order": 3, "phrase": "Run against", "meaning_vi": "Chạy đua", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_004", "lesson": 4, "group": "RUN", "order": 4, "phrase": "Run along", "meaning_vi": "Đi đi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_005", "lesson": 4, "group": "RUN", "order": 5, "phrase": "Run around", "meaning_vi": "Chạy đôn chạy đáo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_006", "lesson": 4, "group": "RUN", "order": 6, "phrase": "Run away", "meaning_vi": "Né tránh / Thoát ly", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_007", "lesson": 4, "group": "RUN", "order": 7, "phrase": "Run by", "meaning_vi": "Xin ý kiến / Tham khảo", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_008", "lesson": 4, "group": "RUN", "order": 8, "phrase": "Run down", "meaning_vi": "Chỉ trích / Xuống cấp", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_009", "lesson": 4, "group": "RUN", "order": 9, "phrase": "Run for", "meaning_vi": "Ứng cử", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_010", "lesson": 4, "group": "RUN", "order": 10, "phrase": "Run in", "meaning_vi": "Chạy thử máy móc", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_011", "lesson": 4, "group": "RUN", "order": 11, "phrase": "Run off", "meaning_vi": "Sao chép nhanh / Rời đi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_012", "lesson": 4, "group": "RUN", "order": 12, "phrase": "Run off with", "meaning_vi": "Lừa dối / Cuỗm đi", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_013", "lesson": 4, "group": "RUN", "order": 13, "phrase": "Run into", "meaning_vi": "Chạm trán / Đâm vào", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_014", "lesson": 4, "group": "RUN", "order": 14, "phrase": "Run over", "meaning_vi": "Vượt quá / Kiểm tra lại", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_run_015", "lesson": 4, "group": "RUN", "order": 15, "phrase": "Run past", "meaning_vi": "Giải thích lại", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_001", "lesson": 4, "group": "WASH", "order": 1, "phrase": "Wash away", "meaning_vi": "Gột rửa / Xóa tan", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_002", "lesson": 4, "group": "WASH", "order": 2, "phrase": "Wash out", "meaning_vi": "Hủy bỏ do mưa", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_003", "lesson": 4, "group": "WASH", "order": 3, "phrase": "Wash up", "meaning_vi": "Trôi dạt vào bờ / Rửa tay", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_004", "lesson": 4, "group": "WASH", "order": 4, "phrase": "Wash down", "meaning_vi": "Uống kèm để trôi thức ăn", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_005", "lesson": 4, "group": "WASH", "order": 5, "phrase": "Wash over someone", "meaning_vi": "Bao trùm / Phớt lờ", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}, {"id": "pv_wash_006", "lesson": 4, "group": "WASH", "order": 6, "phrase": "Wash off", "meaning_vi": "Rửa trôi / Xóa sạch", "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"}];
+(function () {
+  const PV_SRS_KEY = 'flashvn_pv_srs_v1';
+  const PV_STATE_KEY = 'flashvn_pv_state_v1';
+  const PV_CONFIG = { requirePremium: false }; // Configurable in future; currently open for Free & Premium
+
+  function pvLoad(k, fallback) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function pvSave(k, val) {
+    try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+  }
+  function pvEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pvNormVi(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+  }
+  function pvShuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  const savedSt = pvLoad(PV_STATE_KEY, {});
+  const pvState = {
+    mode: savedSt.mode || 'study',
+    lesson: savedSt.lesson || 'all',
+    group: savedSt.group || 'all',
+    status: savedSt.status || 'all',
+    search: savedSt.search || '',
+    cardIdx: typeof savedSt.cardIdx === 'number' ? savedSt.cardIdx : 0,
+    flipped: false,
+    shuffledOrder: null,
+    quiz: null
+  };
+  function pvPersistState() {
+    pvSave(PV_STATE_KEY, {
+      mode: pvState.mode, lesson: pvState.lesson, group: pvState.group,
+      status: pvState.status, search: pvState.search, cardIdx: pvState.cardIdx
+    });
+  }
+  function pvSrsMap() {
+    const m = pvLoad(PV_SRS_KEY, {});
+    return (m && typeof m === 'object') ? m : {};
+  }
+  function pvIsDue(r) {
+    return !!(r && r.seen && r.next && r.next <= Date.now());
+  }
+  function pvSpeak(text) {
+    if (!text) return;
+    if (typeof fvSpeakEn === 'function') { fvSpeakEn(String(text), { rate: 0.92 }); return; }
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.lang = 'en-GB'; u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+  function pvFiltered(useShuffle) {
+    const srs = pvSrsMap();
+    const q = pvNormVi(pvState.search);
+    let list = PHRASAL_VERBS_DATA.filter(function (it) {
+      if (pvState.lesson !== 'all' && String(it.lesson) !== String(pvState.lesson)) return false;
+      if (pvState.group !== 'all' && it.group !== pvState.group) return false;
+      const r = srs[it.id] || {};
+      const seen = !!(r.seen || r.reps || r.last || r.lapses);
+      if (pvState.status === 'new' && seen) return false;
+      if (pvState.status === 'due' && !pvIsDue(r)) return false;
+      if (pvState.status === 'mastered' && r.status !== 'mastered') return false;
+      if (pvState.status === 'starred' && !r.star) return false;
+      if (q) {
+        const hay = pvNormVi(it.phrase + ' ' + it.meaning_vi + ' ' + it.group + ' buoi ' + it.lesson);
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    if (useShuffle && Array.isArray(pvState.shuffledOrder)) {
+      const rank = {};
+      pvState.shuffledOrder.forEach(function (id, idx) { rank[id] = idx; });
+      list.sort(function (a, b) { return (rank[a.id] ?? 99999) - (rank[b.id] ?? 99999); });
+    }
+    return list;
+  }
+
+  function pvPopulateSelects() {
+    const lSel = document.getElementById('pvLessonSelect');
+    const gSel = document.getElementById('pvGroupSelect');
+    if (lSel && !lSel.dataset.ready) {
+      const lCnt = {};
+      PHRASAL_VERBS_DATA.forEach(function (x) { lCnt[x.lesson] = (lCnt[x.lesson] || 0) + 1; });
+      lSel.innerHTML = '<option value="all">Buổi: Tất cả (' + PHRASAL_VERBS_DATA.length + ' cụm)</option>' +
+        Object.keys(lCnt).sort(function (a, b) { return Number(a) - Number(b); }).map(function (l) {
+          return '<option value="' + l + '">Buổi ' + l + ' – ' + lCnt[l] + ' cụm</option>';
+        }).join('');
+      lSel.value = pvState.lesson;
+      lSel.addEventListener('change', function () {
+        pvState.lesson = lSel.value; pvState.group = 'all'; pvState.cardIdx = 0; pvState.flipped = false; pvState.shuffledOrder = null; pvState.quiz = null;
+        pvUpdateGroupOptions(); pvPersistState(); pvRender();
+      });
+      lSel.dataset.ready = '1';
+    }
+    pvUpdateGroupOptions();
+    const stSel = document.getElementById('pvStatusSelect');
+    if (stSel && !stSel.dataset.ready) {
+      stSel.value = pvState.status;
+      stSel.addEventListener('change', function () {
+        pvState.status = stSel.value; pvState.cardIdx = 0; pvState.flipped = false; pvState.quiz = null; pvPersistState(); pvRender();
+      });
+      stSel.dataset.ready = '1';
+    }
+    const srInp = document.getElementById('pvSearchInput');
+    if (srInp && !srInp.dataset.ready) {
+      srInp.value = pvState.search;
+      srInp.addEventListener('input', function () {
+        pvState.search = srInp.value; pvState.cardIdx = 0; pvState.flipped = false; pvState.quiz = null; pvPersistState(); pvRender();
+      });
+      srInp.dataset.ready = '1';
+    }
+  }
+  function pvUpdateGroupOptions() {
+    const gSel = document.getElementById('pvGroupSelect');
+    if (!gSel) return;
+    const gCnt = {};
+    const gOrder = [];
+    PHRASAL_VERBS_DATA.forEach(function (x) {
+      if (pvState.lesson !== 'all' && String(x.lesson) !== String(pvState.lesson)) return;
+      if (!gCnt[x.group]) { gCnt[x.group] = 0; gOrder.push(x.group); }
+      gCnt[x.group]++;
+    });
+    gSel.innerHTML = '<option value="all">Nhóm: Tất cả (' + gOrder.length + ' nhóm)</option>' +
+      gOrder.map(function (g) { return '<option value="' + g + '">' + g + ' (' + gCnt[g] + ' cụm)</option>'; }).join('');
+    if (pvState.group !== 'all' && !gCnt[pvState.group]) pvState.group = 'all';
+    gSel.value = pvState.group;
+    if (!gSel.dataset.ready) {
+      gSel.addEventListener('change', function () {
+        pvState.group = gSel.value; pvState.cardIdx = 0; pvState.flipped = false; pvState.shuffledOrder = null; pvState.quiz = null;
+        pvPersistState(); pvRender();
+      });
+      gSel.dataset.ready = '1';
+    }
+  }
+
+  function pvUpdateStats() {
+    const srs = pvSrsMap();
+    let mastered = 0, due = 0, star = 0;
+    PHRASAL_VERBS_DATA.forEach(function (x) {
+      const r = srs[x.id];
+      if (!r) return;
+      if (r.status === 'mastered') mastered++;
+      if (pvIsDue(r)) due++;
+      if (r.star) star++;
+    });
+    const set = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('pvEntryCount', PHRASAL_VERBS_DATA.length);
+    set('pvStatTotal', PHRASAL_VERBS_DATA.length);
+    set('pvStatMastered', mastered);
+    set('pvStatDue', due);
+    set('pvStatStar', star);
+  }
+
+  function pvNextIntervals(cur) {
+    const c = cur || { reps: 0, interval: 0, ease: 2.5 };
+    const ease = c.ease || 2.5;
+    const iv = c.interval || 0;
+    const hard = Math.max(1, Math.round((iv || 1) * 1.2));
+    const good = iv <= 0 ? 1 : (iv === 1 ? 3 : Math.round(iv * ease));
+    const easy = iv <= 0 ? 3 : (iv <= 3 ? 7 : Math.round(iv * ease * 1.3));
+    return { again: '10 phút', hard: hard + ' ngày', good: good + ' ngày', easy: easy + ' ngày', hardDays: hard, goodDays: good, easyDays: easy };
+  }
+  function pvRate(id, quality) {
+    const srs = pvSrsMap();
+    const cur = srs[id] || { reps: 0, correctCount: 0, interval: 0, ease: 2.5, lapses: 0, star: false };
+    const now = Date.now(), DAY = 86400000;
+    const prevIdx = pvState.cardIdx;
+    if (quality === 1) {
+      cur.reps = 0; cur.interval = 0; cur.lapses = (cur.lapses || 0) + 1;
+      cur.ease = Math.max(1.3, (cur.ease || 2.5) - 0.2);
+      cur.next = now + 10 * 60 * 1000; cur.status = 'learning';
+    } else if (quality === 2) {
+      cur.reps = (cur.reps || 0) + 1;
+      cur.interval = Math.max(1, Math.round((cur.interval || 1) * 1.2));
+      cur.ease = Math.max(1.3, (cur.ease || 2.5) - 0.1);
+      cur.next = now + cur.interval * DAY; cur.status = 'learning';
+    } else if (quality === 3) {
+      cur.reps = (cur.reps || 0) + 1; cur.correctCount = (cur.correctCount || 0) + 1;
+      cur.interval = cur.interval <= 0 ? 1 : (cur.interval === 1 ? 3 : Math.round(cur.interval * (cur.ease || 2.5)));
+      cur.next = now + cur.interval * DAY;
+      cur.status = (cur.reps >= 2 && cur.interval >= 6) ? 'mastered' : 'learning';
+    } else {
+      cur.reps = (cur.reps || 0) + 1; cur.correctCount = (cur.correctCount || 0) + 1;
+      cur.ease = Math.min(3.2, (cur.ease || 2.5) + 0.15);
+      cur.interval = cur.interval <= 0 ? 3 : (cur.interval <= 3 ? 7 : Math.round(cur.interval * (cur.ease || 2.5) * 1.3));
+      cur.next = now + cur.interval * DAY;
+      cur.status = (cur.reps >= 2 && cur.interval >= 6) ? 'mastered' : 'learning';
+    }
+    cur.seen = true; cur.last = now;
+    srs[id] = cur;
+    pvSave(PV_SRS_KEY, srs);
+    pvState.flipped = false;
+    const after = pvFiltered(true);
+    if (!after.length) pvState.cardIdx = 0;
+    else {
+      const idx = after.findIndex(function (x) { return x.id === id; });
+      pvState.cardIdx = idx !== -1 ? (idx + 1) % after.length : Math.min(Math.max(0, prevIdx), after.length - 1);
+    }
+    pvPersistState(); pvRender();
+  }
+  function pvToggleStar(id) {
+    const srs = pvSrsMap();
+    const cur = srs[id] || { reps: 0, interval: 0, ease: 2.5, lapses: 0, star: false };
+    cur.star = !cur.star; srs[id] = cur; pvSave(PV_SRS_KEY, srs); pvRender();
+  }
+
+  function pvBuildQuiz(mode, customPool) {
+    const base = customPool || pvFiltered(false);
+    let eligible = base.slice();
+    if (mode === 'quiz_vi_en') {
+      const meaningCount = {};
+      PHRASAL_VERBS_DATA.forEach(function (x) {
+        const k = pvNormVi(x.meaning_vi);
+        meaningCount[k] = (meaningCount[k] || 0) + 1;
+      });
+      eligible = base.filter(function (x) { return meaningCount[pvNormVi(x.meaning_vi)] === 1; });
+    }
+    const qs = pvShuffle(eligible).map(function (item) {
+      const distractorPool = PHRASAL_VERBS_DATA.filter(function (x) {
+        return x.id !== item.id && pvNormVi(x.meaning_vi) !== pvNormVi(item.meaning_vi) && x.phrase.toLowerCase() !== item.phrase.toLowerCase();
+      });
+      const distractors = [];
+      const seenOpt = new Set([pvNormVi(mode === 'quiz_en_vi' ? item.meaning_vi : item.phrase)]);
+      const shuffledD = pvShuffle(distractorPool);
+      for (let i = 0; i < shuffledD.length && distractors.length < 3; i++) {
+        const cand = shuffledD[i];
+        const txt = mode === 'quiz_en_vi' ? cand.meaning_vi : cand.phrase;
+        const norm = pvNormVi(txt);
+        if (!seenOpt.has(norm)) { seenOpt.add(norm); distractors.push(txt); }
+      }
+      const correctTxt = mode === 'quiz_en_vi' ? item.meaning_vi : item.phrase;
+      const opts = pvShuffle([correctTxt].concat(distractors));
+      return { item: item, prompt: mode === 'quiz_en_vi' ? item.phrase : item.meaning_vi, opts: opts, ansIdx: opts.indexOf(correctTxt) };
+    });
+    pvState.quiz = { mode: mode, questions: qs, idx: 0, chosen: null, correct: 0, wrong: [] };
+  }
+
+  function pvRenderStudy(stage, list) {
+    if (!list.length) {
+      stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Không có cụm động từ khớp bộ lọc hiện tại.</div>';
+      return;
+    }
+    if (pvState.cardIdx >= list.length) pvState.cardIdx = 0;
+    if (pvState.cardIdx < 0) pvState.cardIdx = list.length - 1;
+    const it = list[pvState.cardIdx];
+    const r = pvSrsMap()[it.id] || {};
+    const nxt = pvNextIntervals(r);
+    stage.innerHTML =
+      '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">Buổi ' + it.lesson + '</span>' +
+            '<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">' + pvEsc(it.group) + '</span>' +
+            '<span class="text-xs font-semibold text-slate-500">' + (pvState.cardIdx + 1) + '/' + list.length + ' cụm</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5">' +
+            '<button type="button" id="pvShuffleBtn" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50" title="Đảo thứ tự">Đảo</button>' +
+            '<button type="button" id="pvSpeakBtn" class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-700 hover:bg-amber-100" title="Phát âm">🔊 Nghe</button>' +
+            '<button type="button" id="pvStarBtn" class="rounded-lg border px-2.5 py-1.5 text-xs font-bold ' + (r.star ? 'text-amber-500 bg-amber-50 border-amber-200' : 'text-slate-400 border-slate-200 hover:bg-slate-50') + '" title="Đánh dấu">' + (r.star ? '★' : '☆') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="pvCardFace" class="cursor-pointer select-none min-h-[190px] flex flex-col items-center justify-center text-center rounded-xl bg-slate-50/70 border border-dashed border-slate-200 p-6 transition hover:bg-slate-50">' +
+          '<div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">' + pvEsc(it.phrase) + '</div>' +
+          '<div class="mt-1 text-xs font-semibold text-slate-400">Nhóm ' + pvEsc(it.group) + ' · Mục #' + it.order + '</div>' +
+          (pvState.flipped
+            ? ('<div class="mt-5 w-full max-w-xl border-t border-slate-200 pt-4 text-center space-y-2">' +
+                 '<div class="text-lg sm:text-xl font-extrabold text-amber-700">' + pvEsc(it.meaning_vi) + '</div>' +
+                 '<div class="text-[11px] text-slate-500">Buổi ' + it.lesson + ' · Nhóm ' + pvEsc(it.group) + ' · ID: <code>' + pvEsc(it.id) + '</code></div>' +
+                 '<div class="text-[11px] font-semibold text-slate-400">Chạm lại để quay về mặt trước</div>' +
+               '</div>')
+            : '<div class="mt-6 text-xs font-semibold text-slate-400">Chạm vào thẻ để xem nghĩa tiếng Việt đầy đủ</div>') +
+        '</div>' +
+        '<div class="mt-4 flex flex-wrap items-center justify-between gap-2">' +
+          '<button type="button" id="pvPrevBtn" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">← Trước</button>' +
+          '<div class="grid grid-cols-4 gap-1.5 flex-1 max-w-md">' +
+            '<button type="button" data-pv-rate="1" class="rounded-xl bg-rose-50 border border-rose-200 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Quên<div class="text-[9px] font-medium opacity-80">' + nxt.again + '</div></button>' +
+            '<button type="button" data-pv-rate="2" class="rounded-xl bg-amber-50 border border-amber-200 py-2 text-[11px] font-bold text-amber-700 hover:bg-amber-100">Khó<div class="text-[9px] font-medium opacity-80">' + nxt.hard + '</div></button>' +
+            '<button type="button" data-pv-rate="3" class="rounded-xl bg-emerald-50 border border-emerald-200 py-2 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100">Nhớ<div class="text-[9px] font-medium opacity-80">' + nxt.good + '</div></button>' +
+            '<button type="button" data-pv-rate="4" class="rounded-xl bg-sky-50 border border-sky-200 py-2 text-[11px] font-bold text-sky-700 hover:bg-sky-100">Dễ<div class="text-[9px] font-medium opacity-80">' + nxt.easy + '</div></button>' +
+          '</div>' +
+          '<button type="button" id="pvNextBtn" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">Sau →</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('pvCardFace').addEventListener('click', function () { pvState.flipped = !pvState.flipped; pvRender(); });
+    document.getElementById('pvSpeakBtn').addEventListener('click', function () { pvSpeak(it.phrase); });
+    document.getElementById('pvStarBtn').addEventListener('click', function () { pvToggleStar(it.id); });
+    document.getElementById('pvShuffleBtn').addEventListener('click', function () {
+      pvState.shuffledOrder = pvShuffle(PHRASAL_VERBS_DATA.map(function (x) { return x.id; }));
+      pvState.cardIdx = 0; pvState.flipped = false; pvRender();
+    });
+    document.getElementById('pvPrevBtn').addEventListener('click', function () { pvState.cardIdx--; pvState.flipped = false; pvPersistState(); pvRender(); });
+    document.getElementById('pvNextBtn').addEventListener('click', function () { pvState.cardIdx++; pvState.flipped = false; pvPersistState(); pvRender(); });
+    stage.querySelectorAll('[data-pv-rate]').forEach(function (b) {
+      b.addEventListener('click', function () { pvRate(it.id, Number(b.getAttribute('data-pv-rate'))); });
+    });
+  }
+
+  function pvRenderList(stage, list) {
+    if (!list.length) {
+      stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Không tìm thấy cụm động từ phù hợp.</div>';
+      return;
+    }
+    const srs = pvSrsMap();
+    stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100 overflow-hidden">' +
+      list.map(function (it, idx) {
+        const r = srs[it.id] || {};
+        return '<div class="flex items-start justify-between gap-3 p-3.5 hover:bg-slate-50/70">' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<span class="font-extrabold text-sm text-slate-900">' + pvEsc(it.phrase) + '</span>' +
+              '<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">' + pvEsc(it.group) + '</span>' +
+              '<span class="text-[10px] text-slate-400">Buổi ' + it.lesson + '</span>' +
+              (r.status === 'mastered' ? '<span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">Đã thuộc</span>' : '') +
+            '</div>' +
+            '<div class="mt-0.5 text-xs text-slate-600">' + pvEsc(it.meaning_vi) + '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 shrink-0">' +
+            '<button type="button" data-pv-say="' + pvEsc(it.phrase) + '" class="rounded-lg px-2 py-1 text-xs font-bold text-amber-700 hover:bg-amber-50">🔊</button>' +
+            '<button type="button" data-pv-open-id="' + pvEsc(it.id) + '" class="rounded-lg px-2 py-1 text-xs font-bold text-indigo-600 hover:bg-indigo-50">Học</button>' +
+            '<button type="button" data-pv-star="' + pvEsc(it.id) + '" class="rounded-lg px-2 py-1 text-xs font-bold ' + (r.star ? 'text-amber-500' : 'text-slate-300') + '">' + (r.star ? '★' : '☆') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    stage.querySelectorAll('[data-pv-say]').forEach(function (b) { b.addEventListener('click', function () { pvSpeak(b.getAttribute('data-pv-say')); }); });
+    stage.querySelectorAll('[data-pv-star]').forEach(function (b) { b.addEventListener('click', function () { pvToggleStar(b.getAttribute('data-pv-star')); }); });
+    stage.querySelectorAll('[data-pv-open-id]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const targetId = b.getAttribute('data-pv-open-id');
+        const studyList = pvFiltered(true);
+        const foundIdx = studyList.findIndex(function (x) { return x.id === targetId; });
+        pvState.cardIdx = foundIdx >= 0 ? foundIdx : 0;
+        pvState.mode = 'study'; pvState.flipped = false; pvPersistState(); pvRender();
+      });
+    });
+  }
+
+  function pvRenderQuiz(stage) {
+    if (!pvState.quiz || pvState.quiz.mode !== pvState.mode) pvBuildQuiz(pvState.mode);
+    const qz = pvState.quiz;
+    if (!qz.questions.length) {
+      stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Không đủ câu hỏi không nhập nhằng cho bộ lọc hiện tại.</div>';
+      return;
+    }
+    if (qz.idx >= qz.questions.length) {
+      const total = qz.questions.length;
+      const pct = Math.round((qz.correct / total) * 100);
+      stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-6 space-y-4">' +
+        '<div class="text-center"><div class="text-2xl font-extrabold text-slate-900">Kết quả: ' + qz.correct + '/' + total + ' (' + pct + '%)</div>' +
+        '<div class="mt-1 text-xs text-slate-500">Đúng: ' + qz.correct + ' · Sai: ' + qz.wrong.length + '</div></div>' +
+        (qz.wrong.length ? '<div class="space-y-1.5 max-h-64 overflow-y-auto">' + qz.wrong.map(function (w) {
+          return '<div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs"><strong class="text-rose-800">' + pvEsc(w.phrase) + '</strong>: <span class="text-slate-700">' + pvEsc(w.meaning_vi) + '</span></div>';
+        }).join('') + '</div>' : '<div class="text-center text-sm font-bold text-emerald-700">Bạn trả lời đúng toàn bộ lượt này!</div>') +
+        '<div class="flex flex-wrap justify-center gap-2">' +
+          (qz.wrong.length ? '<button type="button" id="pvRetryWrongBtn" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">Ôn lại ' + qz.wrong.length + ' cụm sai</button>' : '') +
+          '<button type="button" id="pvNewQuizBtn" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700">Làm bài mới</button>' +
+        '</div></div>';
+      const rw = document.getElementById('pvRetryWrongBtn');
+      if (rw) rw.addEventListener('click', function () { pvBuildQuiz(pvState.mode, qz.wrong); pvRender(); });
+      document.getElementById('pvNewQuizBtn').addEventListener('click', function () { pvBuildQuiz(pvState.mode); pvRender(); });
+      return;
+    }
+    const cur = qz.questions[qz.idx];
+    const answered = qz.chosen !== null;
+    stage.innerHTML = '<div class="fv-card rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">' +
+      '<div class="flex items-center justify-between text-xs font-semibold text-slate-500">' +
+        '<span>Câu ' + (qz.idx + 1) + '/' + qz.questions.length + ' · ' + (pvState.mode === 'quiz_en_vi' ? 'Anh → Việt' : 'Việt → Anh') + '</span>' +
+        '<span>Đúng ' + qz.correct + '</span>' +
+      '</div>' +
+      '<div class="rounded-xl bg-slate-50 border border-slate-200 p-5 text-center">' +
+        '<div class="text-xs font-bold text-amber-700 mb-1">Buổi ' + cur.item.lesson + ' · ' + pvEsc(cur.item.group) + '</div>' +
+        '<div class="text-xl sm:text-2xl font-extrabold text-slate-900">' + pvEsc(cur.prompt) + '</div>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">' + cur.opts.map(function (opt, i) {
+        let cls = 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50';
+        if (answered) {
+          if (i === cur.ansIdx) cls = 'border-emerald-400 bg-emerald-50 text-emerald-800 font-bold';
+          else if (i === qz.chosen) cls = 'border-rose-400 bg-rose-50 text-rose-800';
+          else cls = 'border-slate-200 bg-slate-50 text-slate-400';
+        }
+        return '<button type="button" data-pv-opt="' + i + '" ' + (answered ? 'disabled' : '') + ' class="rounded-xl border p-3 text-left text-xs sm:text-sm transition ' + cls + '">' + String.fromCharCode(65 + i) + '. ' + pvEsc(opt) + '</button>';
+      }).join('') + '</div>' +
+      (answered ? '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3 text-xs"><div><strong>' + pvEsc(cur.item.phrase) + '</strong>: ' + pvEsc(cur.item.meaning_vi) + '</div><button type="button" id="pvQuizNextBtn" class="rounded-xl bg-amber-600 px-4 py-2 font-bold text-white hover:bg-amber-700">Câu tiếp →</button></div>' : '') +
+      '</div>';
+    if (!answered) {
+      stage.querySelectorAll('[data-pv-opt]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const pick = Number(b.getAttribute('data-pv-opt'));
+          qz.chosen = pick;
+          if (pick === cur.ansIdx) qz.correct++;
+          else qz.wrong.push(cur.item);
+          pvRender();
+        });
+      });
+    } else {
+      document.getElementById('pvQuizNextBtn').addEventListener('click', function () { qz.idx++; qz.chosen = null; pvRender(); });
+    }
+  }
+
+  function pvRender() {
+    pvUpdateStats();
+    document.querySelectorAll('[data-pv-mode]').forEach(function (b) {
+      const act = b.getAttribute('data-pv-mode') === pvState.mode;
+      b.className = act
+        ? 'rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm'
+        : 'rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+    });
+    const stage = document.getElementById('pvStage');
+    if (!stage) return;
+    const list = pvFiltered(pvState.mode === 'study');
+    if (pvState.mode === 'study') pvRenderStudy(stage, list);
+    else if (pvState.mode === 'list') pvRenderList(stage, list);
+    else pvRenderQuiz(stage);
+  }
+
+  window.pvSetMode = function (m) {
+    pvState.mode = m; pvState.flipped = false; if (m.indexOf('quiz_') === 0) pvBuildQuiz(m);
+    pvPersistState(); pvRender();
+  };
+  window.pvInitRender = function () { pvPopulateSelects(); pvRender(); };
+  window.FlashVNPhrasalVerbs = {
+    data: PHRASAL_VERBS_DATA,
+    config: PV_CONFIG,
+    getFiltered: pvFiltered,
+    normVi: pvNormVi,
+    nextIntervals: pvNextIntervals,
+    state: pvState,
+    buildQuiz: pvBuildQuiz,
+    rate: pvRate,
+    toggleStar: pvToggleStar,
+    srsMap: pvSrsMap,
+    isDue: pvIsDue,
+    render: pvInitRender
+  };
+  document.addEventListener('DOMContentLoaded', pvUpdateStats);
+})();
+</script>
+
 </body>
 </html>

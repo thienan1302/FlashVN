@@ -1,0 +1,2135 @@
+[
+  {
+    "id": "pv_break_001",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 1,
+    "phrase": "Break down",
+    "meaning_vi": "Hỏng hóc, sụp đổ, suy sụp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_002",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 2,
+    "phrase": "Break up",
+    "meaning_vi": "Chia tay, kết thúc",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_003",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 3,
+    "phrase": "Break out",
+    "meaning_vi": "Bùng phát, nổ ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_004",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 4,
+    "phrase": "Break in",
+    "meaning_vi": "Ngắt lời, cắt ngang, chen vào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_005",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 5,
+    "phrase": "Break off",
+    "meaning_vi": "Hủy, chấm dứt đột ngột",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_006",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 6,
+    "phrase": "Break away",
+    "meaning_vi": "Trốn thoát, tách ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_007",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 7,
+    "phrase": "Break through",
+    "meaning_vi": "Đột phá, vượt qua, xuyên qua",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_008",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 8,
+    "phrase": "Break even",
+    "meaning_vi": "Hòa vốn, không lãi không lỗ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_009",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 9,
+    "phrase": "Break ground",
+    "meaning_vi": "Khởi công, tạo bước tiến mới",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_010",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 10,
+    "phrase": "Break free",
+    "meaning_vi": "Giải phóng, giải thoát khỏi kìm kẹp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_break_011",
+    "lesson": 1,
+    "group": "BREAK",
+    "order": 11,
+    "phrase": "Break into",
+    "meaning_vi": "Đột nhập, xâm nhập vào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_001",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 1,
+    "phrase": "Bring about",
+    "meaning_vi": "Mang lại, dẫn đến, gây ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_002",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 2,
+    "phrase": "Bring back",
+    "meaning_vi": "Gợi lại, gợi nhắc",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_003",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 3,
+    "phrase": "Bring up",
+    "meaning_vi": "Nuôi dưỡng, chăm lớn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_004",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 4,
+    "phrase": "Bring down",
+    "meaning_vi": "Làm sụp đổ, hạ giá, làm ai đó buồn, làm giảm",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_005",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 5,
+    "phrase": "Bring forward",
+    "meaning_vi": "Đẩy sớm lịch, làm việc gì đó sớm hơn dự kiến",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_006",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 6,
+    "phrase": "Bring through",
+    "meaning_vi": "Giúp vượt qua cái gì đó (một giai đoạn, biến cố,...)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_007",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 7,
+    "phrase": "Bring someone round",
+    "meaning_vi": "Thuyết phục ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_008",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 8,
+    "phrase": "Bring off",
+    "meaning_vi": "Hoàn thành việc gì đó khó khăn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_009",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 9,
+    "phrase": "Bring along",
+    "meaning_vi": "Mang theo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_010",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 10,
+    "phrase": "Bring to",
+    "meaning_vi": "Đưa đến, dẫn đến",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_011",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 11,
+    "phrase": "Bring out",
+    "meaning_vi": "Phát hành, đưa ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_012",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 12,
+    "phrase": "Bring over",
+    "meaning_vi": "Mang qua",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_bring_013",
+    "lesson": 1,
+    "group": "BRING",
+    "order": 13,
+    "phrase": "Bring on something",
+    "meaning_vi": "Gây ra cái gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_001",
+    "lesson": 1,
+    "group": "COME",
+    "order": 1,
+    "phrase": "Come across",
+    "meaning_vi": "Tình cờ thấy, tình cờ gặp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_002",
+    "lesson": 1,
+    "group": "COME",
+    "order": 2,
+    "phrase": "Come back",
+    "meaning_vi": "Quay lại, quay về",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_003",
+    "lesson": 1,
+    "group": "COME",
+    "order": 3,
+    "phrase": "Come on",
+    "meaning_vi": "Nhanh lên (dùng để hối thúc)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_004",
+    "lesson": 1,
+    "group": "COME",
+    "order": 4,
+    "phrase": "Come out",
+    "meaning_vi": "Bộc lộ, công khai, công bố",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_005",
+    "lesson": 1,
+    "group": "COME",
+    "order": 5,
+    "phrase": "Come up",
+    "meaning_vi": "Nảy ra, xuất hiện",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_006",
+    "lesson": 1,
+    "group": "COME",
+    "order": 6,
+    "phrase": "Come along",
+    "meaning_vi": "Đi cùng, tiến triển",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_007",
+    "lesson": 1,
+    "group": "COME",
+    "order": 7,
+    "phrase": "Come through",
+    "meaning_vi": "Vượt qua (khó khăn, thử thách,...)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_008",
+    "lesson": 1,
+    "group": "COME",
+    "order": 8,
+    "phrase": "Come over",
+    "meaning_vi": "Ghé sang, đến thăm",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_009",
+    "lesson": 1,
+    "group": "COME",
+    "order": 9,
+    "phrase": "Come forward",
+    "meaning_vi": "Xung phong, tiên phong",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_010",
+    "lesson": 1,
+    "group": "COME",
+    "order": 10,
+    "phrase": "Come in",
+    "meaning_vi": "Đi vào, bước vào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_011",
+    "lesson": 1,
+    "group": "COME",
+    "order": 11,
+    "phrase": "Come by",
+    "meaning_vi": "Kiếm được, vớ được",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_012",
+    "lesson": 1,
+    "group": "COME",
+    "order": 12,
+    "phrase": "Come away",
+    "meaning_vi": "Bong ra, rời ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_013",
+    "lesson": 1,
+    "group": "COME",
+    "order": 13,
+    "phrase": "Come up against something",
+    "meaning_vi": "Đối mặt, va phải cái gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_014",
+    "lesson": 1,
+    "group": "COME",
+    "order": 14,
+    "phrase": "Come apart",
+    "meaning_vi": "Tách rời, vỡ ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_015",
+    "lesson": 1,
+    "group": "COME",
+    "order": 15,
+    "phrase": "Come off",
+    "meaning_vi": "Xảy ra như dự kiến, thành công",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_016",
+    "lesson": 1,
+    "group": "COME",
+    "order": 16,
+    "phrase": "Come about",
+    "meaning_vi": "Xảy ra, diễn ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_come_017",
+    "lesson": 1,
+    "group": "COME",
+    "order": 17,
+    "phrase": "Come down",
+    "meaning_vi": "Hạ giá, giảm xuống",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_001",
+    "lesson": 1,
+    "group": "GET",
+    "order": 1,
+    "phrase": "Get up",
+    "meaning_vi": "Thức dậy",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_002",
+    "lesson": 1,
+    "group": "GET",
+    "order": 2,
+    "phrase": "Get on",
+    "meaning_vi": "Đi lên, lên xe",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_003",
+    "lesson": 1,
+    "group": "GET",
+    "order": 3,
+    "phrase": "Get in",
+    "meaning_vi": "Đi vào, đến nơi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_004",
+    "lesson": 1,
+    "group": "GET",
+    "order": 4,
+    "phrase": "Get over",
+    "meaning_vi": "Vượt qua, chấm dứt",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_005",
+    "lesson": 1,
+    "group": "GET",
+    "order": 5,
+    "phrase": "Get back",
+    "meaning_vi": "Nhận lại",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_006",
+    "lesson": 1,
+    "group": "GET",
+    "order": 6,
+    "phrase": "Get away",
+    "meaning_vi": "Đi chỗ khác, trốn thoát",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_007",
+    "lesson": 1,
+    "group": "GET",
+    "order": 7,
+    "phrase": "Get ahead",
+    "meaning_vi": "Dẫn đầu, tiến bộ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_008",
+    "lesson": 1,
+    "group": "GET",
+    "order": 8,
+    "phrase": "Get by",
+    "meaning_vi": "Xoay xở, cố gắng để sống",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_009",
+    "lesson": 1,
+    "group": "GET",
+    "order": 9,
+    "phrase": "Get off",
+    "meaning_vi": "Rời khỏi, đi xuống (xe lớn như xe buýt)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_010",
+    "lesson": 1,
+    "group": "GET",
+    "order": 10,
+    "phrase": "Get down",
+    "meaning_vi": "Đi xuống, nằm xuống",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_011",
+    "lesson": 1,
+    "group": "GET",
+    "order": 11,
+    "phrase": "Get someone down",
+    "meaning_vi": "Làm ai đó buồn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_012",
+    "lesson": 1,
+    "group": "GET",
+    "order": 12,
+    "phrase": "Get out",
+    "meaning_vi": "Đi ra, đi xuống (xe nhỏ như ô tô, taxi)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_013",
+    "lesson": 1,
+    "group": "GET",
+    "order": 13,
+    "phrase": "Get along with someone",
+    "meaning_vi": "Làm quen, thân với ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_014",
+    "lesson": 1,
+    "group": "GET",
+    "order": 14,
+    "phrase": "Get through",
+    "meaning_vi": "Vượt qua",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_get_015",
+    "lesson": 1,
+    "group": "GET",
+    "order": 15,
+    "phrase": "Get together",
+    "meaning_vi": "Tụ họp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_001",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 1,
+    "phrase": "Give up",
+    "meaning_vi": "Từ bỏ (một thói quen, một mục tiêu)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_002",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 2,
+    "phrase": "Give away",
+    "meaning_vi": "Tặng miễn phí / tiết lộ bí mật",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_003",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 3,
+    "phrase": "Give back",
+    "meaning_vi": "Trả lại thứ gì đó cho chủ sở hữu",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_004",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 4,
+    "phrase": "Give in",
+    "meaning_vi": "Đầu hàng, nhượng bộ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_005",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 5,
+    "phrase": "Give out",
+    "meaning_vi": "Phân phát / cạn kiệt, ngừng hoạt động",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_006",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 6,
+    "phrase": "Give off",
+    "meaning_vi": "Tỏa ra, phát ra (mùi hương, nhiệt, ánh sáng)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_007",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 7,
+    "phrase": "Give way to",
+    "meaning_vi": "Bị thay thế bởi / nhường chỗ cho",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_008",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 8,
+    "phrase": "Give it up (for/to sb)",
+    "meaning_vi": "Vỗ tay hoan nghênh ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_009",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 9,
+    "phrase": "Give onto",
+    "meaning_vi": "Thông ra, nhìn ra một hướng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_give_010",
+    "lesson": 2,
+    "group": "GIVE",
+    "order": 10,
+    "phrase": "Give over to",
+    "meaning_vi": "Dành thời gian / nỗ lực cho một việc cụ thể",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_001",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 1,
+    "phrase": "Fall over",
+    "meaning_vi": "Vấp vào, ngã nhào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_002",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 2,
+    "phrase": "Fall into",
+    "meaning_vi": "Bắt đầu làm gì / rơi vào trạng thái gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_003",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 3,
+    "phrase": "Fall down",
+    "meaning_vi": "Ngã xuống đất / thất bại trong việc gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_004",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 4,
+    "phrase": "Fall behind",
+    "meaning_vi": "Tụt lại phía sau (tiến độ, học tập)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_005",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 5,
+    "phrase": "Fall out (with)",
+    "meaning_vi": "Cãi nhau và nghỉ chơi với ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_006",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 6,
+    "phrase": "Fall through",
+    "meaning_vi": "(Kế hoạch) bị hỏng, không thành hiện thực",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_007",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 7,
+    "phrase": "Fall apart",
+    "meaning_vi": "Vỡ vụn / suy sụp hoàn toàn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_008",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 8,
+    "phrase": "Fall back on",
+    "meaning_vi": "Phải dựa vào sự trợ giúp dự phòng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_009",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 9,
+    "phrase": "Fall for",
+    "meaning_vi": "Bị lừa bởi cái gì đó / phải lòng ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_fall_010",
+    "lesson": 2,
+    "group": "FALL",
+    "order": 10,
+    "phrase": "Fall in with",
+    "meaning_vi": "Đồng tình với / gia nhập một nhóm người",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_001",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 1,
+    "phrase": "Call back",
+    "meaning_vi": "Gọi điện thoại lại cho ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_002",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 2,
+    "phrase": "Call for",
+    "meaning_vi": "Đòi hỏi, yêu cầu",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_003",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 3,
+    "phrase": "Call off",
+    "meaning_vi": "Hủy bỏ một sự kiện đã lên lịch",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_004",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 4,
+    "phrase": "Call on/upon",
+    "meaning_vi": "Mời ai đó phát biểu / tới thăm ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_005",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 5,
+    "phrase": "Call out",
+    "meaning_vi": "La hét to / yêu cầu sự giúp đỡ khẩn cấp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_006",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 6,
+    "phrase": "Call in",
+    "meaning_vi": "Ghé thăm nhanh / gọi điện cho chương trình",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_007",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 7,
+    "phrase": "Call up",
+    "meaning_vi": "Gọi nhập ngũ / gợi nhớ lại kí ức",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_008",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 8,
+    "phrase": "Call forth",
+    "meaning_vi": "Gợi ra một phản ứng hoặc cảm xúc mạnh",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_009",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 9,
+    "phrase": "Call around",
+    "meaning_vi": "Liên lạc với nhiều nơi để tìm thông tin",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_call_010",
+    "lesson": 2,
+    "group": "CALL",
+    "order": 10,
+    "phrase": "Call at",
+    "meaning_vi": "(Tàu, xe) dừng lại ở một bến nào đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_001",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 1,
+    "phrase": "Catch up (with)",
+    "meaning_vi": "Theo kịp, đuổi kịp ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_002",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 2,
+    "phrase": "Catch on",
+    "meaning_vi": "Trở nên phổ biến / hiểu ra vấn đề gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_003",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 3,
+    "phrase": "Catch out",
+    "meaning_vi": "Bắt quả tang ai đó làm sai / lừa dối",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_004",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 4,
+    "phrase": "Catch up on",
+    "meaning_vi": "Làm bù để bù đắp phần việc còn thiếu",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_005",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 5,
+    "phrase": "Catch at",
+    "meaning_vi": "Cố gắng chộp lấy, nắm lấy cái gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_006",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 6,
+    "phrase": "Catch in",
+    "meaning_vi": "Bị mắc kẹt vào cái gì đó / bị mắng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_007",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 7,
+    "phrase": "Catch up in",
+    "meaning_vi": "Bị cuốn vào (một tình huống xấu)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_008",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 8,
+    "phrase": "Catch away",
+    "meaning_vi": "Giật lấy, lấy đi một cách đột ngột",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_catch_009",
+    "lesson": 2,
+    "group": "CATCH",
+    "order": 9,
+    "phrase": "Catch off guard",
+    "meaning_vi": "Khiến ai đó ngạc nhiên (họ không phòng bị)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_001",
+    "lesson": 2,
+    "group": "SET",
+    "order": 1,
+    "phrase": "Set up",
+    "meaning_vi": "Thiết lập, thành lập (công ty, máy móc)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_002",
+    "lesson": 2,
+    "group": "SET",
+    "order": 2,
+    "phrase": "Set off",
+    "meaning_vi": "Khởi hành một chuyến đi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_003",
+    "lesson": 2,
+    "group": "SET",
+    "order": 3,
+    "phrase": "Set out",
+    "meaning_vi": "Bắt đầu một nhiệm vụ / mục tiêu lớn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_004",
+    "lesson": 2,
+    "group": "SET",
+    "order": 4,
+    "phrase": "Set back",
+    "meaning_vi": "Làm chậm tiến độ / tốn bao nhiêu tiền",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_005",
+    "lesson": 2,
+    "group": "SET",
+    "order": 5,
+    "phrase": "Set aside",
+    "meaning_vi": "Gạt sang một bên / tiết kiệm (tiền, thời gian)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_006",
+    "lesson": 2,
+    "group": "SET",
+    "order": 6,
+    "phrase": "Set in",
+    "meaning_vi": "(Thời tiết xấu) bắt đầu và kéo dài",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_007",
+    "lesson": 2,
+    "group": "SET",
+    "order": 7,
+    "phrase": "Set about",
+    "meaning_vi": "Bắt đầu làm việc gì đó một cách quyết tâm",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_008",
+    "lesson": 2,
+    "group": "SET",
+    "order": 8,
+    "phrase": "Set forth",
+    "meaning_vi": "Trình bày, đưa ra ý kiến / kế hoạch",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_009",
+    "lesson": 2,
+    "group": "SET",
+    "order": 9,
+    "phrase": "Set on/upon",
+    "meaning_vi": "Tấn công, cho ai đó bất ngờ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_set_010",
+    "lesson": 2,
+    "group": "SET",
+    "order": 10,
+    "phrase": "Set apart",
+    "meaning_vi": "Làm cho ai đó / cái gì đó trở nên nổi bật",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_001",
+    "lesson": 3,
+    "group": "GO",
+    "order": 1,
+    "phrase": "Go through",
+    "meaning_vi": "Trải qua (khó khăn, quá trình)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_002",
+    "lesson": 3,
+    "group": "GO",
+    "order": 2,
+    "phrase": "Go about (doing sth)",
+    "meaning_vi": "Bắt tay vào làm gì theo cách nào đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_003",
+    "lesson": 3,
+    "group": "GO",
+    "order": 3,
+    "phrase": "Go against",
+    "meaning_vi": "Đi ngược lại, phản đối",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_004",
+    "lesson": 3,
+    "group": "GO",
+    "order": 4,
+    "phrase": "Go ahead with",
+    "meaning_vi": "Tiếp tục thực hiện (kế hoạch)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_005",
+    "lesson": 3,
+    "group": "GO",
+    "order": 5,
+    "phrase": "Go back on",
+    "meaning_vi": "Thất hứa, không giữ lời",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_006",
+    "lesson": 3,
+    "group": "GO",
+    "order": 6,
+    "phrase": "Go beyond",
+    "meaning_vi": "Vượt quá giới hạn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_007",
+    "lesson": 3,
+    "group": "GO",
+    "order": 7,
+    "phrase": "Go by",
+    "meaning_vi": "Trôi qua (thời gian)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_008",
+    "lesson": 3,
+    "group": "GO",
+    "order": 8,
+    "phrase": "Go down as",
+    "meaning_vi": "Được ghi nhớ như là",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_009",
+    "lesson": 3,
+    "group": "GO",
+    "order": 9,
+    "phrase": "Go in for",
+    "meaning_vi": "Tham gia / theo đuổi (sở thích, nghề)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_010",
+    "lesson": 3,
+    "group": "GO",
+    "order": 10,
+    "phrase": "Go off",
+    "meaning_vi": "Mất hứng / (bom súng) nổ / (chuông) reo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_011",
+    "lesson": 3,
+    "group": "GO",
+    "order": 11,
+    "phrase": "Go on about",
+    "meaning_vi": "Nói dai dẳng về",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_012",
+    "lesson": 3,
+    "group": "GO",
+    "order": 12,
+    "phrase": "Go over",
+    "meaning_vi": "Xem xét kỹ, ôn lại",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_013",
+    "lesson": 3,
+    "group": "GO",
+    "order": 13,
+    "phrase": "Go toward",
+    "meaning_vi": "Đóng góp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_014",
+    "lesson": 3,
+    "group": "GO",
+    "order": 14,
+    "phrase": "Go wrong",
+    "meaning_vi": "Gặp trục trặc",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_go_015",
+    "lesson": 3,
+    "group": "GO",
+    "order": 15,
+    "phrase": "Go under",
+    "meaning_vi": "Chìm xuống",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_001",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 1,
+    "phrase": "Keep up with",
+    "meaning_vi": "Theo kịp (tiến độ, người khác)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_002",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 2,
+    "phrase": "Keep away",
+    "meaning_vi": "Không cho phép ai đó gần thứ gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_003",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 3,
+    "phrase": "Keep in",
+    "meaning_vi": "Kiềm chế",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_004",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 4,
+    "phrase": "Keep to oneself",
+    "meaning_vi": "Giữ bí mật",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_005",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 5,
+    "phrase": "Keep out",
+    "meaning_vi": "Tránh xa, ngăn chặn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_006",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 6,
+    "phrase": "Keep around",
+    "meaning_vi": "Giữ ở gần, để sử dụng lại sau",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_007",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 7,
+    "phrase": "Keep down",
+    "meaning_vi": "Kìm nén, kiềm chế",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_008",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 8,
+    "phrase": "Keep off",
+    "meaning_vi": "Tránh xa",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_009",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 9,
+    "phrase": "Keep on",
+    "meaning_vi": "Tiếp tục",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_010",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 10,
+    "phrase": "Keep back from",
+    "meaning_vi": "Không chia sẻ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_011",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 11,
+    "phrase": "Keep at",
+    "meaning_vi": "Tiếp tục làm việc, không ngừng nghỉ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_012",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 12,
+    "phrase": "Keep on top of",
+    "meaning_vi": "Kiểm soát tốt (công việc)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_013",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 13,
+    "phrase": "Keep across something",
+    "meaning_vi": "Giữ, tiếp tục cập nhật tình hình về cái gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_014",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 14,
+    "phrase": "Keep alive",
+    "meaning_vi": "Cứu sống, không để chết đi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_keep_015",
+    "lesson": 3,
+    "group": "KEEP",
+    "order": 15,
+    "phrase": "Keep apart",
+    "meaning_vi": "Giữ khoảng cách, không để gần nhau",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_001",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 1,
+    "phrase": "Look into",
+    "meaning_vi": "Điều tra, xem xét kỹ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_002",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 2,
+    "phrase": "Look down on",
+    "meaning_vi": "Coi thường",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_003",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 3,
+    "phrase": "Look up to",
+    "meaning_vi": "Ngưỡng mộ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_004",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 4,
+    "phrase": "Look back on",
+    "meaning_vi": "Nhìn lại (quá khứ)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_005",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 5,
+    "phrase": "Look ahead to",
+    "meaning_vi": "Hướng tới tương lai",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_006",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 6,
+    "phrase": "Look out for",
+    "meaning_vi": "Để ý, đề phòng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_007",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 7,
+    "phrase": "Look over",
+    "meaning_vi": "Xem xét nhanh",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_008",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 8,
+    "phrase": "Look through",
+    "meaning_vi": "Xem kỹ (tài liệu)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_009",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 9,
+    "phrase": "Look beyond",
+    "meaning_vi": "Nhìn xa hơn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_010",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 10,
+    "phrase": "Look sth up",
+    "meaning_vi": "Tra cứu",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_011",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 11,
+    "phrase": "Look after",
+    "meaning_vi": "Chăm sóc",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_012",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 12,
+    "phrase": "Look at something",
+    "meaning_vi": "Nhìn nhận khách quan",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_013",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 13,
+    "phrase": "Look forward to",
+    "meaning_vi": "Háo hức trông đợi điều gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_014",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 14,
+    "phrase": "Look to sb for sth",
+    "meaning_vi": "Trông cậy vào ai",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_look_015",
+    "lesson": 3,
+    "group": "LOOK",
+    "order": 15,
+    "phrase": "Look around",
+    "meaning_vi": "Tham quan",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_001",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 1,
+    "phrase": "Make up for",
+    "meaning_vi": "Bù đắp / bồi thường",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_002",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 2,
+    "phrase": "Make up",
+    "meaning_vi": "Bịa chuyện",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_003",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 3,
+    "phrase": "Make towards",
+    "meaning_vi": "Đi theo một hướng nhất định",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_004",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 4,
+    "phrase": "Make use of",
+    "meaning_vi": "Tận dụng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_005",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 5,
+    "phrase": "Make off",
+    "meaning_vi": "Chạy trốn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_006",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 6,
+    "phrase": "Make of",
+    "meaning_vi": "Hiểu hoặc có ý kiến",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_007",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 7,
+    "phrase": "Make for",
+    "meaning_vi": "Đưa ra kết quả hay tình huống",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_008",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 8,
+    "phrase": "Make off with",
+    "meaning_vi": "Đánh cắp thứ gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_009",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 9,
+    "phrase": "Make over",
+    "meaning_vi": "Thay đổi diện mạo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_010",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 10,
+    "phrase": "Make with",
+    "meaning_vi": "Đưa cho (thường bị bắt buộc)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_011",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 11,
+    "phrase": "Make away with",
+    "meaning_vi": "Ăn trộm, ăn cắp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_012",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 12,
+    "phrase": "Make up with",
+    "meaning_vi": "Giảng hòa",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_013",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 13,
+    "phrase": "Make after",
+    "meaning_vi": "Đuổi theo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_014",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 14,
+    "phrase": "Make into",
+    "meaning_vi": "Chuyển cái này thành cái khác",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_make_015",
+    "lesson": 3,
+    "group": "MAKE",
+    "order": 15,
+    "phrase": "Make out",
+    "meaning_vi": "Hiểu rõ / nhìn thấy rõ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_001",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 1,
+    "phrase": "Take after",
+    "meaning_vi": "Giống một ai đó trong gia đình (ngoại hình / tính cách)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_002",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 2,
+    "phrase": "Take back",
+    "meaning_vi": "Rút lại lời nói / mang đồ đi trả lại cửa hàng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_003",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 3,
+    "phrase": "Take someone in",
+    "meaning_vi": "Lừa gạt ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_004",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 4,
+    "phrase": "Take up",
+    "meaning_vi": "Bắt đầu một sở thích, thói quen / chiếm không gian, thời gian",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_005",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 5,
+    "phrase": "Take someone aback",
+    "meaning_vi": "Làm ai đó bất ngờ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_006",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 6,
+    "phrase": "Take over",
+    "meaning_vi": "Tiếp quản, nối nghiệp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_007",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 7,
+    "phrase": "Take against",
+    "meaning_vi": "Bắt đầu ghét ai đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_008",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 8,
+    "phrase": "Take apart",
+    "meaning_vi": "Tháo rời các bộ phận của cái gì đó ra",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_009",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 9,
+    "phrase": "Take out",
+    "meaning_vi": "Lấy cái gì đó ra / mời ai đó đi chơi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_010",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 10,
+    "phrase": "Take for",
+    "meaning_vi": "Nhầm tưởng là",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_011",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 11,
+    "phrase": "Take down",
+    "meaning_vi": "Đánh bại / Hạ bệ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_012",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 12,
+    "phrase": "Take on",
+    "meaning_vi": "Tuyển dụng / Đảm nhận một công việc, trách nhiệm",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_013",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 13,
+    "phrase": "Take through",
+    "meaning_vi": "Giải thích chi tiết",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_014",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 14,
+    "phrase": "Take to",
+    "meaning_vi": "Bắt đầu yêu thích / Có thói quen",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_take_015",
+    "lesson": 4,
+    "group": "TAKE",
+    "order": 15,
+    "phrase": "Take aside",
+    "meaning_vi": "Kéo ra một chỗ riêng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_001",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 1,
+    "phrase": "Put off",
+    "meaning_vi": "Trì hoãn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_002",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 2,
+    "phrase": "Put aside",
+    "meaning_vi": "Gạt sang một bên / Tiết kiệm (tiền, thời gian)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_003",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 3,
+    "phrase": "Put on",
+    "meaning_vi": "Mặc (quần áo) / Tăng cân / Bật (thiết bị)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_004",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 4,
+    "phrase": "Put up with",
+    "meaning_vi": "Chịu đựng (ai đó / việc gì đó)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_005",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 5,
+    "phrase": "Put in",
+    "meaning_vi": "Dành (thời gian, công sức) vào việc gì",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_006",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 6,
+    "phrase": "Put out",
+    "meaning_vi": "Dập tắt (lửa) / Gây phiền hà cho ai",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_007",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 7,
+    "phrase": "Put back",
+    "meaning_vi": "Để lại chỗ cũ / Lùi lịch trình",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_008",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 8,
+    "phrase": "Put through",
+    "meaning_vi": "Nối máy (điện thoại) / Làm ai đó khổ sở",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_009",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 9,
+    "phrase": "Put away",
+    "meaning_vi": "Cất đi (vào đúng vị trí) / Tống vào tù",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_010",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 10,
+    "phrase": "Put across",
+    "meaning_vi": "Truyền đạt (ý tưởng) một cách rõ ràng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_011",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 11,
+    "phrase": "Put over",
+    "meaning_vi": "Diễn đạt / Giải thích",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_012",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 12,
+    "phrase": "Put forward",
+    "meaning_vi": "Đề xuất (ý kiến, kế hoạch, ứng viên)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_013",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 13,
+    "phrase": "Put forth",
+    "meaning_vi": "Đưa ra (nỗ lực, ý kiến) – trang trọng hơn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_put_014",
+    "lesson": 4,
+    "group": "PUT",
+    "order": 14,
+    "phrase": "Put together",
+    "meaning_vi": "Lắp ráp / Kết hợp / Chuẩn bị xong",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_001",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 1,
+    "phrase": "Turn around",
+    "meaning_vi": "Quay đầu lại / Cải thiện, làm một doanh nghiệp / tình huống tốt lên",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_002",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 2,
+    "phrase": "Turn away",
+    "meaning_vi": "Quay mặt đi chỗ khác / Từ chối không cho ai vào (cửa hàng, sự kiện)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_003",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 3,
+    "phrase": "Turn back",
+    "meaning_vi": "Quay trở lại đường cũ / Bắt ai đó phải quay về",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_004",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 4,
+    "phrase": "Turn down",
+    "meaning_vi": "Vặn nhỏ (âm lượng, nhiệt độ) / Từ chối (một lời mời, lời đề nghị)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_005",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 5,
+    "phrase": "Turn in",
+    "meaning_vi": "Đi ngủ (giao tiếp) / Nộp bài, nộp báo cáo / Giao nộp tội phạm",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_006",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 6,
+    "phrase": "Turn into",
+    "meaning_vi": "Trở thành, biến thành một cái gì đó khác",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_007",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 7,
+    "phrase": "Turn off",
+    "meaning_vi": "Tắt (thiết bị, đèn) / Làm ai đó mất hứng (slang)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_008",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 8,
+    "phrase": "Turn out",
+    "meaning_vi": "Hóa ra là / Tham gia một sự kiện / Sản xuất ra cái gì đó",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_009",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 9,
+    "phrase": "Turn to",
+    "meaning_vi": "Tìm đến ai đó để xin giúp đỡ, lời khuyên / Chuyển sang một trang sách",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_turn_010",
+    "lesson": 4,
+    "group": "TURN",
+    "order": 10,
+    "phrase": "Turn up",
+    "meaning_vi": "Vặn to (âm lượng) / Xuất hiện (thường là bất ngờ hoặc sau khi bị mất)",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_001",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 1,
+    "phrase": "Cut across",
+    "meaning_vi": "Đi ngược lại",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_002",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 2,
+    "phrase": "Cut back",
+    "meaning_vi": "Cắt tỉa",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_003",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 3,
+    "phrase": "Cut back on",
+    "meaning_vi": "Cắt giảm chi tiêu",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_004",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 4,
+    "phrase": "Cut down",
+    "meaning_vi": "Làm nhục",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_005",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 5,
+    "phrase": "Cut down on",
+    "meaning_vi": "Tiết chế",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_006",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 6,
+    "phrase": "Cut in",
+    "meaning_vi": "Nói xen vào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_007",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 7,
+    "phrase": "Cut it out",
+    "meaning_vi": "Thôi đi!",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_008",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 8,
+    "phrase": "Cut off",
+    "meaning_vi": "Cô lập",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_009",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 9,
+    "phrase": "Cut out",
+    "meaning_vi": "Cắt bỏ, loại bỏ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_010",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 10,
+    "phrase": "Cut out on",
+    "meaning_vi": "Bỏ rơi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_011",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 11,
+    "phrase": "Cut through",
+    "meaning_vi": "Vượt qua",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_cut_012",
+    "lesson": 4,
+    "group": "CUT",
+    "order": 12,
+    "phrase": "Cut up",
+    "meaning_vi": "Làm đau lòng",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_001",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 1,
+    "phrase": "Run across",
+    "meaning_vi": "Tình cờ thấy",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_002",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 2,
+    "phrase": "Run after",
+    "meaning_vi": "Theo đuổi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_003",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 3,
+    "phrase": "Run against",
+    "meaning_vi": "Chạy đua",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_004",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 4,
+    "phrase": "Run along",
+    "meaning_vi": "Đi đi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_005",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 5,
+    "phrase": "Run around",
+    "meaning_vi": "Chạy đôn chạy đáo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_006",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 6,
+    "phrase": "Run away",
+    "meaning_vi": "Né tránh / Thoát ly",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_007",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 7,
+    "phrase": "Run by",
+    "meaning_vi": "Xin ý kiến / Tham khảo",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_008",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 8,
+    "phrase": "Run down",
+    "meaning_vi": "Chỉ trích / Xuống cấp",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_009",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 9,
+    "phrase": "Run for",
+    "meaning_vi": "Ứng cử",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_010",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 10,
+    "phrase": "Run in",
+    "meaning_vi": "Chạy thử máy móc",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_011",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 11,
+    "phrase": "Run off",
+    "meaning_vi": "Sao chép nhanh / Rời đi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_012",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 12,
+    "phrase": "Run off with",
+    "meaning_vi": "Lừa dối / Cuỗm đi",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_013",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 13,
+    "phrase": "Run into",
+    "meaning_vi": "Chạm trán / Đâm vào",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_014",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 14,
+    "phrase": "Run over",
+    "meaning_vi": "Vượt quá / Kiểm tra lại",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_run_015",
+    "lesson": 4,
+    "group": "RUN",
+    "order": 15,
+    "phrase": "Run past",
+    "meaning_vi": "Giải thích lại",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_001",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 1,
+    "phrase": "Wash away",
+    "meaning_vi": "Gột rửa / Xóa tan",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_002",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 2,
+    "phrase": "Wash out",
+    "meaning_vi": "Hủy bỏ do mưa",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_003",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 3,
+    "phrase": "Wash up",
+    "meaning_vi": "Trôi dạt vào bờ / Rửa tay",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_004",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 4,
+    "phrase": "Wash down",
+    "meaning_vi": "Uống kèm để trôi thức ăn",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_005",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 5,
+    "phrase": "Wash over someone",
+    "meaning_vi": "Bao trùm / Phớt lờ",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  },
+  {
+    "id": "pv_wash_006",
+    "lesson": 4,
+    "group": "WASH",
+    "order": 6,
+    "phrase": "Wash off",
+    "meaning_vi": "Rửa trôi / Xóa sạch",
+    "source": "Tu_vung_cum_dong_tu_da_ra_soat.docx"
+  }
+]
